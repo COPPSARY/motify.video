@@ -4,15 +4,16 @@
     <app-hero-section />
     <app-hero-reel />
     <app-trust-strip />
+    <app-local-section />
     <app-highlights-carousel />
     <app-solutions-section />
     <app-feature-bento />
 
     <section id="get-started" class="workflow" aria-labelledby="workflow-title">
       <div class="workflow__heading">
-        <h2 id="workflow-title" class="lp-title">Start from a template.</h2>
+        <h2 id="workflow-title" class="lp-title">{{ m().workflow.title }}</h2>
         <a class="workflow__view-all" routerLink="/templates">
-          View all templates
+          {{ m().workflow.viewAll }}
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" /></svg>
         </a>
       </div>
@@ -39,9 +40,9 @@
     <app-teams-section />
 
     <section id="faq" class="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title" class="lp-title">Questions, answered.</h2>
+      <h2 id="faq-title" class="lp-title">{{ m().faq.title }}</h2>
       <div class="faq__list">
-        @for (faq of faqs; track faq.question) {
+        @for (faq of m().faq.items; track $index) {
           <details>
             <summary>{{ faq.question }}</summary>
             <p>{{ faq.answer }}</p>

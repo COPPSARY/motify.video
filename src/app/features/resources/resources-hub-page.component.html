@@ -2,46 +2,42 @@
   <app-navbar />
   <main class="resource-hub">
     <header class="resource-hub__hero">
-      <h1>Turn your ideas into motion.</h1>
-      <p class="resource-hub__intro">
-        Templates and practical guides for animated ads, product animations, explainer videos, and social content—from the first idea to the final frame.
-      </p>
+      <h1>{{ t().hub.title }}</h1>
+      <p class="resource-hub__intro">{{ t().hub.intro }}</p>
       <div class="resource-hub__actions">
-        <a class="resource-hub__primary" routerLink="/templates">Browse motion templates</a>
-        <a routerLink="/resources/start-here">Make your first motion graphic</a>
+        <a class="resource-hub__primary" routerLink="/templates">{{ t().hub.browseTemplates }}</a>
+        <a routerLink="/resources/start-here">{{ t().hub.firstVideo }}</a>
       </div>
     </header>
 
     <section class="resource-hub__featured" aria-labelledby="featured-title">
       <div>
-        <h2 id="featured-title">A clear idea creates a better first draft.</h2>
+        <h2 id="featured-title">{{ t().hub.featuredTitle }}</h2>
       </div>
-      <p>
-        Say what the motion graphic is for, who will watch it, what it should show, how it should feel, and where it will be posted. Start from a template when you want a finished example to shape.
-      </p>
-      <a routerLink="/templates">Open the template gallery <span aria-hidden="true">↗</span></a>
+      <p>{{ t().hub.featuredBody }}</p>
+      <a routerLink="/templates">{{ t().hub.openGallery }} <span aria-hidden="true">↗</span></a>
     </section>
 
     <section class="resource-hub__library" aria-labelledby="library-title">
       <div class="resource-hub__section-heading">
-        <h2 id="library-title">Learn by what you want to make.</h2>
+        <h2 id="library-title">{{ t().hub.libraryTitle }}</h2>
       </div>
       <div class="resource-hub__grid">
         <a class="resource-hub__card resource-hub__card--blog" routerLink="/blog">
           <div class="resource-hub__card-content">
-            <span class="resource-hub__card-badge">10 articles</span>
-            <h3>Motify Blog</h3>
-            <p>Original guides on launch videos, explainers, video that converts, and making motion graphics with AI.</p>
+            <span class="resource-hub__card-badge">{{ t().hub.articles }}</span>
+            <h3>{{ t().hub.blogTitle }}</h3>
+            <p>{{ t().hub.blogBody }}</p>
           </div>
-          <small>Browse all articles</small>
+          <small>{{ t().hub.allArticles }}</small>
         </a>
         <a class="resource-hub__card resource-hub__card--templates" routerLink="/templates">
           <div class="resource-hub__card-content">
-            <span class="resource-hub__card-badge">New</span>
-            <h3>Motion Templates</h3>
-            <p>Preview finished animated ads, product animations, and explainers, then customize one with your own words, brand, and assets.</p>
+            <span class="resource-hub__card-badge">{{ t().hub.new }}</span>
+            <h3>{{ t().hub.templatesTitle }}</h3>
+            <p>{{ t().hub.templatesBody }}</p>
           </div>
-          <small>Browse the gallery</small>
+          <small>{{ t().hub.gallery }}</small>
         </a>
         @for (category of categories; track category.id) {
           <a class="resource-hub__card" [routerLink]="['/resources', category.id]">
@@ -49,15 +45,15 @@
               <h3>{{ category.title }}</h3>
               <p>{{ category.description }}</p>
             </div>
-            <small>{{ category.entries.length }} guides</small>
+            <small>{{ category.entries.length }} {{ t().hub.guides }}</small>
           </a>
         }
         <a class="resource-hub__card resource-hub__card--wide" routerLink="/help">
           <div class="resource-hub__card-content">
-            <h3>Help &amp; product guidance</h3>
-            <p>Account, credits, inputs, exports, rendering, troubleshooting, feature availability, and support.</p>
+            <h3>{{ t().hub.helpTitle }}</h3>
+            <p>{{ t().hub.helpBody }}</p>
           </div>
-          <small>Product help</small>
+          <small>{{ t().hub.productHelp }}</small>
         </a>
       </div>
     </section>

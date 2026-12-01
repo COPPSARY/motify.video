@@ -5,6 +5,7 @@ import * as fc from 'fast-check';
 import { DOCUMENT } from '@angular/common';
 import { FEATURED_TEMPLATES, LANDING_FAQS, LANDING_TITLE, LandingPageComponent } from './landing-page.component';
 import { TEAM_CARDS } from './components/teams-section/teams-section.component';
+import { km } from '../../shared/i18n/messages.km';
 import { getMotionTemplate } from '../templates/template-catalog';
 import { templateAspect } from '../templates/template-library.data';
 
@@ -58,7 +59,7 @@ describe('LandingPageComponent', () => {
     );
   });
 
-  it('closes with a second prompt box, like the hero’s', () => {
+  it('closes with the page’s one prompt box', () => {
     const fixture = TestBed.createComponent(LandingPageComponent);
     fixture.detectChanges();
 
@@ -67,10 +68,9 @@ describe('LandingPageComponent', () => {
     expect(compiled.querySelector('app-product-hunt-badge')).toBeNull();
     expect(compiled.querySelector('app-resources-section')).not.toBeNull();
     expect(compiled.querySelector('.resources__cta')).not.toBeNull();
-    expect(compiled.textContent).toContain('Your next launch video is one prompt away.');
-    expect(compiled.querySelector('textarea#motion-prompt')).not.toBeNull();
+    expect(compiled.textContent).toContain(km.closing.title + km.closing.dim);
     expect(compiled.querySelector('.resources textarea#closing-prompt')).not.toBeNull();
-    expect(compiled.querySelectorAll('textarea').length).toBe(2);
+    expect(compiled.querySelectorAll('textarea').length).toBe(1);
     expect(compiled.querySelector('app-features-section')).toBeNull();
   });
 
@@ -80,7 +80,7 @@ describe('LandingPageComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.querySelectorAll('h1').length).toBe(1);
-    expect(compiled.querySelector('#teams-title')?.textContent).toContain('Built for businesses, marketing teams, and agencies.');
+    expect(compiled.querySelector('#teams-title')?.textContent).toContain(km.teams.dim);
     expect(TestBed.inject(DOCUMENT).title).toBe(LANDING_TITLE);
   });
 
@@ -90,7 +90,7 @@ describe('LandingPageComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     const rendered = Array.from(compiled.querySelectorAll('#faq summary')).map((summary) => summary.textContent?.trim());
-    expect(rendered).toEqual(LANDING_FAQS.map((faq) => faq.question));
+    expect(rendered).toEqual(LANDING_FAQS.km.map((faq) => faq.question));
 
     const scripts = Array.from(TestBed.inject(DOCUMENT).head.querySelectorAll('script[type="application/ld+json"]'));
     const graph = scripts

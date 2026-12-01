@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { I18nService } from '../../../../shared/i18n/i18n.service';
 
 /** The partners that recognize and support Motify. Real names only. */
 @Component({
@@ -6,8 +7,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="trust" aria-label="Recognized and supported by partners">
-      <p class="trust__label">Recognized &amp; supported by</p>
+    <section class="trust" [attr.aria-label]="m().trust.aria">
+      <p class="trust__label">{{ m().trust.label }}</p>
       <div class="trust__logos">
         <a href="https://cloud.google.com/" target="_blank" rel="noopener noreferrer" aria-label="Google Cloud">
           <img class="trust__google" src="/assets/google-cloud-icon.svg" alt="Google Cloud" width="30" height="24" loading="lazy" />
@@ -100,4 +101,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     }
   `,
 })
-export class TrustStripComponent {}
+export class TrustStripComponent {
+  protected readonly m = inject(I18nService).m;
+}

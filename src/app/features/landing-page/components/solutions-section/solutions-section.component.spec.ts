@@ -1,12 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { LANDING_SOLUTIONS, SolutionsSectionComponent } from './solutions-section.component';
+import { INITIAL_LANG } from '../../../../shared/i18n/i18n.service';
 
 describe('SolutionsSectionComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [SolutionsSectionComponent],
-      providers: [provideRouter([])],
+      providers: [{ provide: INITIAL_LANG, useValue: 'en' }, provideRouter([])],
     }).compileComponents();
   });
 
@@ -44,12 +45,12 @@ describe('SolutionsSectionComponent', () => {
     expect(element.textContent?.toLowerCase()).not.toContain('credit');
   });
 
-  it('links each solution to its page, the prompt one to the hero box and the beta ones to sign-up', () => {
+  it('links each solution to its page and every call to action to sign-up', () => {
     const element = render();
     const more = Array.from(element.querySelectorAll('.sol__more')).map((link) => link.getAttribute('href'));
     const ctas = Array.from(element.querySelectorAll('.sol__cta')).map((link) => link.getAttribute('href'));
 
     expect(more).toEqual(['/ai-motion-graphics-generator', '/ai-video-editor', '/psd-to-video']);
-    expect(ctas).toEqual(['#motion-prompt', '/signup?returnUrl=%2Feditor', '/signup?returnUrl=%2Feditor']);
+    expect(ctas).toEqual(['/signup?returnUrl=%2Feditor', '/signup?returnUrl=%2Feditor', '/signup?returnUrl=%2Feditor']);
   });
 });

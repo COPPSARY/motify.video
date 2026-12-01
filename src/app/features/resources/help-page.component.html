@@ -2,14 +2,14 @@
   <app-navbar />
   <main class="help-page">
     <header class="help-page__hero">
-      <h1>Find the answer. Keep the work moving.</h1>
-      <p>Product guidance for the Motify cloud workflow, kept separate from the educational resource library.</p>
+      <h1>{{ t().help.title }}</h1>
+      <p>{{ t().help.lead }}</p>
       <div class="help-page__hero-actions">
-        <a href="mailto:support@motify.video" class="btn-hero-contact">Contact support</a>
+        <a href="mailto:support@motify.video" class="btn-hero-contact">{{ t().help.contact }}</a>
       </div>
     </header>
 
-    <nav class="help-page__jump" aria-label="Help topics">
+    <nav class="help-page__jump" [attr.aria-label]="t().help.jumpAria">
       @for (topic of topics; track topic.id) {
         <a [routerLink]="['/help', topic.id]" class="help-jump-card">
           <div class="help-jump-card__header">
@@ -21,7 +21,7 @@
       }
     </nav>
 
-    <section class="help-page__topics" aria-label="Help topics overview">
+    <section class="help-page__topics" [attr.aria-label]="t().help.overviewAria">
       @for (topic of topics; track topic.id) {
         <article class="help-topic">
           <div class="help-topic__body">
@@ -29,7 +29,7 @@
             <p>{{ topic.overview }}</p>
             <div class="help-topic__actions">
               <a [routerLink]="['/help', topic.id]" class="help-topic__read-more">
-                View full guide <span aria-hidden="true">→</span>
+                {{ t().help.fullGuide }} <span aria-hidden="true">→</span>
               </a>
               @if (topic.relatedLinks[0]; as rel) {
                 @if (rel.isExternal) {
@@ -45,8 +45,8 @@
     </section>
 
     <section class="help-page__support">
-      <h2>Send us the project context and what you expected to happen.</h2>
-      <p>Our team reviews project, generation, and export issues directly.</p>
+      <h2>{{ t().help.supportTitle }}</h2>
+      <p>{{ t().help.supportBody }}</p>
       <a href="mailto:support@motify.video" class="btn-support-link">support&#64;motify.video</a>
     </section>
   </main>

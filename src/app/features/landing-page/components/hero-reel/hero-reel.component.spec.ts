@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { HeroReelComponent } from './hero-reel.component';
 import { LANDING_DEMOS, LandingDemoStore } from '../../landing-demo';
+import { km } from '../../../../shared/i18n/messages.km';
 
 describe('HeroReelComponent', () => {
   beforeEach(async () => {
@@ -18,9 +19,9 @@ describe('HeroReelComponent', () => {
 
     expect(video.getAttribute('poster')).toBe(LANDING_DEMOS[0].poster);
     expect(video.getAttribute('preload')).toBe('none');
-    expect(element.querySelector('.reel__caption')?.textContent).toContain(LANDING_DEMOS[0].caption);
+    expect(element.querySelector('.reel__caption')?.textContent).toContain(km.demos[LANDING_DEMOS[0].id].caption);
 
-    const ad = TestBed.inject(LandingDemoStore).select('ad');
+    const ad = TestBed.inject(LandingDemoStore).select('launch');
     fixture.detectChanges();
 
     expect(video.getAttribute('poster')).toBe(ad.poster);

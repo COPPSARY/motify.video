@@ -7,12 +7,13 @@ import { EXTERNAL_LINKS } from '../../../../shared/constants/external-links';
 import { EDITOR_AUTH_PATH } from '../../../../shared/config/runtime-config';
 import { AuthService } from '../../../../shared/services/auth.service';
 import { BillingService } from '../../../../shared/services/billing.service';
+import { INITIAL_LANG } from '../../../../shared/i18n/i18n.service';
 
 describe('NavbarComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [NavbarComponent],
-      providers: [provideRouter([]), provideHttpClient()],
+      providers: [{ provide: INITIAL_LANG, useValue: 'en' }, provideRouter([]), provideHttpClient()],
     }).compileComponents();
   });
 
@@ -39,7 +40,7 @@ describe('NavbarComponent', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     const editorLink = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('a'))
-      .find((link) => link.textContent?.trim() === 'Start creating');
+      .find((link) => link.textContent?.trim() === 'Start free');
 
     expect(editorLink?.getAttribute('href')).toBe(EDITOR_AUTH_PATH);
     expect(compiled.querySelector<HTMLAnchorElement>(`a[href="${EXTERNAL_LINKS.editor}"]`)).toBeNull();
@@ -157,7 +158,7 @@ describe('NavbarComponent', () => {
 
       await TestBed.configureTestingModule({
         imports: [NavbarComponent],
-        providers: [provideRouter([]), provideHttpClient()],
+        providers: [{ provide: INITIAL_LANG, useValue: 'en' }, provideRouter([]), provideHttpClient()],
       }).compileComponents();
     });
 

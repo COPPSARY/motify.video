@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NavbarComponent } from '../landing-page/components/navbar/navbar.component';
 import { FooterComponent } from '../landing-page/components/footer/footer.component';
-import { SeoService } from '../../shared/services/seo.service';
+import { localizedSeo, pageCopy } from '../../shared/i18n/page-copy';
+import { ABOUT_COPY } from './about-page.i18n';
 
 const COPPSARY_MEMBERS = ['Reaksa', 'Davann', 'Ilong', 'Panha', 'Sophanith', 'Heang'] as const;
 
@@ -20,26 +21,30 @@ export class AboutPageComponent {
     avatar: `assets/team/${name.toLowerCase()}.webp`,
   }));
 
+  protected readonly t = pageCopy(ABOUT_COPY);
+
   constructor() {
-    inject(SeoService).apply({
-      title: 'About Motify | Motion Graphics Made Easier',
-      description:
-        'Motify is a Cambodian-led startup making motion graphics easier for businesses and agencies, from animated ads to product animations and explainer videos.',
-      path: '/about',
-      jsonLd: {
-        '@context': 'https://schema.org',
-        '@type': 'AboutPage',
-        name: 'About Motify: Motion graphics, made easier',
-        url: 'https://motify.video/about',
-        description:
-          'Motify is a Cambodian-led startup making motion graphics easier for businesses and agencies, from animated ads to product animations and explainer videos.',
-        publisher: {
-          '@type': 'Organization',
-          name: 'Motify',
-          url: 'https://motify.video/',
-          sameAs: ['https://www.linkedin.com/company/motifyai/'],
+    localizedSeo((lang) => {
+      const t = ABOUT_COPY[lang];
+      return {
+        title: t.seoTitle,
+        description: t.seoDescription,
+        path: '/about',
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          name: t.title,
+          inLanguage: lang,
+          url: 'https://motify.video/about',
+          description: t.seoDescription,
+          publisher: {
+            '@type': 'Organization',
+            name: 'Motify',
+            url: 'https://motify.video/',
+            sameAs: ['https://www.linkedin.com/company/motifyai/'],
+          },
         },
-      },
+      };
     });
   }
 }

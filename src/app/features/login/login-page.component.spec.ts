@@ -4,6 +4,7 @@ import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 import { AuthService } from '../../shared/services/auth.service';
 import { SeoService } from '../../shared/services/seo.service';
 import { LoginPageComponent } from './login-page.component';
+import { INITIAL_LANG } from '../../shared/i18n/i18n.service';
 
 describe('LoginPageComponent OTP flow', () => {
   let auth: jasmine.SpyObj<AuthService>;
@@ -22,7 +23,7 @@ describe('LoginPageComponent OTP flow', () => {
 
     await TestBed.configureTestingModule({
       imports: [LoginPageComponent],
-      providers: [
+      providers: [{ provide: INITIAL_LANG, useValue: 'en' }, 
         provideRouter([]),
         { provide: AuthService, useValue: auth },
         {

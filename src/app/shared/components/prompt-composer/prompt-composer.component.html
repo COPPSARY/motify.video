@@ -1,5 +1,5 @@
 <form class="composer" (ngSubmit)="submitPrompt()">
-  <label class="sr-only" [for]="inputId()">Describe your video</label>
+  <label class="sr-only" [for]="inputId()">{{ m().composer.label }}</label>
   <textarea
     #promptInput
     [id]="inputId()"
@@ -7,13 +7,13 @@
     rows="3"
     [ngModel]="prompt()"
     (ngModelChange)="onPromptInput($event)"
-    [placeholder]="placeholder()"
+    [placeholder]="placeholder() ?? m().composer.placeholder"
     (keydown)="onPromptKeydown($event)"
   ></textarea>
   <div class="composer__actions">
-    <span class="composer__hint" aria-hidden="true"><kbd>Enter</kbd> to create</span>
+    <span class="composer__hint" aria-hidden="true"><kbd>{{ m().composer.enter }}</kbd> {{ m().composer.toCreate }}</span>
     <button class="composer__submit" type="submit" [disabled]="!prompt().trim()">
-      <span>Create</span>
+      <span>{{ m().composer.create }}</span>
       <svg lucideArrowUp aria-hidden="true"></svg>
     </button>
   </div>

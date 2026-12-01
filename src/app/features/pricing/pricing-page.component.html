@@ -4,54 +4,54 @@
     <app-promo-hero (claimed)="onPromoClaimed()" />
 
     <section class="pricing-page__intro">
-      <h1 id="pricing-title">Pricing</h1>
-      <div class="billing-toggle" role="group" aria-label="Billing period">
-        <button type="button" [class.billing-toggle__option--active]="billingInterval() === 'month'" (click)="setBillingInterval('month')">Monthly</button>
+      <h1 id="pricing-title">{{ p().title }}</h1>
+      <div class="billing-toggle" role="group" [attr.aria-label]="p().billingAria">
+        <button type="button" [class.billing-toggle__option--active]="billingInterval() === 'month'" (click)="setBillingInterval('month')">{{ p().monthly }}</button>
         <button type="button" [class.billing-toggle__option--active]="billingInterval() === 'year'" (click)="setBillingInterval('year')">
-          Yearly
+          {{ p().yearly }}
         </button>
       </div>
     </section>
 
     @if (subscription()?.status === 'expired') {
-      <aside class="subscription-banner subscription-banner--expired" aria-label="Expired subscription">
+      <aside class="subscription-banner subscription-banner--expired" [attr.aria-label]="p().expiredAria">
         <span class="subscription-banner__status" aria-hidden="true"></span>
         <div>
-          <p>Plan expired</p>
+          <p>{{ p().planExpired }}</p>
           <strong>{{ subscriptionPlanName() }}</strong>
-          <span>Expired {{ subscriptionEnd() }}. Renew below to restore plan access.</span>
+          <span>{{ p().expired }} {{ subscriptionEnd() }}. {{ p().renewBelow }}</span>
         </div>
       </aside>
     }
 
-    <section class="pricing-grid" aria-label="Motify pricing plans">
+    <section class="pricing-grid" [attr.aria-label]="p().plansAria">
       <article class="pricing-card">
         <div class="pricing-card__header">
           <div class="pricing-card__plan-row">
-            <h2 class="pricing-card__plan">Free</h2>
+            <h2 class="pricing-card__plan">{{ p().free }}</h2>
           </div>
-          <p class="pricing-card__price"><strong>{{ formatMoney(0, 'USD') }}</strong><span>/ month</span></p>
-          <p class="pricing-card__credits"><strong>30 credits</strong></p>
+          <p class="pricing-card__price"><strong>{{ formatMoney(0, 'USD') }}</strong><span>{{ p().perMonth }}</span></p>
+          <p class="pricing-card__credits"><strong>{{ p().freeCredits }}</strong></p>
         </div>
-        <p class="pricing-card__description">Try Motify and make your first motion graphic at no cost.</p>
+        <p class="pricing-card__description">{{ p().freeDescription }}</p>
         <div class="pricing-card__features">
-          <p><span class="pricing-card__attention">What’s included</span></p>
+          <p><span class="pricing-card__attention">{{ p().whatsIncluded }}</span></p>
           <ul>
-            <li>30 free credits on sign up</li>
+            <li>{{ p().freeFeatures.signup }}</li>
             <li class="pricing-card__model-line">
-              <span>AI model: Claude Sonnet 5.5</span>
+              <span>{{ p().freeFeatures.model }}</span>
               <span class="pricing-card__models" aria-hidden="true">
                 <img src="/models/claude.svg" alt="" width="14" height="14" />
               </span>
             </li>
-            <li>Videos up to 10 seconds</li>
-            <li>Unlimited exports</li>
+            <li>{{ p().freeFeatures.length }}</li>
+            <li>{{ p().freeFeatures.exports }}</li>
           </ul>
         </div>
         @if (user()) {
-          <span class="pricing-card__button pricing-card__button--disabled" aria-disabled="true">Included</span>
+          <span class="pricing-card__button pricing-card__button--disabled" aria-disabled="true">{{ p().included }}</span>
         } @else {
-          <a class="pricing-card__button" routerLink="/signup">Get started free</a>
+          <a class="pricing-card__button" routerLink="/signup">{{ p().getStarted }}</a>
         }
       </article>
 
@@ -63,35 +63,30 @@
           @if (planCatalogStatus() === 'ready') {
             <p class="pricing-card__price">
               @if (planDisplayListPrice('starter') > planPromoPrice('starter')) { <del>{{ formatMoney(planDisplayListPrice('starter'), plan('starter').currency) }}</del> }
-              <strong>{{ formatMoney(planPromoPrice('starter'), plan('starter').currency) }}</strong><span>/ month</span>
+              <strong>{{ formatMoney(planPromoPrice('starter'), plan('starter').currency) }}</strong><span>{{ p().perMonth }}</span>
             </p>
             @if (promo.applied(); as applied) {
-              <p class="pricing-card__promo"><span aria-hidden="true">✓</span> {{ applied.code }} applied · {{ applied.percent }}% off</p>
+              <p class="pricing-card__promo"><span aria-hidden="true">✓</span> {{ applied.code }} {{ p().applied }} · {{ applied.percent }}{{ p().off }}</p>
             }
-            @if (billingInterval() === 'year') { <p class="pricing-card__billing-total">Billed yearly: {{ formatMoney(planPromoTotal('starter'), plan('starter').currency) }}</p> }
-            <p class="pricing-card__credits"><strong>{{ planCredits('starter') }} credits</strong></p>
+            @if (billingInterval() === 'year') { <p class="pricing-card__billing-total">{{ p().billedYearly }} {{ formatMoney(planPromoTotal('starter'), plan('starter').currency) }}</p> }
+            <p class="pricing-card__credits"><strong>{{ planCredits('starter') }} {{ p().credits }}</strong></p>
           } @else {
             <p class="pricing-card__price"><strong>—</strong><span>{{ planCatalogMessage() }}</span></p>
           }
         </div>
-        <p class="pricing-card__description">Perfect for small businesses getting started with motion graphics.</p>
+        <p class="pricing-card__description">{{ p().starterDescription }}</p>
         <div class="pricing-card__features">
-          <p><span class="pricing-card__attention">Everything in Free</span>, plus</p>
+          <p><span class="pricing-card__attention">{{ p().everythingIn }} {{ p().free }}</span>{{ p().plus }}</p>
           <ul>
             <li class="pricing-card__model-line">
-              <span>All AI models: Claude Opus 5.5, GPT-6.1 Sol, Gemini 4 Argon and Gemini 4 Neon, in the editor and the AI video editor</span>
+              <span>{{ p().allModels }}</span>
               <span class="pricing-card__models" aria-hidden="true">
                 <img src="/models/claude.svg" alt="" width="14" height="14" />
                 <img src="/models/openai.svg" alt="" width="14" height="14" />
                 <img src="/models/gemini.svg" alt="" width="14" height="14" />
               </span>
             </li>
-            <li>Videos up to 3 minutes</li>
-            <li>AI voiceovers</li>
-            <li>Brand DNA</li>
-            <li>Version history</li>
-            <li>No watermark</li>
-            <li>Priority support</li>
+            @for (feature of p().starterFeatures; track $index) { <li>{{ feature }}</li> }
           </ul>
         </div>
         <button
@@ -107,37 +102,35 @@
         <div class="pricing-card__header">
           <div class="pricing-card__plan-row">
             <h2 class="pricing-card__plan">{{ plan('pro').name }}</h2>
-            <span class="pricing-card__badge">Recommended</span>
+            <span class="pricing-card__badge">{{ p().recommended }}</span>
           </div>
           @if (planCatalogStatus() === 'ready') {
             <p class="pricing-card__price">
               @if (planDisplayListPrice('pro') > planPromoPrice('pro')) { <del>{{ formatMoney(planDisplayListPrice('pro'), plan('pro').currency) }}</del> }
-              <strong>{{ formatMoney(planPromoPrice('pro'), plan('pro').currency) }}</strong><span>/ month</span>
+              <strong>{{ formatMoney(planPromoPrice('pro'), plan('pro').currency) }}</strong><span>{{ p().perMonth }}</span>
             </p>
             @if (promo.applied(); as applied) {
-              <p class="pricing-card__promo"><span aria-hidden="true">✓</span> {{ applied.code }} applied · {{ applied.percent }}% off</p>
+              <p class="pricing-card__promo"><span aria-hidden="true">✓</span> {{ applied.code }} {{ p().applied }} · {{ applied.percent }}{{ p().off }}</p>
             }
-            @if (billingInterval() === 'year') { <p class="pricing-card__billing-total">Billed yearly: {{ formatMoney(planPromoTotal('pro'), plan('pro').currency) }}</p> }
-            <p class="pricing-card__credits"><strong>{{ planCredits('pro') }} credits</strong></p>
+            @if (billingInterval() === 'year') { <p class="pricing-card__billing-total">{{ p().billedYearly }} {{ formatMoney(planPromoTotal('pro'), plan('pro').currency) }}</p> }
+            <p class="pricing-card__credits"><strong>{{ planCredits('pro') }} {{ p().credits }}</strong></p>
           } @else {
             <p class="pricing-card__price"><strong>—</strong><span>{{ planCatalogMessage() }}</span></p>
           }
         </div>
-        <p class="pricing-card__description">Built for growing businesses, marketing teams, and agencies creating videos regularly.</p>
+        <p class="pricing-card__description">{{ p().proDescription }}</p>
         <div class="pricing-card__features">
-          <p><span class="pricing-card__attention">Everything in Starter</span>, plus</p>
+          <p><span class="pricing-card__attention">{{ p().everythingIn }} {{ plan('starter').name }}</span>{{ p().plus }}</p>
           <ul>
             <li class="pricing-card__model-line">
-              <span>All AI models: Claude Opus 5.5, GPT-6.1 Sol, Gemini 4 Argon and Gemini 4 Neon, in the editor and the AI video editor</span>
+              <span>{{ p().allModels }}</span>
               <span class="pricing-card__models" aria-hidden="true">
                 <img src="/models/claude.svg" alt="" width="14" height="14" />
                 <img src="/models/openai.svg" alt="" width="14" height="14" />
                 <img src="/models/gemini.svg" alt="" width="14" height="14" />
               </span>
             </li>
-            <li>Multi-format exports</li>
-            <li>Templates and reference videos</li>
-            <li>Site Intelligence</li>
+            @for (feature of p().proFeatures; track $index) { <li>{{ feature }}</li> }
           </ul>
         </div>
         <button
@@ -152,25 +145,21 @@
       <article class="pricing-card pricing-card--enterprise">
         <div class="pricing-card__header">
           <div class="pricing-card__plan-row">
-            <h2 class="pricing-card__plan">Enterprise</h2>
-            <span class="pricing-card__badge">Best value</span>
+            <h2 class="pricing-card__plan">{{ p().enterprise }}</h2>
+            <span class="pricing-card__badge">{{ p().bestValue }}</span>
           </div>
-          <p class="pricing-card__price pricing-card__price--custom"><strong>Custom</strong></p>
-          <p class="pricing-card__billing-total">Personalized pricing for your team</p>
+          <p class="pricing-card__price pricing-card__price--custom"><strong>{{ p().custom }}</strong></p>
+          <p class="pricing-card__billing-total">{{ p().personalized }}</p>
           <p class="pricing-card__credits">
-            <strong>High-volume credits</strong>
-            <span>Our lowest cost per credit</span>
+            <strong>{{ p().highVolume }}</strong>
+            <span>{{ p().lowestCost }}</span>
           </p>
         </div>
-        <p class="pricing-card__description">For organizations producing a high volume of video and looking for the most cost-efficient plan.</p>
+        <p class="pricing-card__description">{{ p().enterpriseDescription }}</p>
         <div class="pricing-card__features">
-          <p><span class="pricing-card__attention pricing-card__attention--accent">What’s included</span></p>
+          <p><span class="pricing-card__attention pricing-card__attention--accent">{{ p().whatsIncluded }}</span></p>
           <ul>
-            <li>Cheaper cost per credit</li>
-            <li>Multiple Brand DNAs</li>
-            <li>Custom credit allowance</li>
-            <li>Personalized onboarding</li>
-            <li>Priority team support</li>
+            @for (feature of p().enterpriseFeatures; track $index) { <li>{{ feature }}</li> }
           </ul>
         </div>
         <div class="pricing-card__contact">
@@ -178,7 +167,7 @@
             <svg class="pricing-card__button-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
               <path fill="currentColor" d="M21.94 4.3 18.7 19.55c-.24 1.08-.88 1.34-1.78.84l-4.93-3.63-2.38 2.29c-.26.26-.48.48-.99.48l.35-5.01 9.12-8.24c.4-.35-.09-.55-.61-.2L6.2 13.18l-4.86-1.52c-1.06-.33-1.08-1.06.22-1.57L20.55 2.78c.88-.33 1.65.2 1.39 1.52Z" />
             </svg>
-            Talk to sales
+            {{ p().talkToSales }}
           </a>
           <a
             class="pricing-card__button pricing-card__button--secondary"
@@ -189,24 +178,24 @@
             <svg class="pricing-card__button-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
               <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm0 .5 9 6 9-6" />
             </svg>
-            Email us
+            {{ p().emailUs }}
           </a>
         </div>
       </article>
     </section>
 
     <p class="pricing-disclaimer">
-      Yearly plans are billed upfront and credits are delivered monthly. Plan credits expire on their individual expiry dates and do not roll over.
-      <a routerLink="/terms">Terms &amp; Conditions apply.</a>
+      {{ p().disclaimer }}
+      <a routerLink="/terms">{{ p().termsApply }}</a>
     </p>
 
     <section class="plan-compare" aria-labelledby="plan-compare-title">
-      <h2 class="plan-compare__title" id="plan-compare-title">Compare plans</h2>
+      <h2 class="plan-compare__title" id="plan-compare-title">{{ p().compareTitle }}</h2>
       <div class="plan-compare__scroll" role="region" aria-labelledby="plan-compare-title" tabindex="0">
         <table class="plan-compare__table">
           <thead>
             <tr>
-              <th scope="col" class="plan-compare__corner"><span class="sr-only">Feature</span></th>
+              <th scope="col" class="plan-compare__corner"><span class="sr-only">{{ p().feature }}</span></th>
               @for (column of comparisonColumns(); track column.id) {
                 <th scope="col" [class.plan-compare__featured]="column.id === 'pro'">
                   <span class="plan-compare__plan">{{ column.name }}</span>
@@ -232,10 +221,10 @@
                     <td [class.plan-compare__featured]="$index === 2">
                       @if (cell === true) {
                         <svg class="plan-compare__yes" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                        <span class="sr-only">Included</span>
+                        <span class="sr-only">{{ p().yes }}</span>
                       } @else if (cell === false) {
                         <span class="plan-compare__no" aria-hidden="true">—</span>
-                        <span class="sr-only">Not included</span>
+                        <span class="sr-only">{{ p().no }}</span>
                       } @else {
                         {{ cell }}
                       }
@@ -251,16 +240,16 @@
 
     @if (packCatalogStatus() === 'ready' && creditPacks().length) {
       <section class="credit-packs" aria-labelledby="credit-packs-title">
-        <h2 class="credit-packs__title" id="credit-packs-title">Credit packs</h2>
+        <h2 class="credit-packs__title" id="credit-packs-title">{{ p().packsTitle }}</h2>
         <div class="credit-packs__grid">
           @for (pack of creditPacks(); track pack.id) {
             <article class="credit-pack">
               <div class="pricing-card__header">
                 <div class="pricing-card__plan-row">
                   <h3 class="pricing-card__plan">
-                    {{ pack.credits }} credits
+                    {{ pack.credits }} {{ p().credits }}
                     @if (pack.bonusAvailable !== false && pack.firstPurchaseBonusCredits > 0) {
-                      <span class="credit-pack__bonus-amount">+ {{ pack.firstPurchaseBonusCredits }} bonus</span>
+                      <span class="credit-pack__bonus-amount">+ {{ pack.firstPurchaseBonusCredits }} {{ p().bonus }}</span>
                     }
                   </h3>
                 </div>
@@ -268,13 +257,13 @@
                   @if (pack.listPrice > pack.price) { <del>{{ formatMoney(pack.listPrice, pack.currency) }}</del> }
                   <strong>{{ formatMoney(pack.price, pack.currency) }}</strong>
                 </p>
-                @if (pack.discount > 0) { <p class="credit-pack__saving">Save {{ formatMoney(pack.discount, pack.currency) }}</p> }
+                @if (pack.discount > 0) { <p class="credit-pack__saving">{{ p().save }} {{ formatMoney(pack.discount, pack.currency) }}</p> }
               </div>
               @if (pack.bonusAvailable !== false && pack.firstPurchaseBonusCredits > 0) {
-                <p class="credit-pack__bonus-note">Bonus credits apply to the first purchase only.</p>
+                <p class="credit-pack__bonus-note">{{ p().bonusNote }}</p>
               }
               <button class="pricing-card__button" type="button" (click)="beginCreditPackCheckout(pack)">
-                Buy now
+                {{ p().buyNow }}
               </button>
             </article>
           }
@@ -282,50 +271,32 @@
       </section>
     }
 
-    <aside class="payment-note" aria-label="Accepted payment method">
+    <aside class="payment-note" [attr.aria-label]="p().paymentAria">
       <img src="/1607185380032.png" alt="" width="32" height="32" aria-hidden="true" />
-      <span>We accept <strong>Bakong KHQR</strong> for one-time payments</span>
+      <span>{{ p().weAccept }} <strong>Bakong KHQR</strong> {{ p().forOneTime }}</span>
     </aside>
 
     @if (!initializing() && !user()) {
       <section class="pricing-trial" aria-labelledby="pricing-trial-title">
         <div class="pricing-trial__copy">
           <h2 id="pricing-trial-title">
-            <span>Sign up now to get</span>
-            <strong>30 credits free!</strong>
+            <span>{{ p().trialLead }}</span>
+            <strong>{{ p().trialStrong }}</strong>
           </h2>
         </div>
-        <a class="pricing-trial__button" routerLink="/signup">Create your first video</a>
+        <a class="pricing-trial__button" routerLink="/signup">{{ p().trialCta }}</a>
       </section>
     }
 
     <section class="pricing-faq" aria-labelledby="pricing-faq-title">
-      <h2 id="pricing-faq-title">Questions before you start?</h2>
+      <h2 id="pricing-faq-title">{{ p().faqTitle }}</h2>
       <div class="pricing-faq__list">
-        <details>
-          <summary>How many credits does a video use?</summary>
-          <p>A typical generation uses about 10 credits, and a complete video commonly takes around three generations. Length, complexity, revisions, and model usage affect the final cost.</p>
-        </details>
-        <details>
-          <summary>Do credits expire?</summary>
-          <p>Plan credits expire on the date attached to each plan grant. Welcome credits and separately purchased credit packs do not expire. Motify spends credits with the nearest expiry first.</p>
-        </details>
-        <details>
-          <summary>Can I change my plan later?</summary>
-          <p>Monthly plans can switch immediately, without carrying unused access time forward. A yearly plan is prepaid and can only be extended as the same yearly plan until its current year ends.</p>
-        </details>
-        <details>
-          <summary>Does my plan renew automatically?</summary>
-          <p>No. Bakong KHQR purchases are one-time payments. Renew by creating a new checkout when you want another plan period.</p>
-        </details>
-        <details>
-          <summary>Which AI models does Motify use?</summary>
-          <p>The free plan runs on Claude Sonnet 5.5 by Anthropic. From the Starter plan you can also pick Claude Opus 5.5, GPT-6.1 Sol by OpenAI, or Gemini 4 Argon and Gemini 4 Neon by Google, both when you make a video and in the AI video editor. The model you are on is always shown beside the prompt.</p>
-        </details>
-        <details>
-          <summary>Can I use the videos commercially?</summary>
-          <p>Yes. Your finished Motify videos can be used for product launches, social content, campaigns, and other commercial work.</p>
-        </details>
+        @for (item of p().faq; track $index) {
+          <details>
+            <summary>{{ item.q }}</summary>
+            <p>{{ item.a }}</p>
+          </details>
+        }
       </div>
     </section>
   </main>
@@ -342,12 +313,12 @@
         aria-labelledby="checkout-title"
         (click)="stopBackdrop($event)"
       >
-        <button class="checkout-dialog__close" type="button" aria-label="Close checkout" (click)="closeCheckout()">×</button>
+        <button class="checkout-dialog__close" type="button" [attr.aria-label]="p().checkout.close" (click)="closeCheckout()">×</button>
 
         @if (checkoutState() === 'confirming' && selection(); as selected) {
           <form class="checkout-confirm" (submit)="$event.preventDefault(); confirmCheckout()">
-            <h2 id="checkout-title">Review your purchase</h2>
-            <p>Confirm your purchase details before continuing.</p>
+            <h2 id="checkout-title">{{ p().checkout.reviewTitle }}</h2>
+            <p>{{ p().checkout.reviewBody }}</p>
             <div class="checkout-confirm__plan">
               <div class="checkout-confirm__heading">
                 <strong>{{ selected.label }}</strong>
@@ -358,41 +329,41 @@
               </div>
               <dl>
                 <div>
-                  <dt>{{ selected.interval === 'YEAR' ? 'Credits across the year' : 'Credits added' }}</dt>
+                  <dt>{{ selected.interval === 'YEAR' ? p().checkout.creditsYear : p().checkout.creditsAdded }}</dt>
                   <dd>
                     {{ selected.credits }}
-                    @if (selected.bonusCredits > 0) { <span>+ {{ selected.bonusCredits }} bonus</span> }
+                    @if (selected.bonusCredits > 0) { <span>+ {{ selected.bonusCredits }} {{ p().bonus }}</span> }
                   </dd>
                 </div>
                 @if (promoQuote(); as promo) {
-                  <div><dt>You save</dt><dd>{{ formatMoney(promo.discount + promo.promoDiscount, selected.currency) }}</dd></div>
+                  <div><dt>{{ p().checkout.youSave }}</dt><dd>{{ formatMoney(promo.discount + promo.promoDiscount, selected.currency) }}</dd></div>
                 } @else if (selected.discount > 0) {
-                  <div><dt>You save</dt><dd>{{ formatMoney(selected.discount, selected.currency) }}</dd></div>
+                  <div><dt>{{ p().checkout.youSave }}</dt><dd>{{ formatMoney(selected.discount, selected.currency) }}</dd></div>
                 }
                 @if (selected.periodDays !== null) {
-                  <div><dt>Plan access</dt><dd>{{ selected.periodDays }} days</dd></div>
-                  <div><dt>Credit delivery</dt><dd>{{ selected.interval === 'YEAR' ? 'Monthly for 12 months' : 'Added when payment clears' }}</dd></div>
+                  <div><dt>{{ p().checkout.access }}</dt><dd>{{ selected.periodDays }} {{ p().checkout.days }}</dd></div>
+                  <div><dt>{{ p().checkout.delivery }}</dt><dd>{{ selected.interval === 'YEAR' ? p().checkout.monthly12 : p().checkout.onPayment }}</dd></div>
                 } @else {
-                  <div><dt>Credit expiry</dt><dd>Never</dd></div>
+                  <div><dt>{{ p().checkout.expiry }}</dt><dd>{{ p().checkout.never }}</dd></div>
                 }
               </dl>
             </div>
 
             @if (purchaseChangesActivePlan()) {
-              <p class="checkout-warning">Switching plans activates the new plan immediately. Remaining access time on your current plan will not carry over; existing credit grants keep their own expiry dates.</p>
+              <p class="checkout-warning">{{ p().checkout.switchWarning }}</p>
             }
 
             <div class="promo-code">
               @if (promoQuote(); as promo) {
                 <div class="promo-code__applied" aria-live="polite">
                   <span>
-                    <strong>{{ promo.code }}</strong> applied · −{{ formatMoney(promo.promoDiscount, selected.currency) }}
+                    <strong>{{ promo.code }}</strong> {{ p().applied }} · −{{ formatMoney(promo.promoDiscount, selected.currency) }}
                     @if (promo.description) { <small>{{ promo.description }}</small> }
                   </span>
-                  <button type="button" class="promo-code__remove" (click)="removePromoCode()">Remove</button>
+                  <button type="button" class="promo-code__remove" (click)="removePromoCode()">{{ p().checkout.remove }}</button>
                 </div>
               } @else {
-                <label for="promo-code-input">Promo code</label>
+                <label for="promo-code-input">{{ p().checkout.promoCode }}</label>
                 <div class="promo-code__row">
                   <input
                     id="promo-code-input"
@@ -401,7 +372,7 @@
                     autocapitalize="characters"
                     spellcheck="false"
                     maxlength="40"
-                    placeholder="Enter code"
+                    [placeholder]="p().checkout.enterCode"
                     [value]="promoInput()"
                     [attr.aria-invalid]="promoError() ? 'true' : null"
                     aria-describedby="promo-code-error"
@@ -409,7 +380,7 @@
                     (keydown.enter)="$event.preventDefault(); applyPromoCode()"
                   />
                   <button type="button" class="checkout-secondary" [disabled]="!promoInput().trim() || promoChecking()" (click)="applyPromoCode()">
-                    {{ promoChecking() ? 'Checking…' : 'Apply' }}
+                    {{ promoChecking() ? p().checkout.checking : p().checkout.apply }}
                   </button>
                 </div>
                 <p id="promo-code-error" class="promo-code__error" role="alert">{{ promoError() }}</p>
@@ -417,7 +388,7 @@
             </div>
 
             <fieldset class="payment-methods">
-              <legend>Payment method</legend>
+              <legend>{{ p().checkout.method }}</legend>
               <label class="payment-method payment-method--selected">
                 <input type="radio" name="payment-method" value="bakong-khqr" checked />
                 <span class="payment-method__brand payment-method__brand--khqr" aria-hidden="true">
@@ -425,17 +396,17 @@
                 </span>
                 <span class="payment-method__copy">
                   <strong>Bakong KHQR</strong>
-                  <small>Pay with any supported Cambodian banking app</small>
+                  <small>{{ p().checkout.khqrHint }}</small>
                 </span>
                 <span class="payment-method__check" aria-hidden="true">✓</span>
               </label>
             </fieldset>
             <p class="checkout-confirm__note">
-              This is a <strong>one-time payment</strong> and <strong>will not renew automatically</strong>.
+              {{ p().checkout.oneTimeA }} <strong>{{ p().checkout.oneTime }}</strong> {{ p().checkout.oneTimeB }} <strong>{{ p().checkout.noRenew }}</strong>.
             </p>
             <div class="checkout-confirm__actions">
-              <button class="checkout-secondary" type="button" (click)="closeCheckout()">Cancel</button>
-              <button class="checkout-primary" type="submit" [disabled]="promoChecking()">Continue with KHQR</button>
+              <button class="checkout-secondary" type="button" (click)="closeCheckout()">{{ p().checkout.cancel }}</button>
+              <button class="checkout-primary" type="submit" [disabled]="promoChecking()">{{ p().checkout.continueKhqr }}</button>
             </div>
           </form>
         }
@@ -443,13 +414,13 @@
         @if (checkoutState() === 'creating') {
           <div class="checkout-state checkout-state--loading" aria-live="polite">
             <span class="checkout-spinner" aria-hidden="true"></span>
-            <h2 id="checkout-title">Preparing your QR code</h2>
+            <h2 id="checkout-title">{{ p().checkout.preparing }}</h2>
           </div>
         }
 
         @if (checkoutState() === 'pending' && payment(); as pendingPayment) {
           <div class="khqr-checkout" aria-live="polite">
-            <h2 id="checkout-title" class="sr-only">Pay with Bakong KHQR</h2>
+            <h2 id="checkout-title" class="sr-only">{{ p().checkout.payTitle }}</h2>
             <div class="khqr-card">
               <header class="khqr-card__header">
                 <img src="/assets/khqr/khqr-logo-white.svg" alt="KHQR" width="166" height="40" />
@@ -465,19 +436,19 @@
               <div class="khqr-card__divider" aria-hidden="true"></div>
               <div class="khqr-card__qr">
                 @if (qrDataUrl()) {
-                  <img [src]="qrDataUrl()" alt="Bakong KHQR payment code" width="300" height="300" />
+                  <img [src]="qrDataUrl()" [attr.alt]="p().checkout.qrAlt" width="300" height="300" />
                 } @else {
-                  <span class="checkout-spinner" aria-label="Generating QR code"></span>
+                  <span class="checkout-spinner" [attr.aria-label]="p().checkout.generating"></span>
                 }
               </div>
             </div>
             <div class="khqr-payment-status" [class.khqr-payment-status--ended]="secondsRemaining() === 0">
               <span class="khqr-card__spinner" aria-hidden="true"></span>
               <div>
-                <strong>{{ secondsRemaining() > 0 ? 'Waiting for payment' : 'Checking payment' }}</strong>
+                <strong>{{ secondsRemaining() > 0 ? p().checkout.waiting : p().checkout.checkingPayment }}</strong>
                 <span>
-                  @if (secondsRemaining() > 0) { Expires in {{ countdownLabel() }} }
-                  @else { Confirming the final status… }
+                  @if (secondsRemaining() > 0) { {{ p().checkout.expiresIn }} {{ countdownLabel() }} }
+                  @else { {{ p().checkout.confirming }} }
                 </span>
               </div>
             </div>
@@ -493,7 +464,7 @@
                 </div>
               </div>
             }
-            <p class="khqr-checkout__help">Scan with Bakong or any banking app that supports KHQR</p>
+            <p class="khqr-checkout__help">{{ p().checkout.scanHelp }}</p>
           </div>
         }
 
@@ -501,41 +472,41 @@
           <div class="checkout-state checkout-state--success" aria-live="polite">
             <span class="checkout-state__icon" aria-hidden="true">✓</span>
             @if (paidPayment.kind === 'PLAN') {
-              <h2 id="checkout-title">Your {{ paymentItemLabel() }} plan is active</h2>
+              <h2 id="checkout-title">{{ p().checkout.planActiveA }} {{ paymentItemLabel() }} {{ p().checkout.planActiveB }}</h2>
               <p>Bakong confirmed your payment and added {{ paidPayment.credits }} credits{{ paidPayment.interval === 'YEAR' ? ' for the first month; the next grants arrive monthly' : '' }}. Your workspace is covered through {{ subscriptionEnd() }}.</p>
             } @else {
-              <h2 id="checkout-title">{{ totalPackCredits(paidPayment) }} credits added</h2>
+              <h2 id="checkout-title">{{ totalPackCredits(paidPayment) }} {{ p().checkout.creditsAddedTitle }}</h2>
               <p>
-                Bakong confirmed your payment.
+                {{ p().checkout.confirmed }}
                 @if (paidPayment.bonusCredits > 0) { Your first-purchase bonus added {{ paidPayment.bonusCredits }} extra credits. }
-                These purchased credits do not expire.
+                {{ p().checkout.noExpire }}
               </p>
             }
             @if (paidPayment.creditBalance !== null && paidPayment.creditBalance !== undefined) {
-              <p class="checkout-balance">New balance: <strong>{{ paidPayment.creditBalance }} credits</strong></p>
+              <p class="checkout-balance">{{ p().checkout.newBalance }} <strong>{{ paidPayment.creditBalance }} {{ p().credits }}</strong></p>
             }
             @if (receipt()) {
               <div class="checkout-receipt-actions">
-                <button class="checkout-secondary" type="button" (click)="downloadReceipt()">Download PDF</button>
+                <button class="checkout-secondary" type="button" (click)="downloadReceipt()">{{ p().checkout.download }}</button>
               </div>
             }
-            <button class="checkout-primary" type="button" (click)="closeCheckout()">Done</button>
+            <button class="checkout-primary" type="button" (click)="closeCheckout()">{{ p().checkout.done }}</button>
           </div>
         }
 
         @if (checkoutState() === 'expired' || checkoutState() === 'failed') {
           <div class="checkout-state" aria-live="polite">
             <span class="checkout-state__icon checkout-state__icon--muted" aria-hidden="true">!</span>
-            <h2 id="checkout-title">{{ checkoutState() === 'expired' ? 'This QR code expired' : 'The payment could not be verified' }}</h2>
-            <p>No purchase was activated. Create a fresh QR code when you are ready to try again.</p>
-            <button class="checkout-primary" type="button" (click)="retryCheckout()">Generate a new QR</button>
+            <h2 id="checkout-title">{{ checkoutState() === 'expired' ? p().checkout.qrExpired : p().checkout.notVerified }}</h2>
+            <p>{{ p().checkout.nothingActivated }}</p>
+            <button class="checkout-primary" type="button" (click)="retryCheckout()">{{ p().checkout.newQr }}</button>
           </div>
         }
 
         @if (checkoutState() === 'error') {
           <div class="checkout-state" aria-live="assertive">
             <span class="checkout-state__icon checkout-state__icon--muted" aria-hidden="true">!</span>
-            <h2 id="checkout-title">We couldn’t open the payment</h2>
+            <h2 id="checkout-title">{{ p().checkout.couldNotOpen }}</h2>
             <p>{{ checkoutError() }}</p>
             <button class="checkout-primary" type="button" (click)="closeCheckout()">Close</button>
           </div>

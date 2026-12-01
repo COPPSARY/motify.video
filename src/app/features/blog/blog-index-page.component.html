@@ -2,9 +2,9 @@
   <app-navbar />
   <main class="blog-index">
     <header class="blog-index__hero">
-      <p>Motify blog</p>
-      <h1>Better product stories.<br />More useful launches.</h1>
-      <span>Practical guides for turning product truth into clear, on-brand video.</span>
+      <p>{{ p().blog.eyebrow }}</p>
+      <h1>{{ p().blog.title }}<br />{{ p().blog.title2 }}</h1>
+      <span>{{ p().blog.intro }}</span>
     </header>
 
     <section class="blog-index__featured" aria-labelledby="featured-post-title">
@@ -14,14 +14,14 @@
           <h2 id="featured-post-title">{{ post.title }}</h2>
           <span>{{ post.description }}</span>
         </div>
-        <a [routerLink]="['/blog', post.slug]">Read featured article <span aria-hidden="true">→</span></a>
+        <a [routerLink]="['/blog', post.slug]">{{ p().blog.featured }} <span aria-hidden="true">→</span></a>
       }
     </section>
 
     <section class="blog-index__library" aria-labelledby="all-articles-title">
       <div class="blog-index__section-heading">
-        <p>Field notes</p>
-        <h2 id="all-articles-title">All articles</h2>
+        <p>{{ p().blog.notes }}</p>
+        <h2 id="all-articles-title">{{ p().blog.all }}</h2>
       </div>
       <div class="blog-index__grid">
         @for (post of posts; track post.slug) {
@@ -33,7 +33,7 @@
             </div>
             <h3><a [routerLink]="['/blog', post.slug]">{{ post.title }}</a></h3>
             <p>{{ post.description }}</p>
-            <a class="blog-card__action" [routerLink]="['/blog', post.slug]">Read article <span aria-hidden="true">→</span></a>
+            <a class="blog-card__action" [routerLink]="['/blog', post.slug]">{{ p().blog.read }} <span aria-hidden="true">→</span></a>
           </article>
         }
       </div>

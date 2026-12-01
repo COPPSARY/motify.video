@@ -3,33 +3,29 @@
 
   <main class="partners">
     <header class="partners__header">
-      <h1>Partner with Motify.</h1>
-      <p class="partners__lead">
-        We collaborate with marketing and creative agencies, design studios, technology platforms, and creators who want to make motion graphics more accessible.
-      </p>
+      <h1>{{ t().title }}</h1>
+      <p class="partners__lead">{{ t().lead }}</p>
     </header>
 
     <section class="partners__enterprise" aria-labelledby="enterprise-title">
       <div>
-        <span class="partners__enterprise-label">For startups</span>
-        <h2 id="enterprise-title">Want to test Motify Enterprise with your team?</h2>
-        <p>
-          If you are building a startup and want to explore the Enterprise plan, send us a message. We would love to learn about your workflow and help you test Motify with your team.
-        </p>
+        <span class="partners__enterprise-label">{{ t().enterpriseLabel }}</span>
+        <h2 id="enterprise-title">{{ t().enterpriseTitle }}</h2>
+        <p>{{ t().enterpriseBody }}</p>
       </div>
-      <a href="mailto:hello@motify.video?subject=Motify%20Enterprise%20for%20my%20startup">Tell us about your startup</a>
+      <a href="mailto:hello@motify.video?subject=Motify%20Enterprise%20for%20my%20startup">{{ t().enterpriseCta }}</a>
     </section>
 
-    <section class="partners__contacts" aria-label="Contact channels">
+    <section class="partners__contacts" [attr.aria-label]="t().contactsAria">
       <div class="contact-entry">
         <div class="contact-entry__title-row">
           <svg class="contact-entry__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect width="20" height="16" x="2" y="4" rx="2"></rect>
             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
           </svg>
-          <h2>General Inquiries &amp; Partnerships</h2>
+          <h2>{{ t().generalTitle }}</h2>
         </div>
-        <p>For agency collaborations, technology integrations, co-marketing, and press.</p>
+        <p>{{ t().generalBody }}</p>
         <div class="contact-entry__actions">
           <a class="contact-entry__mail-btn" href="mailto:hello@motify.video">
             hello&#64;motify.video
@@ -40,7 +36,7 @@
             [class.is-copied]="copiedEmail() === 'hello@motify.video'"
             (click)="copyEmail('hello@motify.video')"
           >
-            {{ copiedEmail() === 'hello@motify.video' ? 'Copied ✓' : 'Copy' }}
+            {{ copiedEmail() === 'hello@motify.video' ? t().copied : t().copy }}
           </button>
         </div>
       </div>
@@ -53,9 +49,9 @@
             <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
             <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
           </svg>
-          <h2>Talk to Founder</h2>
+          <h2>{{ t().founderTitle }}</h2>
         </div>
-        <p>Speak directly with founder Sereyreaksa Prom about strategic partnerships, custom enterprise setups, or investment.</p>
+        <p>{{ t().founderBody }}</p>
         <div class="contact-entry__actions">
           <a class="contact-entry__mail-btn" href="mailto:sereyreaksa.prom@motify.video">
             sereyreaksa.prom&#64;motify.video
@@ -66,33 +62,19 @@
             [class.is-copied]="copiedEmail() === 'sereyreaksa.prom@motify.video'"
             (click)="copyEmail('sereyreaksa.prom@motify.video')"
           >
-            {{ copiedEmail() === 'sereyreaksa.prom@motify.video' ? 'Copied ✓' : 'Copy' }}
+            {{ copiedEmail() === 'sereyreaksa.prom@motify.video' ? t().copied : t().copy }}
           </button>
         </div>
       </div>
     </section>
 
-    <section class="partners__pillars" aria-label="Partnership collaboration areas">
-      <div class="pillar-entry">
-        <h3>Agencies &amp; Creative Studios</h3>
-        <p>
-          Help your clients launch faster. Use Motify to deliver accurate, brand-aligned motion graphics, UI demos, and changelog videos at scale.
-        </p>
-      </div>
-
-      <div class="pillar-entry">
-        <h3>Technology &amp; Platforms</h3>
-        <p>
-          Integrate with our video generation workflow. We collaborate with developer tool ecosystems, hosting platforms, and design tools.
-        </p>
-      </div>
-
-      <div class="pillar-entry">
-        <h3>Affiliates &amp; Creators</h3>
-        <p>
-          Share Motify with your audience of business owners, marketers, and creators, and earn recurring commissions on active workspaces.
-        </p>
-      </div>
+    <section class="partners__pillars" [attr.aria-label]="t().pillarsAria">
+      @for (pillar of t().pillars; track $index) {
+        <div class="pillar-entry">
+          <h3>{{ pillar.title }}</h3>
+          <p>{{ pillar.body }}</p>
+        </div>
+      }
     </section>
   </main>
 

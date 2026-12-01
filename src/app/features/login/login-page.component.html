@@ -1,19 +1,19 @@
 <main class="login-page">
   <section class="login-card" aria-labelledby="login-title">
-    <a class="login-card__brand" routerLink="/" aria-label="Motify home">
+    <a class="login-card__brand" routerLink="/" [attr.aria-label]="m().nav.homeAria">
       <img src="logo.svg" alt="" width="34" height="34" />
     </a>
 
     @if (verificationSentTo(); as address) {
       <header class="login-head">
-        <h1 id="login-title">Check your inbox</h1>
+        <h1 id="login-title">{{ l().checkInbox }}</h1>
         <p>
-          Enter the verification code sent to <strong>{{ address }}</strong>.
+          {{ l().codeSentTo }} <strong>{{ address }}</strong>.
         </p>
       </header>
       <form class="login-form" (ngSubmit)="verifyOtp()">
         <label class="login-field" for="verification-code">
-          <span>Verification code</span>
+          <span>{{ l().code }}</span>
           <input
             id="verification-code"
             name="verificationCode"
@@ -22,7 +22,7 @@
             autocomplete="one-time-code"
             pattern="[0-9]{6,10}"
             maxlength="10"
-            placeholder="Enter code"
+            [placeholder]="l().enterCode"
             [(ngModel)]="otpCode"
             autofocus
             required
@@ -31,24 +31,22 @@
         @if (error()) { <p class="login-form__error" role="alert">{{ error() }}</p> }
         @if (otpStatus()) { <p class="login-form__status" role="status">{{ otpStatus() }}</p> }
         <button class="login-google" type="submit" [disabled]="loading()">
-          {{ loading() ? 'Verifying…' : 'Verify email' }}
+          {{ loading() ? l().verifying : l().verify }}
         </button>
       </form>
       <div class="login-rule"></div>
       <p class="login-switch">
-        No code? <button type="button" [disabled]="loading()" (click)="resendOtp()">Resend it</button>
+        {{ l().noCode }} <button type="button" [disabled]="loading()" (click)="resendOtp()">{{ l().resend }}</button>
         <span aria-hidden="true">·</span>
-        <button type="button" [disabled]="loading()" (click)="setMode('signin')">Back to log in</button>
+        <button type="button" [disabled]="loading()" (click)="setMode('signin')">{{ l().backToLogin }}</button>
       </p>
     } @else {
       <header class="login-head">
         <h1 id="login-title">
-          {{ hasPendingPrompt ? 'Your prompt is waiting' : mode() === 'signup' ? 'Turn a prompt into a video' : 'Welcome back' }}
+          {{ hasPendingPrompt ? l().promptWaiting : mode() === 'signup' ? l().signupTitle : l().welcomeBack }}
         </h1>
         <p>
-          {{ hasPendingPrompt
-            ? 'Log in or create an account and Tiffy starts on it right away.'
-            : mode() === 'signup' ? 'You describe it. Motify makes it.' : 'Log in to keep making videos with Motify.' }}
+          {{ hasPendingPrompt ? l().promptWaitingBody : mode() === 'signup' ? l().signupBody : l().loginBody }}
         </p>
       </header>
 
@@ -59,24 +57,24 @@
           <path fill="#FBBC05" d="M6.39 13.91A6 6 0 0 1 6.08 12c0-.66.11-1.3.31-1.91V7.5H3.06A10 10 0 0 0 2 12c0 1.61.39 3.13 1.06 4.5l3.33-2.59Z" />
           <path fill="#EA4335" d="M12 5.96c1.47 0 2.79.51 3.83 1.51l2.87-2.87C16.96 2.96 14.7 2 12 2a9.98 9.98 0 0 0-8.94 5.5l3.33 2.59C7.18 7.72 9.39 5.96 12 5.96Z" />
         </svg>
-        Continue with Google
+        {{ l().google }}
       </button>
 
-      <div class="login-divider"><span>or use email</span></div>
+      <div class="login-divider"><span>{{ l().orEmail }}</span></div>
 
       <form class="login-form" (ngSubmit)="continueToMotify()">
         <label class="login-field" for="login-email">
-          <span class="login-sr">Email</span>
-          <input id="login-email" name="email" type="email" placeholder="Email address" autocomplete="email" [(ngModel)]="email" required />
+          <span class="login-sr">{{ l().email }}</span>
+          <input id="login-email" name="email" type="email" [placeholder]="l().emailPlaceholder" autocomplete="email" [(ngModel)]="email" required />
         </label>
         <label class="login-field" for="login-password">
-          <span class="login-sr">Password</span>
+          <span class="login-sr">{{ l().password }}</span>
           <span class="login-field__password">
             <input
               id="login-password"
               name="password"
               [type]="showPassword() ? 'text' : 'password'"
-              [placeholder]="mode() === 'signup' ? 'Password (8+ characters)' : 'Password'"
+              [placeholder]="mode() === 'signup' ? l().passwordNew : l().password"
               [autocomplete]="mode() === 'signup' ? 'new-password' : 'current-password'"
               minlength="8"
               [(ngModel)]="password"
@@ -85,7 +83,7 @@
             <button
               class="login-field__reveal"
               type="button"
-              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+              [attr.aria-label]="showPassword() ? l().hidePassword : l().showPassword"
               [attr.aria-pressed]="showPassword()"
               (click)="showPassword.set(!showPassword())"
             >
@@ -97,35 +95,35 @@
           <label class="login-terms" for="login-terms">
             <input id="login-terms" name="acceptTerms" type="checkbox" [(ngModel)]="acceptedTerms" required />
             <span>
-              I agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a>
-              and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.
+              {{ l().agreeA }} <a href="/terms" target="_blank" rel="noopener">{{ l().terms }}</a>
+              {{ l().and }} <a href="/privacy" target="_blank" rel="noopener">{{ l().privacy }}</a>.
             </span>
           </label>
         }
         @if (error()) { <p class="login-form__error" role="alert">{{ error() }}</p> }
         <button class="login-submit" type="submit" [disabled]="loading() || (mode() === 'signup' && !acceptedTerms)">
           @if (mode() === 'signup') {
-            {{ loading() ? 'Creating account…' : 'Create account' }}
+            {{ loading() ? l().creating : l().create }}
           } @else {
-            {{ loading() ? 'Logging in…' : 'Log in with email' }}
+            {{ loading() ? l().loggingIn : l().loginEmail }}
           }
         </button>
       </form>
 
       <!-- Google can create an account from either mode, so the notice stays in both. -->
       <p class="login-legal">
-        By continuing{{ mode() === 'signup' ? ' with Google' : '' }}, you agree to the
-        <a href="/terms" target="_blank" rel="noopener">Terms of Service</a>
-        and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.
+        {{ l().byContinuing }}{{ mode() === 'signup' ? l().withGoogle : '' }}{{ l().youAgree }}
+        <a href="/terms" target="_blank" rel="noopener">{{ l().terms }}</a>
+        {{ l().and }} <a href="/privacy" target="_blank" rel="noopener">{{ l().privacy }}</a>.
       </p>
 
       <div class="login-rule"></div>
 
       <p class="login-switch">
         @if (mode() === 'signup') {
-          Already have an account? <button type="button" (click)="setMode('signin')">Log in</button>
+          {{ l().haveAccount }} <button type="button" (click)="setMode('signin')">{{ l().logIn }}</button>
         } @else {
-          New to Motify? <button type="button" (click)="setMode('signup')">Create account</button>
+          {{ l().newTo }} <button type="button" (click)="setMode('signup')">{{ l().create }}</button>
         }
       </p>
     }

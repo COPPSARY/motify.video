@@ -13,6 +13,8 @@ import { NavbarComponent } from '../landing-page/components/navbar/navbar.compon
 import { SeoService } from '../../shared/services/seo.service';
 import { MotionTemplate, promptSegmentValue, renderTemplatePrompt, templateDefaults } from './template-library.data';
 import { TemplateStore } from './template-store';
+import { pageCopy } from '../../shared/i18n/page-copy';
+import { PAGES_COPY } from '../../shared/i18n/pages.i18n';
 
 @Component({
   selector: 'app-template-customize-page',
@@ -32,6 +34,7 @@ import { TemplateStore } from './template-store';
   styleUrl: './template-customize-page.component.css',
 })
 export class TemplateCustomizePageComponent {
+  protected readonly p = pageCopy(PAGES_COPY);
   private readonly document = inject(DOCUMENT);
   private readonly seo = inject(SeoService);
   private readonly slug = inject(ActivatedRoute).snapshot.paramMap.get('slug');

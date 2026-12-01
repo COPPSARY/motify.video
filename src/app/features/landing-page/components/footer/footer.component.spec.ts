@@ -2,12 +2,13 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { FooterComponent } from './footer.component';
 import { EXTERNAL_LINKS } from '../../../../shared/constants/external-links';
+import { INITIAL_LANG } from '../../../../shared/i18n/i18n.service';
 
 describe('FooterComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [FooterComponent],
-      providers: [provideRouter([])],
+      providers: [{ provide: INITIAL_LANG, useValue: 'en' }, provideRouter([])],
     }).compileComponents();
   });
 
@@ -54,7 +55,7 @@ describe('FooterComponent', () => {
 
     expect(logoImg).withContext('footer logo <img> should exist').not.toBeNull();
     expect(logoImg?.getAttribute('src')).toBe('logo.svg');
-    expect(compiled.textContent).toContain('Motion graphics, made easier for businesses, marketing teams, and agencies.');
+    expect(compiled.textContent).toContain('Video ads and product videos, made easy for small businesses, marketers, and agencies.');
     expect(logoImg?.src.endsWith('logo.svg')).withContext('resolved src should end with logo.svg').toBe(true);
   });
 

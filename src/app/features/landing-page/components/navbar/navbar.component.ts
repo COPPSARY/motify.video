@@ -19,6 +19,8 @@ import { EDITOR_AUTH_PATH, editorUrlForReturnPath } from '../../../../shared/con
 import { AuthService, type MotifyUser } from '../../../../shared/services/auth.service';
 import { BillingService } from '../../../../shared/services/billing.service';
 import { PromoBarComponent } from '../../../../shared/components/promo-bar/promo-bar.component';
+import { I18nService } from '../../../../shared/i18n/i18n.service';
+import { LangSwitchComponent } from '../../../../shared/i18n/lang-switch.component';
 
 @Component({
   selector: 'app-navbar',
@@ -28,6 +30,7 @@ import { PromoBarComponent } from '../../../../shared/components/promo-bar/promo
     RouterLink,
     RouterLinkActive,
     PromoBarComponent,
+    LangSwitchComponent,
     LucideArrowUpRight,
     LucideChevronDown,
     LucideLogOut,
@@ -40,6 +43,7 @@ import { PromoBarComponent } from '../../../../shared/components/promo-bar/promo
 export class NavbarComponent {
   protected readonly auth = inject(AuthService);
   private readonly billing = inject(BillingService);
+  protected readonly m = inject(I18nService).m;
   readonly logoSrc = 'logo.svg';
   readonly editorAuthPath = EDITOR_AUTH_PATH;
   protected readonly editorHref = computed(() =>

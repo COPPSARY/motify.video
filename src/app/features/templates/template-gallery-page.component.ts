@@ -25,6 +25,8 @@ import { LazyVideoDirective } from '../../shared/directives/lazy-video.directive
 import { SeoService } from '../../shared/services/seo.service';
 import { MotionTemplate, renderTemplatePrompt, templateAspect } from './template-library.data';
 import { TemplateStore } from './template-store';
+import { pageCopy } from '../../shared/i18n/page-copy';
+import { PAGES_COPY } from '../../shared/i18n/pages.i18n';
 
 @Component({
   selector: 'app-template-gallery-page',
@@ -44,6 +46,7 @@ import { TemplateStore } from './template-store';
   styleUrl: './template-gallery-page.component.css',
 })
 export class TemplateGalleryPageComponent implements OnDestroy {
+  protected readonly p = pageCopy(PAGES_COPY);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
   private readonly seo = inject(SeoService);

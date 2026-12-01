@@ -1,6 +1,7 @@
 import {
-  afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, signal, viewChild,
+  afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, signal, viewChild,
 } from '@angular/core';
+import { I18nService } from '../../shared/i18n/i18n.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -32,6 +33,8 @@ export class LoginPageComponent {
   readonly hasPendingPrompt = this.returnUrl.startsWith('/editor?') &&
     new URL(this.returnUrl, 'https://motify.invalid').searchParams.has('prompt');
   readonly loading = signal(false);
+  protected readonly m = inject(I18nService).m;
+  protected readonly l = computed(() => this.m().login);
   readonly error = signal('');
   readonly mode = signal<AuthMode>(
     this.route.snapshot.data['mode'] === 'signup' ? 'signup' : 'signin',
@@ -85,15 +88,15 @@ export class LoginPageComponent {
 
   async continueToMotify(): Promise<void> {
     if (!this.email || !this.password) {
-      this.error.set('Enter your email and password to continue.');
+      this.error.set(this.l().errors.missing);
       return;
     }
     if (this.mode() === 'signup' && this.password.length < 8) {
-      this.error.set('Choose a password of at least 8 characters.');
+      this.error.set(this.l().errors.short);
       return;
     }
     if (this.mode() === 'signup' && !this.acceptedTerms) {
-      this.error.set('Agree to the Terms & Conditions and Privacy Policy to create an account.');
+      this.error.set(this.l().errors.terms);
       return;
     }
     this.loading.set(true);
@@ -131,7 +134,7 @@ export class LoginPageComponent {
 
   async verifyOtp(): Promise<void> {
     if (!/^\d{6,10}$/.test(this.otpCode)) {
-      this.error.set('Enter the 6–10 digit code from your email.');
+      this.error.set(this.l().errors.code);
       return;
     }
     this.loading.set(true);
@@ -153,7 +156,7 @@ export class LoginPageComponent {
     try {
       await this.auth.resendSignupOtp(this.verificationSentTo());
       this.otpCode = '';
-      this.otpStatus.set('A new code was sent.');
+      this.otpStatus.set(this.l().errors.resent);
     } catch (error: unknown) {
       this.error.set(this.messageFor(error));
     } finally {
@@ -192,12 +195,12 @@ export class LoginPageComponent {
     // failure: send the user to the sign-in tab rather than a dead end.
     if (code?.code === 'ACCOUNT_ALREADY_EXISTS') {
       this.mode.set('signin');
-      return 'That account already exists. Log in instead.';
+      return this.l().errors.exists;
     }
     if (code?.message) return code.message;
     return this.mode() === 'signup'
-      ? 'We could not create your account. Check your details and try again.'
-      : 'We could not sign you in. Check your details and try again.';
+      ? this.l().errors.signupFailed
+      : this.l().errors.loginFailed;
   }
 
   private errorCode(error: unknown): string | undefined {

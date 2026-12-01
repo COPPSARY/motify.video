@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { I18nService } from '../../../../shared/i18n/i18n.service';
 import { ScrollRevealDirective } from '../../../../shared/directives/scroll-reveal.directive';
 
 /**
@@ -15,4 +16,6 @@ import { ScrollRevealDirective } from '../../../../shared/directives/scroll-reve
   templateUrl: './feature-bento.component.html',
   styleUrl: './feature-bento.component.css',
 })
-export class FeatureBentoComponent {}
+export class FeatureBentoComponent {
+  protected readonly m = inject(I18nService).m;
+}

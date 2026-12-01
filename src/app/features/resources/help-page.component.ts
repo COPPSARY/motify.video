@@ -1,7 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HELP_TOPICS } from '../../shared/data/help-topics.data';
-import { SeoService } from '../../shared/services/seo.service';
+import { HELP_TOPICS_KM } from '../../shared/data/help-topics.data.km';
+import { I18nService } from '../../shared/i18n/i18n.service';
+import { localizedSeo, pageCopy } from '../../shared/i18n/page-copy';
+import { RESOURCES_COPY } from './resources.i18n';
 import { FooterComponent } from '../landing-page/components/footer/footer.component';
 import { NavbarComponent } from '../landing-page/components/navbar/navbar.component';
 
@@ -14,14 +17,19 @@ import { NavbarComponent } from '../landing-page/components/navbar/navbar.compon
   styleUrl: './help-page.component.css',
 })
 export class HelpPageComponent {
-  readonly topics = HELP_TOPICS;
+  private readonly lang = inject(I18nService).lang;
+  protected readonly t = pageCopy(RESOURCES_COPY);
+  private readonly current = computed(() => (this.lang() === 'km' ? HELP_TOPICS_KM : HELP_TOPICS));
+
+  get topics() {
+    return this.current();
+  }
 
   constructor() {
-    inject(SeoService).apply({
-      title: 'Help & Product Guidance | Motify',
-      description:
-        'Help with Motify accounts, credits, Brand DNA, supported inputs, rendering, exports, troubleshooting, and feature availability.',
+    localizedSeo((lang) => ({
+      title: RESOURCES_COPY[lang].help.seoTitle,
+      description: RESOURCES_COPY[lang].help.seoDescription,
       path: '/help',
-    });
+    }));
   }
 }

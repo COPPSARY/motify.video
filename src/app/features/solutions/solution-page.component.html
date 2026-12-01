@@ -2,7 +2,7 @@
   <app-navbar />
   <main class="solution" [style.--accent]="page.accent ?? '#2758e6'">
     <nav class="solution__crumbs" aria-label="Breadcrumb">
-      <a routerLink="/">Home</a><span aria-hidden="true">/</span><span>{{ page.heading }}</span>
+      <a routerLink="/">{{ c().home }}</a><span aria-hidden="true">/</span><span>{{ page.heading }}</span>
     </nav>
 
     <header class="solution__hero" [class.solution__hero--wide]="page.shot">
@@ -10,26 +10,26 @@
         <h1>
           {{ page.heading }}
           @if (page.beta) {
-            <span class="solution__beta">Beta</span>
+            <span class="solution__beta">{{ c().beta }}</span>
           }
         </h1>
         <p class="solution__lead">{{ page.lead }}</p>
         <div class="solution__actions">
           <a class="solution__primary" routerLink="/login" [queryParams]="{ returnUrl: '/editor' }">
-            Create a video
+            {{ c().create }}
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" /></svg>
           </a>
-          <a class="solution__secondary" routerLink="/pricing">View pricing</a>
+          <a class="solution__secondary" routerLink="/pricing">{{ c().pricing }}</a>
         </div>
       </div>
       @if (!page.shot) {
-        <aside class="solution__preview" aria-label="Motify prompt workflow">
+        <aside class="solution__preview" [attr.aria-label]="c().previewAria">
           <div class="solution__preview-bar"><span></span><span></span><span></span><strong>Motify</strong></div>
           <div class="solution__preview-stage">
             <strong>{{ page.outcome }}</strong>
             <div class="solution__preview-lines"><i></i><i></i><i></i></div>
           </div>
-          <div class="solution__prompt" aria-hidden="true"><span>Ask Tiffy to refine…</span><b></b></div>
+          <div class="solution__prompt" aria-hidden="true"><span>{{ c().refine }}</span><b></b></div>
         </aside>
       }
     </header>
@@ -38,11 +38,11 @@
       <app-product-window class="solution__window" [shots]="shots" [accent]="page.accent ?? '#2758e6'" [eager]="true" />
     }
 
-    <section class="solution__statement" aria-label="Why Motify">
+    <section class="solution__statement" [attr.aria-label]="c().whyAria">
       <h2>{{ page.promise }}</h2>
     </section>
 
-    <section class="solution__benefits" aria-label="Key benefits">
+    <section class="solution__benefits" [attr.aria-label]="c().benefitsAria">
       @for (benefit of page.benefits; track benefit.title) {
         <article>
           <h3>{{ benefit.title }}</h3>
@@ -52,7 +52,7 @@
     </section>
 
     <section class="solution__workflow" aria-labelledby="workflow-title">
-      <h2 id="workflow-title">How it works</h2>
+      <h2 id="workflow-title">{{ c().how }}</h2>
       <ol>
         @for (step of page.steps; track step.number) {
           <li>
@@ -66,7 +66,7 @@
 
     @if (page.capabilities?.length) {
       <section class="solution__caps" aria-labelledby="caps-title">
-        <h2 id="caps-title">What it can do</h2>
+        <h2 id="caps-title">{{ c().can }}</h2>
         <div class="solution__caps-grid">
           @for (cap of page.capabilities; track cap.title) {
             <article>
@@ -79,7 +79,7 @@
     }
 
     <section class="solution__fit" aria-labelledby="fit-title">
-      <h2 id="fit-title">Made for</h2>
+      <h2 id="fit-title">{{ c().madeFor }}</h2>
       <div>
         <ul>
           @for (item of page.bestFor; track item) { <li>{{ item }}</li> }
@@ -89,7 +89,7 @@
     </section>
 
     <section class="solution__faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Questions, answered</h2>
+      <h2 id="faq-title">{{ c().faq }}</h2>
       <div>
         @for (faq of page.faqs; track faq.question) {
           <details><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>
@@ -98,7 +98,7 @@
     </section>
 
     <section class="solution__related" aria-labelledby="related-title">
-      <h2 id="related-title">More ways to make video</h2>
+      <h2 id="related-title">{{ c().more }}</h2>
       <div>
         @for (item of related; track item.slug) {
           <a [routerLink]="'/' + item.slug">
@@ -112,10 +112,10 @@
 
     <section class="solution__cta" aria-labelledby="cta-title">
       <div>
-        <h2 id="cta-title">Turn your next idea into motion.</h2>
-        <p>Start free. No card required.</p>
+        <h2 id="cta-title">{{ c().ctaTitle }}</h2>
+        <p>{{ c().ctaBody }}</p>
       </div>
-      <a routerLink="/login" [queryParams]="{ returnUrl: '/editor' }">Start creating <span aria-hidden="true">→</span></a>
+      <a routerLink="/login" [queryParams]="{ returnUrl: '/editor' }">{{ c().ctaButton }} <span aria-hidden="true">→</span></a>
     </section>
   </main>
   <app-footer />

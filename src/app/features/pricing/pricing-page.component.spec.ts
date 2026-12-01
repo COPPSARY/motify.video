@@ -12,6 +12,7 @@ import {
   type WorkspaceSubscription,
 } from '../../shared/services/billing.service';
 import { PricingPageComponent } from './pricing-page.component';
+import { INITIAL_LANG } from '../../shared/i18n/i18n.service';
 
 const user: MotifyUser = {
   id: 'user-1',
@@ -82,7 +83,7 @@ describe('PricingPageComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [PricingPageComponent],
-      providers: [
+      providers: [{ provide: INITIAL_LANG, useValue: 'en' }, 
         provideRouter([]),
         provideHttpClient(),
         { provide: AuthService, useValue: auth },

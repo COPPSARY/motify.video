@@ -12,6 +12,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LucideArrowUp } from '@lucide/angular';
 import { editorReturnPath } from '../../config/runtime-config';
+import { I18nService } from '../../i18n/i18n.service';
 
 /** The composer grows with the draft up to this height, then scrolls. */
 const PROMPT_MAX_HEIGHT = 208;
@@ -33,7 +34,9 @@ const TYPE_INTERVAL_MS = 14;
 })
 export class PromptComposerComponent implements OnDestroy {
   readonly inputId = input('motion-prompt');
-  readonly placeholder = input('Describe your video…');
+  /** Defaults to the current language's placeholder. */
+  readonly placeholder = input<string | undefined>(undefined);
+  protected readonly m = inject(I18nService).m;
 
   private readonly router = inject(Router);
   private readonly promptInput = viewChild<ElementRef<HTMLTextAreaElement>>('promptInput');

@@ -21,6 +21,7 @@
     "@angular/platform-server": "^19.2.0",
     "@angular/router": "^19.2.0",
     "@angular/ssr": "^19.2.22",
+    "@fontsource-variable/kantumruy-pro": "^5.3.0",
     "@fontsource/poppins": "^5.3.0",
     "@lucide/angular": "^1.26.0",
     "@vercel/analytics": "^2.0.1",

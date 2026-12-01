@@ -1,7 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { getHelpTopic, HELP_TOPICS, type HelpTopic } from '../../shared/data/help-topics.data';
-import { SeoService } from '../../shared/services/seo.service';
+import { HELP_TOPICS_KM } from '../../shared/data/help-topics.data.km';
+import { I18nService } from '../../shared/i18n/i18n.service';
+import { localizedSeo, pageCopy } from '../../shared/i18n/page-copy';
+import { RESOURCES_COPY } from './resources.i18n';
 import { FooterComponent } from '../landing-page/components/footer/footer.component';
 import { NavbarComponent } from '../landing-page/components/navbar/navbar.component';
 
@@ -16,32 +19,35 @@ import { NavbarComponent } from '../landing-page/components/navbar/navbar.compon
 export class HelpTopicPageComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  private readonly seo = inject(SeoService);
+  private readonly lang = inject(I18nService).lang;
+  protected readonly t = pageCopy(RESOURCES_COPY);
 
-  readonly allTopics = HELP_TOPICS;
+  private readonly found = getHelpTopic(
+    this.route.snapshot.paramMap.get('topic') ?? (this.route.snapshot.data['topic'] as string | undefined) ?? 'account',
+  );
+
+  readonly allTopics = computed(() => (this.lang() === 'km' ? HELP_TOPICS_KM : HELP_TOPICS));
 
   readonly topic = computed<HelpTopic>(() => {
-    const param = this.route.snapshot.paramMap.get('topic')
-      ?? this.route.snapshot.data['topic'] as string | undefined
-      ?? 'account';
-
-    const found = getHelpTopic(param);
-    if (!found) {
-      void this.router.navigate(['/help']);
-      return HELP_TOPICS[0];
-    }
-
-    this.seo.apply({
-      title: `${found.title} | Motify Help`,
-      description: found.overview,
-      path: `/help/${found.slug}`,
-    });
-
-    return found;
+    const id = this.found?.id ?? HELP_TOPICS[0].id;
+    return this.allTopics().find((topic) => topic.id === id) ?? HELP_TOPICS[0];
   });
 
   readonly otherTopics = computed(() => {
     const currentId = this.topic().id;
-    return this.allTopics.filter((t) => t.id !== currentId);
+    return this.allTopics().filter((t) => t.id !== currentId);
   });
+
+  constructor() {
+    if (!this.found) void this.router.navigate(['/help']);
+    localizedSeo((lang) => {
+      const id = this.found?.id ?? HELP_TOPICS[0].id;
+      const topic = (lang === 'km' ? HELP_TOPICS_KM : HELP_TOPICS).find((item) => item.id === id) ?? HELP_TOPICS[0];
+      return {
+        title: `${topic.title} ${RESOURCES_COPY[lang].help.seoTopicSuffix}`,
+        description: topic.overview,
+        path: `/help/${topic.slug}`,
+      };
+    });
+  }
 }

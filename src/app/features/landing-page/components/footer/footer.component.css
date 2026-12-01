@@ -61,6 +61,10 @@
   line-height: 1.55;
 }
 
+.footer__lang {
+  margin-top: 1.25rem;
+}
+
 .footer__socials {
   display: flex;
   gap: 0.55rem;

@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { AboutPageComponent } from './about-page.component';
+import { ABOUT_COPY } from './about-page.i18n';
 
 describe('AboutPageComponent', () => {
   beforeEach(async () => {
@@ -11,25 +12,22 @@ describe('AboutPageComponent', () => {
     }).compileComponents();
   });
 
-  it('renders the motion graphics positioning and primary use cases', () => {
+  it('renders who Motify is and what people make with it, in Khmer by default', () => {
     const fixture = TestBed.createComponent(AboutPageComponent);
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
     const text = compiled.textContent ?? '';
 
-    expect(text).toContain('About Motify: Motion graphics, made easier');
-    expect(text).toContain('Cambodian-led startup');
-    expect(text).toContain('Animated ads');
-    expect(text).toContain('Product animations');
-    expect(text).toContain('Explainer videos');
-    expect(text).toContain('Marketing and social content');
-    expect(text).toContain('AI helps with the production process.');
-    expect(text).toContain('Good motion starts with understanding.');
-    expect(text).toContain('Their understanding and creative direction are what make the work distinct.');
-    expect(text).toContain('Have an idea? Put it in motion.');
+    const copy = ABOUT_COPY.km;
+    expect(text).toContain(copy.title);
+    expect(text).toContain(copy.heroA);
+    for (const use of copy.uses) expect(text).toContain(use.strong);
+    expect(text).toContain(copy.aiNote);
+    expect(text).toContain(copy.understandingTitle);
+    expect(text).toContain(copy.missionCta);
     expect(compiled.querySelectorAll('.about__uses-grid li').length).toBe(4);
-    expect(compiled.querySelector<HTMLAnchorElement>('.about__button')?.textContent).toContain('Try Motify');
+    expect(compiled.querySelector<HTMLAnchorElement>('.about__button')?.textContent).toContain(ABOUT_COPY.km.tryIt);
     expect(text).not.toContain('—');
   });
 
@@ -47,7 +45,7 @@ describe('AboutPageComponent', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.textContent).toContain('Built by COPPSARY');
+    expect(compiled.textContent).toContain(ABOUT_COPY.km.teamTitle);
     expect(compiled.querySelectorAll('.about__team-member').length).toBe(6);
   });
 });

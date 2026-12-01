@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, effect, inject, OnInit } from '@ang
 import { DOCUMENT } from '@angular/common';
 import { Router } from '@angular/router';
 import { PromotionService } from '../../services/promotion.service';
+import { I18nService } from '../../i18n/i18n.service';
 
 /** The thin sale bar over the navbar. Clicking it claims the code and opens /pricing. */
 @Component({
@@ -10,20 +11,20 @@ import { PromotionService } from '../../services/promotion.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (promo.showBar() && promo.live(); as live) {
-      <div class="promo-bar" role="region" aria-label="Sale">
+      <div class="promo-bar" role="region" [attr.aria-label]="m().promo.aria">
         <span class="promo-bar__dots" aria-hidden="true"></span>
         <button type="button" class="promo-bar__main" (click)="claim()">
           <span class="promo-bar__tag">{{ live.title }}</span>
-          <span class="promo-bar__percent">{{ live.percent }}% off <em>every plan</em></span>
-          <span class="promo-bar__clock" aria-label="Time left">
-            @if (promo.remaining().days !== '00') { <b>{{ promo.remaining().days }}</b><i>d</i> }
-            <b>{{ promo.remaining().hours }}</b><i>h</i>
-            <b>{{ promo.remaining().minutes }}</b><i>m</i>
-            <b>{{ promo.remaining().seconds }}</b><i>s</i>
+          <span class="promo-bar__percent">{{ live.percent }}{{ m().promo.off }} <em>{{ m().promo.everyPlan }}</em></span>
+          <span class="promo-bar__clock" [attr.aria-label]="m().promo.timeLeft">
+            @if (promo.remaining().days !== '00') { <b>{{ promo.remaining().days }}</b><i>{{ m().promo.d }}</i> }
+            <b>{{ promo.remaining().hours }}</b><i>{{ m().promo.h }}</i>
+            <b>{{ promo.remaining().minutes }}</b><i>{{ m().promo.m }}</i>
+            <b>{{ promo.remaining().seconds }}</b><i>{{ m().promo.s }}</i>
           </span>
-          <span class="promo-bar__cta">Use {{ live.code }} <span aria-hidden="true">→</span></span>
+          <span class="promo-bar__cta">{{ m().promo.use }} {{ live.code }} <span aria-hidden="true">→</span></span>
         </button>
-        <button type="button" class="promo-bar__close" aria-label="Hide sale banner" (click)="promo.dismissBar()">×</button>
+        <button type="button" class="promo-bar__close" [attr.aria-label]="m().promo.hide" (click)="promo.dismissBar()">×</button>
       </div>
     }
   `,
@@ -141,6 +142,7 @@ import { PromotionService } from '../../services/promotion.service';
 })
 export class PromoBarComponent implements OnInit {
   protected readonly promo = inject(PromotionService);
+  protected readonly m = inject(I18nService).m;
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
 

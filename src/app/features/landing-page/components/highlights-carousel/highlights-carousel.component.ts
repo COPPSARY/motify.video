@@ -11,9 +11,12 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
+import { I18nService } from '../../../../shared/i18n/i18n.service';
+import type { Messages } from '../../../../shared/i18n/messages.en';
 
 export interface HighlightClip {
-  readonly category: string;
+  /** Key into the messages' highlight categories. */
+  readonly category: keyof Messages['highlights']['categories'];
   readonly title: string;
   readonly video: string;
   readonly poster: string;
@@ -21,16 +24,16 @@ export interface HighlightClip {
 
 /** Real videos made with Motify. The ones the hero does not show come first. */
 export const HIGHLIGHT_CLIPS: readonly HighlightClip[] = [
-  { category: 'SaaS video', title: 'Animated SaaS workflow', video: 'assets/claude.webm', poster: 'assets/showcase/posters/claude.jpg' },
-  { category: 'SaaS video', title: 'BookMeBus', video: 'assets/showcase/bookmebus.webm', poster: 'assets/showcase/posters/bookmebus.jpg' },
-  { category: 'SaaS video', title: 'KiriTTS', video: 'assets/showcase/kiritts.webm', poster: 'assets/showcase/posters/kiritts.jpg' },
-  { category: 'Ad', title: 'Motiks editorial ad', video: 'assets/showcase/motiks-editorial-ad.webm', poster: 'assets/showcase/posters/motiks-editorial-ad.jpg' },
-  { category: 'Motion graphics', title: 'Porco Rosso, Just Breathe', video: 'assets/showcase/porco-rosso-just-breathe.webm', poster: 'assets/showcase/posters/porco-rosso-just-breathe.jpg' },
-  { category: 'Product demo', title: 'Motify test run', video: 'assets/showcase/motify-test-run.webm', poster: 'assets/showcase/posters/motify-test-run.jpg' },
-  { category: 'Launch video', title: 'TobSar product launch', video: 'assets/showcase/tobsar-product-launch.webm', poster: 'assets/showcase/posters/tobsar-product-launch.jpg' },
-  { category: 'Ad', title: 'Motiks Spicy Curls', video: 'assets/showcase/motiks-spicy-curls.webm', poster: 'assets/showcase/posters/motiks-spicy-curls.jpg' },
-  { category: 'Motion graphics', title: 'Paper Moon', video: 'assets/showcase/paper-moon.webm', poster: 'assets/showcase/posters/paper-moon.jpg' },
-  { category: 'Product demo', title: 'Morakot CBS walkthrough', video: 'assets/showcase/morakot-cbs-walkthrough.webm', poster: 'assets/showcase/posters/morakot-cbs-walkthrough.jpg' },
+  { category: 'saas', title: 'Animated SaaS workflow', video: 'assets/claude.webm', poster: 'assets/showcase/posters/claude.jpg' },
+  { category: 'saas', title: 'BookMeBus', video: 'assets/showcase/bookmebus.webm', poster: 'assets/showcase/posters/bookmebus.jpg' },
+  { category: 'saas', title: 'KiriTTS', video: 'assets/showcase/kiritts.webm', poster: 'assets/showcase/posters/kiritts.jpg' },
+  { category: 'ad', title: 'Motiks editorial ad', video: 'assets/showcase/motiks-editorial-ad.webm', poster: 'assets/showcase/posters/motiks-editorial-ad.jpg' },
+  { category: 'motion', title: 'Porco Rosso, Just Breathe', video: 'assets/showcase/porco-rosso-just-breathe.webm', poster: 'assets/showcase/posters/porco-rosso-just-breathe.jpg' },
+  { category: 'demo', title: 'Motify test run', video: 'assets/showcase/motify-test-run.webm', poster: 'assets/showcase/posters/motify-test-run.jpg' },
+  { category: 'launch', title: 'TobSar product launch', video: 'assets/showcase/tobsar-product-launch.webm', poster: 'assets/showcase/posters/tobsar-product-launch.jpg' },
+  { category: 'ad', title: 'Motiks Spicy Curls', video: 'assets/showcase/motiks-spicy-curls.webm', poster: 'assets/showcase/posters/motiks-spicy-curls.jpg' },
+  { category: 'motion', title: 'Paper Moon', video: 'assets/showcase/paper-moon.webm', poster: 'assets/showcase/posters/paper-moon.jpg' },
+  { category: 'demo', title: 'Morakot CBS walkthrough', video: 'assets/showcase/morakot-cbs-walkthrough.webm', poster: 'assets/showcase/posters/morakot-cbs-walkthrough.jpg' },
 ];
 
 /**
@@ -50,6 +53,7 @@ export const HIGHLIGHT_CLIPS: readonly HighlightClip[] = [
 })
 export class HighlightsCarouselComponent {
   readonly clips = HIGHLIGHT_CLIPS;
+  protected readonly m = inject(I18nService).m;
   readonly active = signal(0);
   /** The visitor's choice; Pause stops playback and auto-advance. */
   readonly playing = signal(true);

@@ -3,7 +3,7 @@
 
   @if (template(); as selected) {
     <main class="customize-page">
-      <a class="back-link" routerLink="/templates"><svg lucideArrowLeft aria-hidden="true"></svg> All templates</a>
+      <a class="back-link" routerLink="/templates"><svg lucideArrowLeft aria-hidden="true"></svg> {{ p().customize.all }}</a>
 
       <header class="customize-header">
         <h1>{{ selected.title }}</h1>
@@ -12,8 +12,8 @@
       @if (selected.special) {
         <section class="agent-workflow" aria-labelledby="agent-workflow-title">
           <div>
-            <h2 id="agent-workflow-title">Before you use this in Motify</h2>
-            <p>Copy this prompt into your coding agent with the product codebase open. When it returns <code>&lt;direction&gt;</code> and <code>&lt;structure&gt;</code>, paste those two blocks into Motify.</p>
+            <h2 id="agent-workflow-title">{{ p().customize.agentTitle }}</h2>
+            <p>{{ p().customize.agentBody }}</p>
           </div>
         </section>
       }
@@ -22,10 +22,10 @@
         <section class="prompt-panel" aria-labelledby="prompt-preview-title">
           <div class="prompt-panel__top">
             <div>
-              <p>{{ selected.special ? 'Agent prompt' : 'Prompt' }}</p>
-              <h2 id="prompt-preview-title">Live preview</h2>
+              <p>{{ selected.special ? p().customize.agentPrompt : p().customize.prompt }}</p>
+              <h2 id="prompt-preview-title">{{ p().customize.live }}</h2>
             </div>
-            <span><i></i> Highlighted text is customizable</span>
+            <span><i></i> {{ p().customize.highlighted }}</span>
           </div>
 
           <div class="prompt-preview">
@@ -41,9 +41,9 @@
 
         <aside class="customize-controls" aria-labelledby="controls-title">
           <div class="customize-controls__heading">
-            <p>Customize prompt</p>
-            <h2 id="controls-title">Make it yours</h2>
-            <span>Change any of these, or leave them blank to keep the default. They fill the highlighted parts of the prompt.</span>
+            <p>{{ p().customize.customizeLabel }}</p>
+            <h2 id="controls-title">{{ p().customize.makeItYours }}</h2>
+            <span>{{ p().customize.help }}</span>
           </div>
 
           <div class="field-list">
@@ -78,32 +78,32 @@
           <div class="control-actions">
             <button type="button" class="copy-button" (click)="copyPrompt()">
               @if (copied()) {
-                <svg lucideCheck aria-hidden="true"></svg> {{ selected.special ? 'Agent prompt copied' : 'Prompt copied' }}
+                <svg lucideCheck aria-hidden="true"></svg> {{ selected.special ? p().customize.agentCopied : p().customize.promptCopied }}
               } @else {
-                <svg lucideClipboard aria-hidden="true"></svg> {{ selected.special ? 'Copy agent prompt' : 'Copy prompt' }}
+                <svg lucideClipboard aria-hidden="true"></svg> {{ selected.special ? p().customize.copyAgent : p().customize.copyPrompt }}
               }
             </button>
-            <button type="button" class="reset-button" (click)="reset()"><svg lucideRotateCcw aria-hidden="true"></svg> Reset</button>
+            <button type="button" class="reset-button" (click)="reset()"><svg lucideRotateCcw aria-hidden="true"></svg> {{ p().customize.reset }}</button>
           </div>
-          <p class="copy-status" aria-live="polite">{{ copied() ? 'Copied to your clipboard.' : '' }}</p>
+          <p class="copy-status" aria-live="polite">{{ copied() ? p().customize.clipboard : '' }}</p>
         </aside>
       </div>
     </main>
   } @else if (store.state() === 'loading' || !store.settled()) {
     <main class="template-not-found" aria-busy="true">
-      <p>Loading template…</p>
+      <p>{{ p().customize.loading }}</p>
     </main>
   } @else if (store.state() === 'error') {
     <main class="template-not-found">
-      <h1>Templates could not be loaded.</h1>
-      <button type="button" (click)="store.retry()">Retry</button>
+      <h1>{{ p().customize.failed }}</h1>
+      <button type="button" (click)="store.retry()">{{ p().customize.retry }}</button>
     </main>
   } @else {
     <main class="template-not-found">
-      <p>404 / Template missing</p>
-      <h1>This template slipped out of frame.</h1>
-      <span>The link may be outdated, or the template is no longer in the library.</span>
-      <a routerLink="/templates"><svg lucideArrowLeft aria-hidden="true"></svg> Back to templates</a>
+      <p>{{ p().customize.missingCode }}</p>
+      <h1>{{ p().customize.missingTitle }}</h1>
+      <span>{{ p().customize.missingBody }}</span>
+      <a routerLink="/templates"><svg lucideArrowLeft aria-hidden="true"></svg> {{ p().customize.back }}</a>
     </main>
   }
 

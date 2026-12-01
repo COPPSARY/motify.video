@@ -3,6 +3,7 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   HostListener,
   OnDestroy,
   inject,
@@ -33,6 +34,7 @@ import { PromotionService } from '../../shared/services/promotion.service';
 import { PromoHeroComponent } from '../../shared/components/promo-hero/promo-hero.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { downloadReceiptPdf } from '../../shared/utils/receipt-pdf';
+import { I18nService } from '../../shared/i18n/i18n.service';
 
 type CheckoutState = 'idle' | 'confirming' | 'creating' | 'pending' | 'paid' | 'expired' | 'failed' | 'error';
 type CatalogStatus = 'loading' | 'ready' | 'unavailable';
@@ -83,9 +85,6 @@ export interface ComparisonColumn {
   readonly price: string;
 }
 
-/** The longest video each plan can make, as the API enforces it (film-limits.ts, film-length.ts). */
-const FREE_VIDEO_LENGTH = 'Up to 10 seconds';
-const PAID_VIDEO_LENGTH = 'Up to 3 minutes';
 const PLAN_IDS: readonly KnownPlanId[] = ['starter', 'pro', 'studio'];
 
 function fallbackPlan(id: KnownPlanId, name: string, price: number, credits: number, available: boolean): BillingPlan {
@@ -117,6 +116,9 @@ export class PricingPageComponent implements OnDestroy {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   protected readonly promo = inject(PromotionService);
+  private readonly i18n = inject(I18nService);
+  /** The pricing page's copy in the current language. */
+  protected readonly p = computed(() => this.i18n.m().pricing);
 
   readonly plans = signal<readonly BillingPlan[]>(FALLBACK_PLANS);
   readonly planCatalogStatus = signal<CatalogStatus>('loading');
@@ -185,23 +187,24 @@ export class PricingPageComponent implements OnDestroy {
 
   planButton(id: KnownPlanId): PlanButtonState {
     if (this.planCatalogStatus() === 'loading') {
-      return { label: 'Loading pricing…', type: 'disabled', disabled: true };
+      return { label: this.p().buttons.loading, type: 'disabled', disabled: true };
     }
     if (this.planCatalogStatus() === 'unavailable') {
-      return { label: 'Pricing unavailable', type: 'disabled', disabled: true };
+      return { label: this.p().buttons.unavailablePricing, type: 'disabled', disabled: true };
     }
     if (!this.canPurchasePlan(id)) {
-      return { label: 'Unavailable', type: 'disabled', disabled: true };
+      return { label: this.p().buttons.unavailable, type: 'disabled', disabled: true };
     }
 
     const subscription = this.subscription();
-    let label = 'Select plan';
+    const buttons = this.p().buttons;
+    let label = buttons.select;
     if (subscription?.status === 'expired' && subscription.plan === id) {
-      label = `Renew ${this.plan(id).name}`;
+      label = `${buttons.renew} ${this.plan(id).name}`;
     } else if (this.isActivePlan(id)) {
-      label = 'Extend plan';
+      label = buttons.extend;
     } else if (this.isUpgrade(id)) {
-      label = 'Upgrade';
+      label = buttons.upgrade;
     }
 
     const disabled = this.initializing() || this.checkoutState() === 'creating';
@@ -303,32 +306,34 @@ export class PricingPageComponent implements OnDestroy {
 
   /** The comparison table's plans, priced for the billing period shown above it. */
   comparisonColumns(): readonly ComparisonColumn[] {
+    const p = this.p();
     const price = (id: KnownPlanId) => this.planCatalogStatus() === 'ready'
-      ? `${this.formatMoney(this.planPromoPrice(id), this.plan(id).currency)} / month`
+      ? `${this.formatMoney(this.planPromoPrice(id), this.plan(id).currency)} ${p.perMonth}`
       : '—';
     return [
-      { id: 'free', name: 'Free', price: `${this.formatMoney(0, 'USD')} / month` },
+      { id: 'free', name: p.free, price: `${this.formatMoney(0, 'USD')} ${p.perMonth}` },
       { id: 'starter', name: this.plan('starter').name, price: price('starter') },
       { id: 'pro', name: this.plan('pro').name, price: price('pro') },
-      { id: 'enterprise', name: 'Enterprise', price: 'Custom' },
+      { id: 'enterprise', name: p.enterprise, price: p.custom },
     ];
   }
 
   /** What each plan includes, kept in step with the cards above it. */
   comparisonSections(): readonly ComparisonSection[] {
-    const monthly = (id: KnownPlanId) => `${this.plan(id).creditsPerMonth} a month`;
+    const c = this.p().compare;
+    const monthly = (id: KnownPlanId) => `${this.plan(id).creditsPerMonth} ${c.aMonth}`;
     return [
       {
-        title: 'Making videos',
+        title: c.making,
         rows: [
-          { label: 'Credits', cells: ['30 on sign up', monthly('starter'), monthly('pro'), 'Custom allowance'] },
-          { label: 'Video length', cells: [FREE_VIDEO_LENGTH, PAID_VIDEO_LENGTH, PAID_VIDEO_LENGTH, PAID_VIDEO_LENGTH] },
-          { label: 'AI video editor', cells: [true, true, true, true] },
-          { label: 'AI voiceovers', cells: [false, true, true, true] },
+          { label: c.credits, cells: [c.freeCredits, monthly('starter'), monthly('pro'), c.customAllowance] },
+          { label: c.length, cells: [c.freeLength, c.paidLength, c.paidLength, c.paidLength] },
+          { label: c.videoEditor, cells: [true, true, true, true] },
+          { label: c.voiceovers, cells: [false, true, true, true] },
         ],
       },
       {
-        title: 'AI models',
+        title: c.models,
         rows: [
           { label: 'Claude Sonnet 5.5', logo: '/models/claude.svg', cells: [true, true, true, true] },
           { label: 'Claude Opus 5.5', logo: '/models/claude.svg', cells: [false, true, true, true] },
@@ -338,36 +343,37 @@ export class PricingPageComponent implements OnDestroy {
         ],
       },
       {
-        title: 'Brand and workflow',
+        title: c.brand,
         rows: [
-          { label: 'Brand DNA', cells: [false, true, true, 'Multiple'] },
-          { label: 'Version history', cells: [false, true, true, true] },
-          { label: 'Templates and reference videos', cells: [false, false, true, true] },
-          { label: 'Site Intelligence', cells: [false, false, true, true] },
+          { label: 'Brand DNA', cells: [false, true, true, c.multiple] },
+          { label: c.versions, cells: [false, true, true, true] },
+          { label: c.templates, cells: [false, false, true, true] },
+          { label: c.site, cells: [false, false, true, true] },
         ],
       },
       {
-        title: 'Exports',
+        title: c.exportsTitle,
         rows: [
-          { label: 'Exports', cells: ['Unlimited', 'Unlimited', 'Unlimited', 'Unlimited'] },
-          { label: 'Export quality', cells: ['Up to 4K', 'Up to 4K', 'Up to 4K', 'Up to 4K'] },
-          { label: 'No watermark', cells: [false, true, true, true] },
-          { label: 'Multi-format exports', cells: [false, false, true, true] },
+          { label: c.exports, cells: [c.unlimited, c.unlimited, c.unlimited, c.unlimited] },
+          { label: c.quality, cells: [c.upTo4k, c.upTo4k, c.upTo4k, c.upTo4k] },
+          { label: c.watermark, cells: [false, true, true, true] },
+          { label: c.multiFormat, cells: [false, false, true, true] },
         ],
       },
       {
-        title: 'Support',
+        title: c.support,
         rows: [
-          { label: 'Support', cells: ['Standard', 'Priority', 'Priority', 'Priority team'] },
-          { label: 'Personalized onboarding', cells: [false, false, false, true] },
-          { label: 'Lowest cost per credit', cells: [false, false, false, true] },
+          { label: c.support, cells: [c.standard, c.priority, c.priority, c.priorityTeam] },
+          { label: c.onboarding, cells: [false, false, false, true] },
+          { label: c.lowest, cells: [false, false, false, true] },
         ],
       },
     ];
   }
 
   planCatalogMessage(): string {
-    return this.planCatalogStatus() === 'loading' ? 'Loading pricing…' : 'Pricing unavailable';
+    const buttons = this.p().buttons;
+    return this.planCatalogStatus() === 'loading' ? buttons.loading : buttons.unavailablePricing;
   }
 
   formatMoney(amount: number, currency: string): string {
@@ -391,7 +397,7 @@ export class PricingPageComponent implements OnDestroy {
     await this.beginPurchase({
       purchase: { plan: planId, interval: this.billingInterval() },
       kind: 'PLAN',
-      label: `${plan.name} · ${interval === 'YEAR' ? 'Yearly' : 'Monthly'}`,
+      label: `${plan.name} · ${interval === 'YEAR' ? this.p().yearly : this.p().monthly}`,
       amount: quote.price,
       listAmount: quote.listPrice,
       discount: quote.listPrice - quote.price,

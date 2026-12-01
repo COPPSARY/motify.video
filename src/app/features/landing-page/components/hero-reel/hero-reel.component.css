@@ -54,8 +54,10 @@
 }
 
 .reel__caption-kind {
+  flex: none;
   color: var(--motify-text-primary);
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .reel__caption-mark {

@@ -7,6 +7,8 @@ import { PaymentReceiptComponent } from '../../shared/components/payment-receipt
 import { AuthService } from '../../shared/services/auth.service';
 import { BillingService, type PaymentReceipt } from '../../shared/services/billing.service';
 import { SeoService } from '../../shared/services/seo.service';
+import { pageCopy } from '../../shared/i18n/page-copy';
+import { PAGES_COPY } from '../../shared/i18n/pages.i18n';
 
 type ReceiptState = 'loading' | 'ready' | 'not-found' | 'not-paid' | 'error';
 
@@ -23,6 +25,7 @@ type ReceiptState = 'loading' | 'ready' | 'not-found' | 'not-paid' | 'error';
   styleUrl: './receipt-page.component.css',
 })
 export class ReceiptPageComponent {
+  protected readonly p = pageCopy(PAGES_COPY);
   private readonly auth = inject(AuthService);
   private readonly billing = inject(BillingService);
   private readonly route = inject(ActivatedRoute);

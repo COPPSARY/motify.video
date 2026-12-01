@@ -1,9 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { HIGHLIGHT_CLIPS, HighlightsCarouselComponent } from './highlights-carousel.component';
+import { INITIAL_LANG } from '../../../../shared/i18n/i18n.service';
 
 describe('HighlightsCarouselComponent', () => {
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [HighlightsCarouselComponent] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [HighlightsCarouselComponent],
+      providers: [{ provide: INITIAL_LANG, useValue: 'en' }],
+    }).compileComponents();
   });
 
   it('renders every clip as a poster, downloading nothing until the section is near the screen', () => {

@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { useMotion } from '../../../../shared/motion/gsap-loader';
 import { LandingDemoStore } from '../../landing-demo';
+import { I18nService } from '../../../../shared/i18n/i18n.service';
 
 const FADE_MS = 150;
 
@@ -28,14 +29,14 @@ const FADE_MS = 150;
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="reel" class="reel" aria-label="Videos made with Motify">
+    <section id="reel" class="reel" [attr.aria-label]="m().reel.aria">
       <figure class="reel__frame">
         <video
           #video
           class="reel__video"
           [class.is-swapping]="swapping()"
           [attr.poster]="store.active().poster"
-          [attr.aria-label]="store.active().caption + ', made with Motify'"
+          [attr.aria-label]="store.active().caption + ', ' + m().reel.madeWith"
           muted
           loop
           playsinline
@@ -46,7 +47,7 @@ const FADE_MS = 150;
         <span class="reel__caption-mark" aria-hidden="true"></span>
         <span class="reel__caption-kind">{{ store.active().label }}</span>
         <span class="reel__caption-dot" aria-hidden="true">·</span>
-        {{ store.active().caption }}, made with Motify.
+        {{ store.active().caption }}, {{ m().reel.madeWith }}.
       </p>
     </section>
   `,
@@ -54,6 +55,7 @@ const FADE_MS = 150;
 })
 export class HeroReelComponent {
   protected readonly store = inject(LandingDemoStore);
+  protected readonly m = inject(I18nService).m;
   protected readonly swapping = signal(false);
   private readonly videoRef = viewChild.required<ElementRef<HTMLVideoElement>>('video');
   /** Set once the reel is near the viewport; until then nothing downloads. */

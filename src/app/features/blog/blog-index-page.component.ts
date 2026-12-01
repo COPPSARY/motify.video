@@ -4,6 +4,8 @@ import { BLOG_POSTS } from '../../shared/data/blog-posts.data';
 import { SeoService } from '../../shared/services/seo.service';
 import { FooterComponent } from '../landing-page/components/footer/footer.component';
 import { NavbarComponent } from '../landing-page/components/navbar/navbar.component';
+import { pageCopy } from '../../shared/i18n/page-copy';
+import { PAGES_COPY } from '../../shared/i18n/pages.i18n';
 
 @Component({
   selector: 'app-blog-index-page',
@@ -14,6 +16,7 @@ import { NavbarComponent } from '../landing-page/components/navbar/navbar.compon
   styleUrl: './blog-index-page.component.css',
 })
 export class BlogIndexPageComponent {
+  protected readonly p = pageCopy(PAGES_COPY);
   readonly posts = BLOG_POSTS;
 
   constructor() {

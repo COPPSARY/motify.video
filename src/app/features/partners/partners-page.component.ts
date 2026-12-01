@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { NavbarComponent } from '../landing-page/components/navbar/navbar.component';
 import { FooterComponent } from '../landing-page/components/footer/footer.component';
-import { SeoService } from '../../shared/services/seo.service';
+import { localizedSeo, pageCopy } from '../../shared/i18n/page-copy';
+import { PARTNERS_COPY } from './partners-page.i18n';
 
 @Component({
   selector: 'app-partners-page',
@@ -14,19 +15,24 @@ import { SeoService } from '../../shared/services/seo.service';
 export class PartnersPageComponent {
   readonly copiedEmail = signal<string | null>(null);
 
+  protected readonly t = pageCopy(PARTNERS_COPY);
+
   constructor() {
-    inject(SeoService).apply({
-      title: 'Partner with Motify | Agencies, Creators & Tech Partners',
-      description:
-        'Collaborate with Motify. We work with marketing and creative agencies, design studios, creators, and technology partners making motion graphics more accessible.',
-      path: '/partners',
-      jsonLd: {
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-        name: 'Partner with Motify',
-        url: 'https://motify.video/partners',
-        description: 'Partnership opportunities with Motify.',
-      },
+    localizedSeo((lang) => {
+      const t = PARTNERS_COPY[lang];
+      return {
+        title: t.seoTitle,
+        description: t.seoDescription,
+        path: '/partners',
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: t.title,
+          inLanguage: lang,
+          url: 'https://motify.video/partners',
+          description: t.seoDescription,
+        },
+      };
     });
   }
 

@@ -1,7 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RESOURCE_CATEGORIES } from '../../shared/data/resource-content.data';
-import { SeoService } from '../../shared/services/seo.service';
+import { RESOURCE_CATEGORIES_KM } from '../../shared/data/resource-content.data.km';
+import { I18nService } from '../../shared/i18n/i18n.service';
+import { localizedSeo, pageCopy } from '../../shared/i18n/page-copy';
+import { RESOURCES_COPY } from './resources.i18n';
 import { FooterComponent } from '../landing-page/components/footer/footer.component';
 import { NavbarComponent } from '../landing-page/components/navbar/navbar.component';
 
@@ -14,14 +17,19 @@ import { NavbarComponent } from '../landing-page/components/navbar/navbar.compon
   styleUrl: './resources-hub-page.component.css',
 })
 export class ResourcesHubPageComponent {
-  readonly categories = RESOURCE_CATEGORIES;
+  private readonly lang = inject(I18nService).lang;
+  protected readonly t = pageCopy(RESOURCES_COPY);
+  readonly categoriesSignal = computed(() => (this.lang() === 'km' ? RESOURCE_CATEGORIES_KM : RESOURCE_CATEGORIES));
+
+  get categories() {
+    return this.categoriesSignal();
+  }
 
   constructor() {
-    inject(SeoService).apply({
-      title: 'Motion Graphics Resources | Motify',
-      description:
-        'Motion templates and practical guides for animated ads, product animations, explainer videos, and social content, for businesses, marketing teams, and agencies.',
+    localizedSeo((lang) => ({
+      title: RESOURCES_COPY[lang].hub.seoTitle,
+      description: RESOURCES_COPY[lang].hub.seoDescription,
       path: '/resources',
-    });
+    }));
   }
 }

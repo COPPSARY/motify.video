@@ -4,7 +4,7 @@
   <main class="help-topic-page">
     <nav class="help-topic-page__nav" aria-label="Breadcrumb">
       <a routerLink="/help" class="help-back-link">
-        <span aria-hidden="true">←</span> Back to Help Center
+        <span aria-hidden="true">←</span> {{ t().help.back }}
       </a>
     </nav>
 
@@ -31,7 +31,7 @@
 
         @if (topic().relatedLinks && topic().relatedLinks.length) {
           <section class="topic-section topic-section--related">
-            <h2>Related resources &amp; actions</h2>
+            <h2>{{ t().help.related }}</h2>
             <div class="related-links-grid">
               @for (link of topic().relatedLinks; track link.label) {
                 @if (link.isExternal) {
@@ -51,9 +51,9 @@
         }
       </article>
 
-      <aside class="help-topic-page__sidebar" aria-label="Browse more topics">
+      <aside class="help-topic-page__sidebar" [attr.aria-label]="t().help.otherAria">
         <div class="sidebar-box">
-          <h3>Other help topics</h3>
+          <h3>{{ t().help.other }}</h3>
           <ul class="sidebar-topic-list">
             @for (other of otherTopics(); track other.id) {
               <li>
@@ -67,8 +67,8 @@
         </div>
 
         <div class="sidebar-support-box">
-          <h3>Need further assistance?</h3>
-          <p>We are here to help troubleshoot and ensure your videos export smoothly.</p>
+          <h3>{{ t().help.needMore }}</h3>
+          <p>{{ t().help.needMoreBody }}</p>
           <a href="mailto:support@motify.video" class="btn-support-email">
             support&#64;motify.video
           </a>

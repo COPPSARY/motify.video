@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { PartnersPageComponent } from './partners-page.component';
+import { PARTNERS_COPY } from './partners-page.i18n';
 
 describe('PartnersPageComponent', () => {
   beforeEach(async () => {
@@ -18,16 +19,15 @@ describe('PartnersPageComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const text = compiled.textContent ?? '';
 
-    expect(text).toContain('Partner with Motify.');
-    expect(text).toContain('Want to test Motify Enterprise with your team?');
+    const copy = PARTNERS_COPY.km;
+    expect(text).toContain(copy.title);
+    expect(text).toContain(copy.enterpriseTitle);
     expect(compiled.querySelector('a[href*="subject=Motify%20Enterprise%20for%20my%20startup"]')).not.toBeNull();
-    expect(text).toContain('General Inquiries & Partnerships');
+    expect(text).toContain(copy.generalTitle);
     expect(text).toContain('hello@motify.video');
-    expect(text).toContain('Talk to Founder');
+    expect(text).toContain(copy.founderTitle);
     expect(text).toContain('sereyreaksa.prom@motify.video');
-    expect(text).toContain('Agencies & Creative Studios');
-    expect(text).toContain('Technology & Platforms');
-    expect(text).toContain('Affiliates & Creators');
+    for (const pillar of copy.pillars) expect(text).toContain(pillar.title);
 
     const main = compiled.querySelector('.partners');
     expect(main).not.toBeNull();

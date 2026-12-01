@@ -2,7 +2,7 @@
   <app-navbar />
   <main class="guide-page">
     <nav class="guide-page__crumbs" aria-label="Breadcrumb">
-      <a routerLink="/resources">Resources</a>
+      <a routerLink="/resources">{{ t().category.resources }}</a>
       <span aria-hidden="true">/</span>
       <span>{{ category.title }}</span>
     </nav>
@@ -14,45 +14,38 @@
 
     @if (category.id === 'brand-dna') {
       <aside class="guide-page__brand-context" aria-labelledby="brand-context-title">
-        <h2 id="brand-context-title">The context worth capturing once:</h2>
+        <h2 id="brand-context-title">{{ t().category.brandContext }}</h2>
         <ul>
-          <li>Logos and brand assets</li>
-          <li>Colors and fonts</li>
-          <li>Website link</li>
-          <li>Voice and tone</li>
-          <li>Visual style</li>
-          <li>Target audience</li>
+          @for (item of t().category.brandItems; track item) { <li>{{ item }}</li> }
         </ul>
       </aside>
     }
 
-    <section class="guide-page__content" aria-label="Guides">
+    <section class="guide-page__content" [attr.aria-label]="t().category.guidesAria">
       <div class="guide-page__index">
-        <p>{{ category.entries.length }} topics</p>
-        <a routerLink="/templates">Start from a template</a>
+        <p>{{ category.entries.length }} {{ t().category.topics }}</p>
+        <a routerLink="/templates">{{ t().category.startTemplate }}</a>
       </div>
       <div class="guide-page__entries">
         @for (entry of category.entries; track entry.title; let i = $index) {
           <details class="guide-page__entry" [attr.id]="'guide-' + (i + 1)">
             <summary>
               <div class="guide-page__entry-header">
-                @if (entry.label) { <small>{{ entry.label }}</small> }
+                @if (entry.label) { <small>{{ t().category.labels[entry.label] }}</small> }
                 <h2>{{ entry.title }}</h2>
                 <p>{{ entry.description }}</p>
               </div>
               <span class="guide-page__plus" aria-hidden="true">+</span>
             </summary>
             <div class="guide-page__entry-body">
-              <p>Key takeaways &amp; checklist:</p>
+              <p>{{ t().category.takeaways }}</p>
               <ul>
                 @for (takeaway of entry.takeaways; track takeaway) {
                   <li>{{ takeaway }}</li>
                 }
               </ul>
               @if (entry.label === 'Concept guide') {
-                <p class="guide-page__concept-note">
-                  This guide describes a useful workflow direction. It does not claim a currently available Motify integration or automation.
-                </p>
+                <p class="guide-page__concept-note">{{ t().category.conceptNote }}</p>
               }
             </div>
           </details>
@@ -61,8 +54,8 @@
     </section>
 
     <section class="guide-page__next">
-      <h2>Start from a finished template, then make it yours.</h2>
-      <a routerLink="/templates">Browse motion templates</a>
+      <h2>{{ t().category.nextTitle }}</h2>
+      <a routerLink="/templates">{{ t().category.browseTemplates }}</a>
     </section>
   </main>
   <app-footer />

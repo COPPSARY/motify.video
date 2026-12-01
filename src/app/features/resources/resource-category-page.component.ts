@@ -1,10 +1,13 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
   resourceCategory,
   type ResourceCategoryId,
 } from '../../shared/data/resource-content.data';
-import { SeoService } from '../../shared/services/seo.service';
+import { RESOURCE_CATEGORIES_KM } from '../../shared/data/resource-content.data.km';
+import { I18nService } from '../../shared/i18n/i18n.service';
+import { localizedSeo, pageCopy } from '../../shared/i18n/page-copy';
+import { RESOURCES_COPY } from './resources.i18n';
 import { FooterComponent } from '../landing-page/components/footer/footer.component';
 import { NavbarComponent } from '../landing-page/components/navbar/navbar.component';
 
@@ -17,15 +20,25 @@ import { NavbarComponent } from '../landing-page/components/navbar/navbar.compon
   styleUrl: './resource-category-page.component.css',
 })
 export class ResourceCategoryPageComponent {
-  readonly category = resourceCategory(
-    inject(ActivatedRoute).snapshot.data['category'] as ResourceCategoryId,
+  private readonly id = inject(ActivatedRoute).snapshot.data['category'] as ResourceCategoryId;
+  private readonly lang = inject(I18nService).lang;
+  protected readonly t = pageCopy(RESOURCES_COPY);
+  private readonly current = computed(() =>
+    this.lang() === 'km' ? RESOURCE_CATEGORIES_KM.find((item) => item.id === this.id) ?? resourceCategory(this.id) : resourceCategory(this.id),
   );
 
+  get category() {
+    return this.current();
+  }
+
   constructor() {
-    inject(SeoService).apply({
-      title: `${this.category.title} Guides | Motify Resources`,
-      description: this.category.description,
-      path: `/resources/${this.category.id}`,
+    localizedSeo((lang) => {
+      const category = lang === 'km' ? RESOURCE_CATEGORIES_KM.find((item) => item.id === this.id) ?? resourceCategory(this.id) : resourceCategory(this.id);
+      return {
+        title: `${category.title} ${RESOURCES_COPY[lang].category.seoSuffix}`,
+        description: category.description,
+        path: `/resources/${category.id}`,
+      };
     });
   }
 }

@@ -1,49 +1,41 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { I18nService } from '../../../../shared/i18n/i18n.service';
 import { RouterLink } from '@angular/router';
 
-export interface TeamCard {
-  readonly team: string;
-  /** Finishes the team's name as one sentence: "Businesses show what they sell." */
-  readonly promise: string;
-  readonly body: string;
-  /** What this team makes with Motify. */
-  readonly makes: readonly string[];
+export interface TeamCardMedia {
   readonly link: string;
-  readonly linkLabel: string;
   /** A real video made with Motify; it plays while the card is hovered. */
   readonly video: string;
   readonly poster: string;
 }
 
-/** Who Motify is for, each linking to the page that goes deeper for that team. */
-export const TEAM_CARDS: readonly TeamCard[] = [
+export interface TeamCard extends TeamCardMedia {
+  readonly team: string;
+  /** Finishes the team's name as one sentence: "Shops & small businesses sell more online." */
+  readonly promise: string;
+  readonly body: string;
+  /** What this team makes with Motify. */
+  readonly makes: readonly string[];
+  readonly linkLabel: string;
+}
+
+/**
+ * Who Motify is for, small businesses first, each linking to the page that goes
+ * deeper. Paired by position with `teams.cards` in the messages.
+ */
+export const TEAM_CARDS: readonly TeamCardMedia[] = [
   {
-    team: 'Businesses',
-    promise: 'show what they sell.',
-    body: 'Turn product photos, screenshots, and the clips you already have into videos that make your offer clear. No studio, no freelancer, no editing software.',
-    makes: ['Product videos', 'Explainers', 'Promo videos'],
     link: '/software-product-video-generator',
-    linkLabel: 'AI product videos',
     video: 'assets/showcase/motiks-spicy-curls.webm',
     poster: 'assets/showcase/posters/motiks-spicy-curls.jpg',
   },
   {
-    team: 'Marketing teams',
-    promise: 'ship every campaign on time.',
-    body: 'Go from one brief to animated ads and launch videos in 16:9, 1:1, 4:5, and 9:16, all on-brand, and revise them by chat instead of opening a new ticket.',
-    makes: ['Animated ads', 'Launch videos', 'Social clips'],
     link: '/ai-motion-graphics-generator',
-    linkLabel: 'AI motion graphics',
     video: 'assets/showcase/tobsar-product-launch.webm',
     poster: 'assets/showcase/posters/tobsar-product-launch.jpg',
   },
   {
-    team: 'Agencies',
-    promise: 'deliver more for every client.',
-    body: 'Keep a Brand DNA for each client, animate the PSDs your designers already made, and turn feedback into revisions in minutes instead of new timelines.',
-    makes: ['Client ads', 'Animated key visuals', 'Fast revisions'],
     link: '/psd-to-video',
-    linkLabel: 'Animate client PSDs',
     video: 'assets/showcase/motiks-editorial-ad.webm',
     poster: 'assets/showcase/posters/motiks-editorial-ad.jpg',
   },
@@ -57,14 +49,11 @@ export const TEAM_CARDS: readonly TeamCard[] = [
   template: `
     <section id="teams" class="teams" aria-labelledby="teams-title">
       <header class="teams__intro">
-        <h2 id="teams-title" class="lp-title">Built for businesses, <span class="lp-dim">marketing teams, and agencies.</span></h2>
-        <p class="teams__lead">
-          Motify is an AI-powered tool for making animated ads, product videos, and explainers, without a studio or a
-          motion designer on staff.
-        </p>
+        <h2 id="teams-title" class="lp-title">{{ m().teams.title }}<span class="lp-dim">{{ m().teams.dim }}</span></h2>
+        <p class="teams__lead">{{ m().teams.lead }}</p>
       </header>
       <div class="teams__grid">
-        @for (card of cards; track card.team) {
+        @for (card of cards(); track card.link) {
           <a
             class="teams__card"
             [routerLink]="card.link"
@@ -89,7 +78,7 @@ export const TEAM_CARDS: readonly TeamCard[] = [
             <div class="teams__body">
               <h3>{{ card.team }} <span>{{ card.promise }}</span></h3>
               <p>{{ card.body }}</p>
-              <ul class="teams__makes" aria-label="What they make">
+              <ul class="teams__makes" [attr.aria-label]="m().teams.makesAria">
                 @for (item of card.makes; track item) {
                   <li>{{ item }}</li>
                 }
@@ -270,7 +259,10 @@ export const TEAM_CARDS: readonly TeamCard[] = [
   `,
 })
 export class TeamsSectionComponent {
-  readonly cards = TEAM_CARDS;
+  protected readonly m = inject(I18nService).m;
+  readonly cards = computed<readonly TeamCard[]>(() =>
+    TEAM_CARDS.map((card, index) => ({ ...card, ...this.m().teams.cards[index] })),
+  );
 
   /** The video loads only when first hovered, then plays from where it was. */
   play(video: HTMLVideoElement): void {

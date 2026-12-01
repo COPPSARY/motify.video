@@ -3,13 +3,14 @@
 
   <div class="footer__content">
     <div class="footer__brand">
-      <a class="footer__brand-link" routerLink="/" aria-label="Motify home">
+      <a class="footer__brand-link" routerLink="/" [attr.aria-label]="m().nav.homeAria">
         <img class="footer__logo" [src]="logoSrc" alt="" width="30" height="30" />
         <span>Motify</span>
       </a>
-      <p>Motion graphics, made easier for businesses, marketing teams, and agencies.</p>
+      <p>{{ m().footer.tagline }}</p>
+      <app-lang-switch class="footer__lang" />
 
-      <div class="footer__socials" aria-label="Motify social profiles">
+      <div class="footer__socials" [attr.aria-label]="m().footer.socialAria">
         <a [href]="linkedinUrl" target="_blank" rel="noopener noreferrer" aria-label="Motify on LinkedIn">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
@@ -28,56 +29,56 @@
       </div>
     </div>
 
-    <nav class="footer__columns" aria-label="Footer navigation">
+    <nav class="footer__columns" [attr.aria-label]="m().footer.columnsAria">
       <div>
-        <h2>Solutions</h2>
-        <a routerLink="/ai-motion-graphics-generator">AI motion graphics</a>
-        <a routerLink="/software-product-video-generator">Product animations</a>
-        <a routerLink="/ai-video-editor">AI video editor</a>
-        <a routerLink="/psd-to-video">PSD to video</a>
-        <a routerLink="/compare/after-effects">vs After Effects</a>
-        <a routerLink="/compare/canva">vs Canva</a>
-        <a routerLink="/compare/synthesia">vs Synthesia</a>
+        <h2>{{ m().footer.solutions }}</h2>
+        <a routerLink="/ai-motion-graphics-generator">{{ m().footer.aiMotion }}</a>
+        <a routerLink="/software-product-video-generator">{{ m().footer.productAnimations }}</a>
+        <a routerLink="/ai-video-editor">{{ m().footer.videoEditor }}</a>
+        <a routerLink="/psd-to-video">{{ m().footer.psdToVideo }}</a>
+        <a routerLink="/compare/after-effects">{{ m().footer.vsAfterEffects }}</a>
+        <a routerLink="/compare/canva">{{ m().footer.vsCanva }}</a>
+        <a routerLink="/compare/synthesia">{{ m().footer.vsSynthesia }}</a>
       </div>
 
       <div>
-        <h2>Resources</h2>
-        <a routerLink="/resources">Resource library</a>
-        <a routerLink="/blog">Blog</a>
-        <a routerLink="/templates">Motion templates</a>
-        <a routerLink="/resources/brand-dna">Brand DNA</a>
-        <a routerLink="/resources/playbooks">Playbooks</a>
-        <a routerLink="/resources/video-craft">Video craft</a>
+        <h2>{{ m().footer.resources }}</h2>
+        <a routerLink="/resources">{{ m().footer.library }}</a>
+        <a routerLink="/blog">{{ m().footer.blog }}</a>
+        <a routerLink="/templates">{{ m().footer.templates }}</a>
+        <a routerLink="/resources/brand-dna">{{ m().footer.brandDna }}</a>
+        <a routerLink="/resources/playbooks">{{ m().footer.playbooks }}</a>
+        <a routerLink="/resources/video-craft">{{ m().footer.videoCraft }}</a>
       </div>
 
       <div>
-        <h2>Help</h2>
-        <a routerLink="/resources/start-here">Start Here</a>
-        <a routerLink="/help">Help &amp; FAQ</a>
-        <a routerLink="/help" fragment="inputs">Supported inputs</a>
-        <a routerLink="/help" fragment="export">Export &amp; rendering</a>
-        <a routerLink="/help" fragment="availability">Feature availability</a>
+        <h2>{{ m().footer.help }}</h2>
+        <a routerLink="/resources/start-here">{{ m().footer.startHere }}</a>
+        <a routerLink="/help">{{ m().footer.helpFaq }}</a>
+        <a routerLink="/help" fragment="inputs">{{ m().footer.inputs }}</a>
+        <a routerLink="/help" fragment="export">{{ m().footer.export }}</a>
+        <a routerLink="/help" fragment="availability">{{ m().footer.availability }}</a>
       </div>
 
       <div>
-        <h2>Company</h2>
-        <a routerLink="/pricing">Pricing</a>
-        <a routerLink="/about">About</a>
-        <a routerLink="/partners">Partners</a>
-        <a href="mailto:hello@motify.video">Contact</a>
-        <a href="mailto:support@motify.video">Support</a>
+        <h2>{{ m().footer.company }}</h2>
+        <a routerLink="/pricing">{{ m().footer.pricing }}</a>
+        <a routerLink="/about">{{ m().footer.about }}</a>
+        <a routerLink="/partners">{{ m().footer.partners }}</a>
+        <a href="mailto:hello@motify.video">{{ m().footer.contact }}</a>
+        <a href="mailto:support@motify.video">{{ m().footer.support }}</a>
       </div>
 
       <div>
-        <h2>Legal</h2>
-        <a routerLink="/terms">Terms &amp; Conditions</a>
-        <a routerLink="/privacy">Privacy Policy</a>
-        <a routerLink="/refund-policy">Refund Policy</a>
+        <h2>{{ m().footer.legal }}</h2>
+        <a routerLink="/terms">{{ m().footer.terms }}</a>
+        <a routerLink="/privacy">{{ m().footer.privacy }}</a>
+        <a routerLink="/refund-policy">{{ m().footer.refund }}</a>
       </div>
     </nav>
 
     <div class="footer__bottom">
-      <p class="footer__copyright">© {{ year }} Motify. All rights reserved.</p>
+      <p class="footer__copyright">© {{ year }} {{ m().footer.rights }}</p>
     </div>
   </div>
 </footer>

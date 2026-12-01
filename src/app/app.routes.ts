@@ -1,16 +1,36 @@
 import { Routes } from '@angular/router';
-import { AboutPageComponent } from './features/about/about-page.component';
 import { LandingPageComponent } from './features/landing-page/landing-page.component';
-import { LoginPageComponent } from './features/login/login-page.component';
-import { PartnersPageComponent } from './features/partners/partners-page.component';
-import { PricingPageComponent } from './features/pricing/pricing-page.component';
 import { NotFoundPageComponent } from './features/not-found/not-found-page.component';
-import { HelpPageComponent } from './features/resources/help-page.component';
-import { HelpTopicPageComponent } from './features/resources/help-topic-page.component';
-import { ResourceCategoryPageComponent } from './features/resources/resource-category-page.component';
-import { ResourcesHubPageComponent } from './features/resources/resources-hub-page.component';
-import { SolutionPageComponent } from './features/solutions/solution-page.component';
-import { ComparisonPageComponent } from './features/compare/comparison-page.component';
+
+const loadLoginPage = () =>
+  import('./features/login/login-page.component').then((module) => module.LoginPageComponent);
+
+const loadAboutPage = () =>
+  import('./features/about/about-page.component').then((module) => module.AboutPageComponent);
+
+const loadPartnersPage = () =>
+  import('./features/partners/partners-page.component').then((module) => module.PartnersPageComponent);
+
+const loadPricingPage = () =>
+  import('./features/pricing/pricing-page.component').then((module) => module.PricingPageComponent);
+
+const loadHelpPage = () =>
+  import('./features/resources/help-page.component').then((module) => module.HelpPageComponent);
+
+const loadHelpTopicPage = () =>
+  import('./features/resources/help-topic-page.component').then((module) => module.HelpTopicPageComponent);
+
+const loadResourceCategoryPage = () =>
+  import('./features/resources/resource-category-page.component').then((module) => module.ResourceCategoryPageComponent);
+
+const loadResourcesHubPage = () =>
+  import('./features/resources/resources-hub-page.component').then((module) => module.ResourcesHubPageComponent);
+
+const loadSolutionPage = () =>
+  import('./features/solutions/solution-page.component').then((module) => module.SolutionPageComponent);
+
+const loadComparisonPage = () =>
+  import('./features/compare/comparison-page.component').then((module) => module.ComparisonPageComponent);
 
 const loadLegalPage = () =>
   import('./features/legal/legal-page.component').then((module) => module.LegalPageComponent);
@@ -60,46 +80,46 @@ export const routes: Routes = [
   },
   {
     path: 'login',
-    component: LoginPageComponent,
+    loadComponent: loadLoginPage,
     title: 'Log in to Motify',
   },
   {
     path: 'signup',
-    component: LoginPageComponent,
+    loadComponent: loadLoginPage,
     data: { mode: 'signup' },
     title: 'Sign up for Motify',
   },
   {
     path: 'about',
-    component: AboutPageComponent,
+    loadComponent: loadAboutPage,
     title: 'About Motify | AI Motion Graphics Generator',
   },
   {
     path: 'partners',
-    component: PartnersPageComponent,
+    loadComponent: loadPartnersPage,
     title: 'Partner with Motify | Agencies, Creators & Tech Partners',
   },
   {
     path: 'ai-motion-graphics-generator',
-    component: SolutionPageComponent,
+    loadComponent: loadSolutionPage,
     data: { solution: 'motion-graphics' },
     title: 'AI Motion Graphics Generator | Motify',
   },
   {
     path: 'software-product-video-generator',
-    component: SolutionPageComponent,
+    loadComponent: loadSolutionPage,
     data: { solution: 'software-product' },
     title: 'AI Product Animation Generator | Motify',
   },
   {
     path: 'ai-video-editor',
-    component: SolutionPageComponent,
+    loadComponent: loadSolutionPage,
     data: { solution: 'video-editor' },
     title: 'AI Video Editor for Promo Videos | Motify',
   },
   {
     path: 'psd-to-video',
-    component: SolutionPageComponent,
+    loadComponent: loadSolutionPage,
     data: { solution: 'psd-to-video' },
     title: 'PSD to Video: Animate Photoshop Designs | Motify',
   },
@@ -116,25 +136,25 @@ export const routes: Routes = [
   { path: 'resources/examples', redirectTo: 'templates' },
   {
     path: 'compare/after-effects',
-    component: ComparisonPageComponent,
+    loadComponent: loadComparisonPage,
     data: { comparison: 'after-effects' },
     title: 'Motify vs After Effects for Product Videos',
   },
   {
     path: 'compare/canva',
-    component: ComparisonPageComponent,
+    loadComponent: loadComparisonPage,
     data: { comparison: 'canva' },
     title: 'Motify vs Canva AI Video for Motion Graphics',
   },
   {
     path: 'compare/synthesia',
-    component: ComparisonPageComponent,
+    loadComponent: loadComparisonPage,
     data: { comparison: 'synthesia' },
     title: 'Motify vs Synthesia for Product Videos',
   },
   {
     path: 'resources',
-    component: ResourcesHubPageComponent,
+    loadComponent: loadResourcesHubPage,
     title: 'Motion Graphics Resources | Motify',
   },
   {
@@ -156,25 +176,25 @@ export const routes: Routes = [
   },
   {
     path: 'resources/start-here',
-    component: ResourceCategoryPageComponent,
+    loadComponent: loadResourceCategoryPage,
     data: { category: 'start-here' },
     title: 'Start Here | Motify Resources',
   },
   {
     path: 'resources/brand-dna',
-    component: ResourceCategoryPageComponent,
+    loadComponent: loadResourceCategoryPage,
     data: { category: 'brand-dna' },
     title: 'Brand DNA | Motify Resources',
   },
   {
     path: 'resources/playbooks',
-    component: ResourceCategoryPageComponent,
+    loadComponent: loadResourceCategoryPage,
     data: { category: 'playbooks' },
     title: 'Motion Graphics Playbooks | Motify Resources',
   },
   {
     path: 'resources/video-craft',
-    component: ResourceCategoryPageComponent,
+    loadComponent: loadResourceCategoryPage,
     data: { category: 'video-craft' },
     title: 'Video Craft | Motify Resources',
   },
@@ -186,53 +206,53 @@ export const routes: Routes = [
   ...blogArticleRoutes,
   {
     path: 'help',
-    component: HelpPageComponent,
+    loadComponent: loadHelpPage,
     title: 'Help & Product Guidance | Motify',
   },
   {
     path: 'help/account',
-    component: HelpTopicPageComponent,
+    loadComponent: loadHelpTopicPage,
     data: { topic: 'account' },
     title: 'Account & Credits | Motify Help',
   },
   {
     path: 'help/brand-dna',
-    component: HelpTopicPageComponent,
+    loadComponent: loadHelpTopicPage,
     data: { topic: 'brand-dna' },
     title: 'Brand DNA Setup | Motify Help',
   },
   {
     path: 'help/inputs',
-    component: HelpTopicPageComponent,
+    loadComponent: loadHelpTopicPage,
     data: { topic: 'inputs' },
     title: 'Supported Inputs | Motify Help',
   },
   {
     path: 'help/export',
-    component: HelpTopicPageComponent,
+    loadComponent: loadHelpTopicPage,
     data: { topic: 'export' },
     title: 'Export & Rendering | Motify Help',
   },
   {
     path: 'help/troubleshooting',
-    component: HelpTopicPageComponent,
+    loadComponent: loadHelpTopicPage,
     data: { topic: 'troubleshooting' },
     title: 'Troubleshooting | Motify Help',
   },
   {
     path: 'help/availability',
-    component: HelpTopicPageComponent,
+    loadComponent: loadHelpTopicPage,
     data: { topic: 'availability' },
     title: 'Feature Availability | Motify Help',
   },
   {
     path: 'help/:topic',
-    component: HelpTopicPageComponent,
+    loadComponent: loadHelpTopicPage,
     title: 'Help Center | Motify',
   },
   {
     path: 'pricing',
-    component: PricingPageComponent,
+    loadComponent: loadPricingPage,
     title: 'AI Video Generator Pricing | Motify',
   },
   {

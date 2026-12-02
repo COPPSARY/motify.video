@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { LazyVideoDirective } from '../../../../shared/directives/lazy-video.directive';
 import { ScrollRevealDirective } from '../../../../shared/directives/scroll-reveal.directive';
 import { I18nService } from '../../../../shared/i18n/i18n.service';
 
@@ -6,7 +7,7 @@ import { I18nService } from '../../../../shared/i18n/i18n.service';
   selector: 'app-local-section',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ScrollRevealDirective],
+  imports: [LazyVideoDirective, ScrollRevealDirective],
   template: `
     <section id="cambodia" class="local" aria-labelledby="local-title">
       <header class="local__intro">
@@ -31,6 +32,36 @@ import { I18nService } from '../../../../shared/i18n/i18n.service';
         }
       </ul>
 
+      <div class="local__films" aria-labelledby="local-films-title">
+        <header class="local__films-intro">
+          <h3 id="local-films-title">{{ m().local.films.title }}</h3>
+          <p>{{ m().local.films.lead }}</p>
+        </header>
+        <ul class="local__reel">
+          @for (film of films; track film.slug; let i = $index) {
+            <li [appScrollReveal]="i * 90">
+              <figure>
+                <div class="local__frame">
+                  <video
+                    [appLazyVideo]="'assets/showcase/' + film.slug + '.webm'"
+                    [poster]="'assets/showcase/posters/' + film.slug + '.jpg'"
+                    aria-hidden="true"
+                    muted
+                    [muted]="true"
+                    [volume]="0"
+                    loop
+                    playsinline
+                  ></video>
+                </div>
+                <figcaption>
+                  <strong>{{ m().local.films.items[i].title }}</strong>
+                  <span>{{ m().local.films.items[i].note }}</span>
+                </figcaption>
+              </figure>
+            </li>
+          }
+        </ul>
+      </div>
     </section>
   `,
   styles: `
@@ -129,8 +160,78 @@ import { I18nService } from '../../../../shared/i18n/i18n.service';
       line-height: 1.65;
     }
 
+    /* Four vertical films made for Cambodian occasions, set like phones on a table. */
+    .local__films-intro {
+      display: grid;
+      gap: 0.6rem;
+      max-width: 44rem;
+      margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+    }
+
+    .local__films-intro h3 {
+      margin: 0;
+      font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+      font-weight: 500;
+    }
+
+    .local__films-intro p {
+      margin: 0;
+      color: var(--motify-text-quiet);
+      font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+      line-height: 1.7;
+    }
+
+    .local__reel {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(0.75rem, 2vw, 1.5rem);
+      align-items: start;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* Every other film sits a little lower, so the row reads as a set of posts rather than a grid. */
+    .local__reel li:nth-child(even) { margin-top: clamp(1.5rem, 4vw, 3rem); }
+
+    .local__reel figure { margin: 0; }
+
+    .local__frame {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 9 / 16;
+      border: 1px solid var(--motify-border);
+      border-radius: clamp(1rem, 2vw, 1.5rem);
+      background: var(--motify-surface-solid);
+      box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+    }
+
+    .local__frame video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .local__reel figcaption {
+      display: grid;
+      gap: 0.2rem;
+      margin-top: 0.9rem;
+    }
+
+    .local__reel strong {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .local__reel span {
+      color: var(--motify-text-quiet);
+      font-size: 0.9rem;
+    }
+
     @media (max-width: 860px) {
       .local__points { grid-template-columns: 1fr; }
+      .local__reel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 620px) {
@@ -140,4 +241,11 @@ import { I18nService } from '../../../../shared/i18n/i18n.service';
 })
 export class LocalSectionComponent {
   protected readonly m = inject(I18nService).m;
+  /** Files in public/assets/showcase, in the order of local.films.items. */
+  protected readonly films = [
+    { slug: 'khmer-new-year' },
+    { slug: 'water-festival' },
+    { slug: 'khmer-iced-coffee' },
+    { slug: 'christmas-sale' },
+  ] as const;
 }

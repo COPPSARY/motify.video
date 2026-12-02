@@ -204,6 +204,16 @@ export const en = {
         body: '9:16 for TikTok, Facebook Reels, and Instagram, with a hook in the first second and captions on every line.',
       },
     ],
+    films: {
+      title: 'For every season, in Khmer',
+      lead: 'New Year greetings, festival posts, menu ads, and year-end sales: the videos Cambodian shops post all year, with Khmer that reads correctly.',
+      items: [
+        { title: 'Khmer New Year', note: 'A New Year greeting' },
+        { title: 'Water Festival', note: 'A festival post' },
+        { title: 'Iced coffee', note: 'A café menu ad' },
+        { title: 'Christmas sale', note: 'A seasonal sale' },
+      ],
+    },
   },
 
   solutions: {

@@ -16,12 +16,6 @@ import { I18nService } from '../../i18n/i18n.service';
         <button type="button" class="promo-bar__main" (click)="claim()">
           <span class="promo-bar__tag">{{ live.title }}</span>
           <span class="promo-bar__percent">{{ live.percent }}{{ m().promo.off }} <em>{{ m().promo.everyPlan }}</em></span>
-          <span class="promo-bar__clock" [attr.aria-label]="m().promo.timeLeft">
-            @if (promo.remaining().days !== '00') { <b>{{ promo.remaining().days }}</b><i>{{ m().promo.d }}</i> }
-            <b>{{ promo.remaining().hours }}</b><i>{{ m().promo.h }}</i>
-            <b>{{ promo.remaining().minutes }}</b><i>{{ m().promo.m }}</i>
-            <b>{{ promo.remaining().seconds }}</b><i>{{ m().promo.s }}</i>
-          </span>
           <span class="promo-bar__cta">{{ m().promo.use }} {{ live.code }} <span aria-hidden="true">→</span></span>
         </button>
         <button type="button" class="promo-bar__close" [attr.aria-label]="m().promo.hide" (click)="promo.dismissBar()">×</button>
@@ -94,19 +88,6 @@ import { I18nService } from '../../i18n/i18n.service';
       font-weight: 400;
       letter-spacing: 0;
     }
-    .promo-bar__clock { display: flex; align-items: center; gap: 0.15rem; }
-    .promo-bar__clock b {
-      min-width: 1.8rem;
-      padding: 0.2rem 0.3rem;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 0.4rem;
-      background: rgba(7, 8, 10, 0.65);
-      font-size: 0.82rem;
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-      text-align: center;
-    }
-    .promo-bar__clock i { margin-right: 0.25rem; color: rgba(255, 255, 255, 0.45); font-size: 0.7rem; font-style: normal; }
     .promo-bar__cta {
       padding: 0.42rem 1rem;
       border-radius: 999px;
@@ -130,13 +111,11 @@ import { I18nService } from '../../i18n/i18n.service';
     }
     .promo-bar__close:hover { color: #fff; }
     @media (max-width: 760px) {
-      .promo-bar__tag, .promo-bar__percent em, .promo-bar__clock i { display: none; }
+      .promo-bar__tag, .promo-bar__percent em { display: none; }
       .promo-bar__main { gap: 0.55rem; }
       .promo-bar__percent { font-size: 0.95rem; }
-      .promo-bar__clock b { min-width: 1.4rem; font-size: 0.72rem; }
       .promo-bar__cta { font-size: 0.72rem; padding: 0.28rem 0.6rem; }
     }
-    @media (max-width: 440px) { .promo-bar__clock { display: none; } }
     @media (prefers-reduced-motion: reduce) { .promo-bar__dots { animation: none; } }
   `,
 })

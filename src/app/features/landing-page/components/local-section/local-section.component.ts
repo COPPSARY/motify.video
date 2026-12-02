@@ -10,7 +10,7 @@ import { I18nService } from '../../../../shared/i18n/i18n.service';
   template: `
     <section id="cambodia" class="local" aria-labelledby="local-title">
       <header class="local__intro">
-        <p class="local__eyebrow"><span class="local__flag" aria-hidden="true"></span>{{ m().local.eyebrow }}</p>
+        <p class="local__eyebrow"><img class="local__flag" src="/assets/cambodia-flag.png" alt="" width="559" height="357" />{{ m().local.eyebrow }}</p>
         <h2 id="local-title" class="lp-title">{{ m().local.title }}<span class="lp-dim">{{ m().local.dim }}</span></h2>
         <p class="local__lead">{{ m().local.lead }}</p>
       </header>
@@ -52,21 +52,23 @@ import { I18nService } from '../../../../shared/i18n/i18n.service';
     .local__eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 1rem;
       margin: 0;
       color: var(--motify-text-quiet);
-      font-size: 0.82rem;
+      font-size: clamp(1.1rem, 1.6vw, 1.35rem);
       font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
-    /* Cambodia's flag colors, as a small striped chip. */
+    /* Cambodia's flag, as a chip beside the eyebrow. */
     .local__flag {
-      width: 1.35rem;
-      height: 0.9rem;
-      border-radius: 2px;
-      background: linear-gradient(#032ea1 0 25%, #e00025 25% 75%, #032ea1 75%);
+      display: block;
+      width: clamp(2.8rem, 4vw, 3.6rem);
+      height: auto;
+      aspect-ratio: 559 / 357;
+      border-radius: 4px;
+      object-fit: cover;
       box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
     }
 

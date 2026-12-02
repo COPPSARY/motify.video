@@ -38,12 +38,7 @@
           <p><span class="pricing-card__attention">{{ p().whatsIncluded }}</span></p>
           <ul>
             <li>{{ p().freeFeatures.signup }}</li>
-            <li class="pricing-card__model-line">
-              <span>{{ p().freeFeatures.model }}</span>
-              <span class="pricing-card__models" aria-hidden="true">
-                <img src="/models/claude.svg" alt="" width="14" height="14" />
-              </span>
-            </li>
+            <li>{{ p().freeFeatures.model }}</li>
             <li>{{ p().freeFeatures.length }}</li>
             <li>{{ p().freeFeatures.exports }}</li>
           </ul>
@@ -65,8 +60,10 @@
               @if (planDisplayListPrice('starter') > planPromoPrice('starter')) { <del>{{ formatMoney(planDisplayListPrice('starter'), plan('starter').currency) }}</del> }
               <strong>{{ formatMoney(planPromoPrice('starter'), plan('starter').currency) }}</strong><span>{{ p().perMonth }}</span>
             </p>
-            @if (promo.applied(); as applied) {
+            @if (planPromo('starter'); as applied) {
               <p class="pricing-card__promo"><span aria-hidden="true">✓</span> {{ applied.code }} {{ p().applied }} · {{ applied.percent }}{{ p().off }}</p>
+            } @else if (promo.applied()) {
+              <p class="pricing-card__promo pricing-card__promo--other">{{ promoElsewhere() }}</p>
             }
             @if (billingInterval() === 'year') { <p class="pricing-card__billing-total">{{ p().billedYearly }} {{ formatMoney(planPromoTotal('starter'), plan('starter').currency) }}</p> }
             <p class="pricing-card__credits"><strong>{{ planCredits('starter') }} {{ p().credits }}</strong></p>
@@ -78,14 +75,7 @@
         <div class="pricing-card__features">
           <p><span class="pricing-card__attention">{{ p().everythingIn }} {{ p().free }}</span>{{ p().plus }}</p>
           <ul>
-            <li class="pricing-card__model-line">
-              <span>{{ p().allModels }}</span>
-              <span class="pricing-card__models" aria-hidden="true">
-                <img src="/models/claude.svg" alt="" width="14" height="14" />
-                <img src="/models/openai.svg" alt="" width="14" height="14" />
-                <img src="/models/gemini.svg" alt="" width="14" height="14" />
-              </span>
-            </li>
+            <li>{{ p().allModels }}</li>
             @for (feature of p().starterFeatures; track $index) { <li>{{ feature }}</li> }
           </ul>
         </div>
@@ -109,8 +99,10 @@
               @if (planDisplayListPrice('pro') > planPromoPrice('pro')) { <del>{{ formatMoney(planDisplayListPrice('pro'), plan('pro').currency) }}</del> }
               <strong>{{ formatMoney(planPromoPrice('pro'), plan('pro').currency) }}</strong><span>{{ p().perMonth }}</span>
             </p>
-            @if (promo.applied(); as applied) {
+            @if (planPromo('pro'); as applied) {
               <p class="pricing-card__promo"><span aria-hidden="true">✓</span> {{ applied.code }} {{ p().applied }} · {{ applied.percent }}{{ p().off }}</p>
+            } @else if (promo.applied()) {
+              <p class="pricing-card__promo pricing-card__promo--other">{{ promoElsewhere() }}</p>
             }
             @if (billingInterval() === 'year') { <p class="pricing-card__billing-total">{{ p().billedYearly }} {{ formatMoney(planPromoTotal('pro'), plan('pro').currency) }}</p> }
             <p class="pricing-card__credits"><strong>{{ planCredits('pro') }} {{ p().credits }}</strong></p>
@@ -122,14 +114,7 @@
         <div class="pricing-card__features">
           <p><span class="pricing-card__attention">{{ p().everythingIn }} {{ plan('starter').name }}</span>{{ p().plus }}</p>
           <ul>
-            <li class="pricing-card__model-line">
-              <span>{{ p().allModels }}</span>
-              <span class="pricing-card__models" aria-hidden="true">
-                <img src="/models/claude.svg" alt="" width="14" height="14" />
-                <img src="/models/openai.svg" alt="" width="14" height="14" />
-                <img src="/models/gemini.svg" alt="" width="14" height="14" />
-              </span>
-            </li>
+            <li>{{ p().allModels }}</li>
             @for (feature of p().proFeatures; track $index) { <li>{{ feature }}</li> }
           </ul>
         </div>
@@ -213,7 +198,6 @@
                 <tr>
                   <th scope="row">
                     <span class="plan-compare__label">
-                      @if (row.logo) { <img [src]="row.logo" alt="" width="14" height="14" /> }
                       {{ row.label }}
                     </span>
                   </th>

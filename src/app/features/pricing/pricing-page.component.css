@@ -389,25 +389,6 @@
   font-weight: 800;
 }
 
-/* A plan's AI models, named in the line and shown by their makers' marks. */
-.pricing-card__model-line {
-  display: grid;
-  gap: 0.45rem;
-}
-
-.pricing-card__models {
-  display: flex;
-  gap: 0.3rem;
-}
-
-.pricing-card__models img {
-  box-sizing: content-box;
-  padding: 0.3rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 0.45rem;
-  background: #1d1d20;
-}
-
 .pricing-card__button {
   display: inline-flex;
   width: fit-content;
@@ -598,15 +579,6 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-}
-
-.plan-compare__label img {
-  box-sizing: content-box;
-  flex: none;
-  padding: 0.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 0.4rem;
-  background: #1d1d20;
 }
 
 .plan-compare__featured {
@@ -1747,4 +1719,11 @@ label.payment-method:hover,
   color: #b9c9ff;
   font-size: 0.78rem;
   font-weight: 600;
+}
+
+/* A claimed code that does not discount this card, saying where it does. */
+.pricing-card__promo--other {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.62);
 }

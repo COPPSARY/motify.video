@@ -30,7 +30,7 @@ import {
   type WorkspaceSubscription,
 } from '../../shared/services/billing.service';
 import { SeoService } from '../../shared/services/seo.service';
-import { PromotionService } from '../../shared/services/promotion.service';
+import { PromotionService, type ActivePromotion } from '../../shared/services/promotion.service';
 import { PromoHeroComponent } from '../../shared/components/promo-hero/promo-hero.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { downloadReceiptPdf } from '../../shared/utils/receipt-pdf';
@@ -68,8 +68,6 @@ export type ComparisonCell = boolean | string;
 
 export interface ComparisonRow {
   readonly label: string;
-  /** A model maker's mark beside the label. */
-  readonly logo?: string;
   /** Free, Starter, Pro, Enterprise. */
   readonly cells: readonly [ComparisonCell, ComparisonCell, ComparisonCell, ComparisonCell];
 }
@@ -236,15 +234,29 @@ export class PricingPageComponent implements OnDestroy {
 
   /** The card price with the claimed sale code taken off; the API prices the real checkout. */
   planPromoPrice(id: KnownPlanId): number {
-    return this.withPromo(this.planDisplayPrice(id));
+    return this.withPromo(id, this.planDisplayPrice(id));
   }
 
   planPromoTotal(id: KnownPlanId): number {
-    return this.withPromo(this.planQuote(id).price);
+    return this.withPromo(id, this.planQuote(id).price);
   }
 
-  private withPromo(amount: number): number {
+  /** The claimed sale code when it takes something off this plan in the billing period shown. */
+  planPromo(id: KnownPlanId): ActivePromotion | null {
+    return this.promo.appliesTo(id, this.billingInterval());
+  }
+
+  /** Where the claimed code does work, for a card it does not discount, e.g. "MOTIFY50 works on monthly plans". */
+  promoElsewhere(): string {
     const applied = this.promo.applied();
+    if (!applied) return '';
+    const p = this.p();
+    const where = applied.interval === 'MONTH' ? p.promoMonthlyOnly : applied.interval === 'YEAR' ? p.promoYearlyOnly : p.promoOtherPlans;
+    return `${applied.code} ${where}`;
+  }
+
+  private withPromo(id: KnownPlanId, amount: number): number {
+    const applied = this.planPromo(id);
     return applied ? Math.round(amount * (100 - applied.percent)) / 100 : amount;
   }
 
@@ -335,11 +347,8 @@ export class PricingPageComponent implements OnDestroy {
       {
         title: c.models,
         rows: [
-          { label: 'Claude Sonnet 5.5', logo: '/models/claude.svg', cells: [true, true, true, true] },
-          { label: 'Claude Opus 5.5', logo: '/models/claude.svg', cells: [false, true, true, true] },
-          { label: 'GPT-6.1 Sol', logo: '/models/openai.svg', cells: [false, true, true, true] },
-          { label: 'Gemini 4 Argon', logo: '/models/gemini.svg', cells: [false, true, true, true] },
-          { label: 'Gemini 4 Neon', logo: '/models/gemini.svg', cells: [false, true, true, true] },
+          { label: c.freeModel, cells: [true, true, true, true] },
+          { label: c.proModel, cells: [false, true, true, true] },
         ],
       },
       {
@@ -572,8 +581,10 @@ export class PricingPageComponent implements OnDestroy {
     this.payment.set(null);
     this.removePromoCode();
     this.checkoutState.set('confirming');
-    // A code claimed from a sale banner is entered and checked for the buyer.
-    const claimed = this.promo.applied()?.code;
+    // A code claimed from a sale banner is entered and checked for the buyer, when it works on this purchase.
+    const claimed = 'plan' in selection.purchase
+      ? this.promo.appliesTo(selection.purchase.plan, selection.purchase.interval)?.code
+      : undefined;
     if (claimed) {
       this.promoInput.set(claimed);
       void this.applyPromoCode();

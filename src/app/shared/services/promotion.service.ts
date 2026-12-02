@@ -12,6 +12,13 @@ interface PromotionBannerResponse {
   readonly ctaLabel: string | null;
   readonly ctaUrl: string | null;
   readonly endsAt: string;
+  /** The banner's promo code as the API read it from promo_codes; absent from older APIs. */
+  readonly offer?: {
+    readonly code: string;
+    readonly percent: number | null;
+    readonly interval: 'MONTH' | 'YEAR' | null;
+    readonly planIds: readonly string[];
+  } | null;
 }
 
 export interface ActivePromotion {
@@ -21,8 +28,12 @@ export interface ActivePromotion {
   readonly ctaLabel: string;
   /** The promo code the banner sells, read from `?promo=` in its CTA URL. */
   readonly code: string;
-  /** The percentage off, read from the title or message ("55% off"). */
+  /** The percentage off: the code's own, else read from the title or message ("55% off", "៥០%"). */
   readonly percent: number;
+  /** Only monthly or only yearly plans; null for both. */
+  readonly interval: 'MONTH' | 'YEAR' | null;
+  /** The plans it works on; ['*'] for all. */
+  readonly planIds: readonly string[];
   readonly endsAt: number;
 }
 
@@ -58,6 +69,15 @@ export class PromotionService {
   });
 
   readonly showBar = computed(() => !!this.live() && !this.barDismissed());
+
+  /** The claimed code when it takes a percentage off this plan in this billing period. */
+  appliesTo(planId: string, interval: 'month' | 'year'): ActivePromotion | null {
+    const applied = this.applied();
+    if (!applied || applied.percent <= 0) return null;
+    if (applied.interval && applied.interval !== (interval === 'year' ? 'YEAR' : 'MONTH')) return null;
+    if (!applied.planIds.includes('*') && !applied.planIds.includes(planId)) return null;
+    return applied;
+  }
 
   /** Loads the active promotion once per visit and starts the countdown clock. */
   load(): Promise<void> {
@@ -108,10 +128,13 @@ export class PromotionService {
   }
 
   private toPromotion(banner: PromotionBannerResponse): ActivePromotion | null {
-    const code = banner.ctaUrl
+    const offer = banner.offer ?? null;
+    const code = offer?.code ?? (banner.ctaUrl
       ? new URL(banner.ctaUrl, 'https://motify.invalid').searchParams.get('promo')?.trim()
-      : null;
-    const percent = Number(/(\d{1,3})\s*%/.exec(`${banner.title} ${banner.message}`)?.[1] ?? 0);
+      : null);
+    // Khmer digits ("៥០%") read as the same number.
+    const words = `${banner.title} ${banner.message}`.replace(/[០-៩]/g, (digit) => String(digit.charCodeAt(0) - 0x17e0));
+    const percent = offer ? offer.percent ?? 0 : Number(/(\d{1,3})\s*%/.exec(words)?.[1] ?? 0);
     if (!code) return null;
     return {
       id: banner.id,
@@ -120,6 +143,8 @@ export class PromotionService {
       ctaLabel: banner.ctaLabel ?? 'Claim offer',
       code: code.toUpperCase(),
       percent: Math.min(percent, 100),
+      interval: offer?.interval ?? null,
+      planIds: offer?.planIds ?? ['*'],
       endsAt: new Date(banner.endsAt).getTime(),
     };
   }

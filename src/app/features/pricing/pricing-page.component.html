@@ -39,7 +39,7 @@
           <ul>
             <li>{{ p().freeFeatures.signup }}</li>
             <li>{{ p().freeFeatures.model }}</li>
-            <li>{{ p().freeFeatures.length }}</li>
+            <li>{{ p().freeFeatures.uploads }}</li>
             <li>{{ p().freeFeatures.exports }}</li>
           </ul>
         </div>
@@ -127,46 +127,6 @@
         >{{ planButton('pro').label }}</button>
       </article>
 
-      <article class="pricing-card pricing-card--enterprise">
-        <div class="pricing-card__header">
-          <div class="pricing-card__plan-row">
-            <h2 class="pricing-card__plan">{{ p().enterprise }}</h2>
-            <span class="pricing-card__badge">{{ p().bestValue }}</span>
-          </div>
-          <p class="pricing-card__price pricing-card__price--custom"><strong>{{ p().custom }}</strong></p>
-          <p class="pricing-card__billing-total">{{ p().personalized }}</p>
-          <p class="pricing-card__credits">
-            <strong>{{ p().highVolume }}</strong>
-            <span>{{ p().lowestCost }}</span>
-          </p>
-        </div>
-        <p class="pricing-card__description">{{ p().enterpriseDescription }}</p>
-        <div class="pricing-card__features">
-          <p><span class="pricing-card__attention pricing-card__attention--accent">{{ p().whatsIncluded }}</span></p>
-          <ul>
-            @for (feature of p().enterpriseFeatures; track $index) { <li>{{ feature }}</li> }
-          </ul>
-        </div>
-        <div class="pricing-card__contact">
-          <a class="pricing-card__button" href="https://t.me/souujj" target="_blank" rel="noopener noreferrer">
-            <svg class="pricing-card__button-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-              <path fill="currentColor" d="M21.94 4.3 18.7 19.55c-.24 1.08-.88 1.34-1.78.84l-4.93-3.63-2.38 2.29c-.26.26-.48.48-.99.48l.35-5.01 9.12-8.24c.4-.35-.09-.55-.61-.2L6.2 13.18l-4.86-1.52c-1.06-.33-1.08-1.06.22-1.57L20.55 2.78c.88-.33 1.65.2 1.39 1.52Z" />
-            </svg>
-            {{ p().talkToSales }}
-          </a>
-          <a
-            class="pricing-card__button pricing-card__button--secondary"
-            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello%40motify.video&amp;su=Motify%20Enterprise%20pricing"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg class="pricing-card__button-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm0 .5 9 6 9-6" />
-            </svg>
-            {{ p().emailUs }}
-          </a>
-        </div>
-      </article>
     </section>
 
     <p class="pricing-disclaimer">
@@ -192,7 +152,7 @@
           @for (section of comparisonSections(); track section.title) {
             <tbody>
               <tr class="plan-compare__section">
-                <th scope="colgroup" colspan="5">{{ section.title }}</th>
+                <th scope="colgroup" colspan="4">{{ section.title }}</th>
               </tr>
               @for (row of section.rows; track row.label) {
                 <tr>
@@ -221,39 +181,6 @@
         </table>
       </div>
     </section>
-
-    @if (packCatalogStatus() === 'ready' && creditPacks().length) {
-      <section class="credit-packs" aria-labelledby="credit-packs-title">
-        <h2 class="credit-packs__title" id="credit-packs-title">{{ p().packsTitle }}</h2>
-        <div class="credit-packs__grid">
-          @for (pack of creditPacks(); track pack.id) {
-            <article class="credit-pack">
-              <div class="pricing-card__header">
-                <div class="pricing-card__plan-row">
-                  <h3 class="pricing-card__plan">
-                    {{ pack.credits }} {{ p().credits }}
-                    @if (pack.bonusAvailable !== false && pack.firstPurchaseBonusCredits > 0) {
-                      <span class="credit-pack__bonus-amount">+ {{ pack.firstPurchaseBonusCredits }} {{ p().bonus }}</span>
-                    }
-                  </h3>
-                </div>
-                <p class="pricing-card__price">
-                  @if (pack.listPrice > pack.price) { <del>{{ formatMoney(pack.listPrice, pack.currency) }}</del> }
-                  <strong>{{ formatMoney(pack.price, pack.currency) }}</strong>
-                </p>
-                @if (pack.discount > 0) { <p class="credit-pack__saving">{{ p().save }} {{ formatMoney(pack.discount, pack.currency) }}</p> }
-              </div>
-              @if (pack.bonusAvailable !== false && pack.firstPurchaseBonusCredits > 0) {
-                <p class="credit-pack__bonus-note">{{ p().bonusNote }}</p>
-              }
-              <button class="pricing-card__button" type="button" (click)="beginCreditPackCheckout(pack)">
-                {{ p().buyNow }}
-              </button>
-            </article>
-          }
-        </div>
-      </section>
-    }
 
     <aside class="payment-note" [attr.aria-label]="p().paymentAria">
       <img src="/1607185380032.png" alt="" width="32" height="32" aria-hidden="true" />

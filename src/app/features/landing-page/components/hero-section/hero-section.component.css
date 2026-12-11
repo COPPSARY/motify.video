@@ -8,28 +8,10 @@
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-content: center;
-  min-height: 100svh;
-  /* Extra room on top clears the navbar, so the block sits in the middle of what is left. */
-  padding: clamp(9rem, 17vh, 12rem) 1.5rem clamp(3rem, 7vh, 5rem);
+  /* Room on top clears the navbar; the recipes follow close below. */
+  padding: clamp(10rem, 20vh, 13rem) 1.5rem clamp(4rem, 9vh, 6.5rem);
   overflow: hidden;
   background: var(--motify-bg);
-}
-
-/* Fade the aurora into the page below so the hero has no hard bottom edge. */
-.hero::after {
-  position: absolute;
-  inset: auto 0 0;
-  height: 30%;
-  pointer-events: none;
-  content: '';
-  background: linear-gradient(180deg, transparent, var(--motify-bg));
-}
-
-.hero__aurora {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.9;
 }
 
 .hero__content {
@@ -184,85 +166,6 @@
   stroke-linejoin: round;
 }
 
-.hero__examples-label {
-  margin: 2.75rem 0 0;
-  color: var(--motify-text-quiet);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-/* Example chips: a segmented control whose indicator slides to the active chip. */
-.hero__chips {
-  position: relative;
-  display: inline-flex;
-  max-width: 100%;
-  gap: 0.25rem;
-  margin-top: 1.25rem;
-  padding: 0.3rem;
-  overflow-x: auto;
-  border: 1px solid var(--motify-border);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.025);
-  scrollbar-width: none;
-}
-
-.hero__chips::-webkit-scrollbar {
-  display: none;
-}
-
-.hero__pill {
-  position: absolute;
-  top: 0.3rem;
-  bottom: 0.3rem;
-  left: 0;
-  width: var(--pill-w, 0);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  opacity: 0;
-  transform: translateX(var(--pill-x, 0));
-  transition:
-    transform 260ms var(--motify-ease-premium),
-    width 260ms var(--motify-ease-premium);
-}
-
-.hero__chips.has-pill .hero__pill {
-  opacity: 1;
-}
-
-.hero__chip {
-  position: relative;
-  z-index: 1;
-  flex: none;
-  padding: 0.5rem 1rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--motify-text-muted);
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color 150ms ease;
-}
-
-.hero__chip:hover,
-.hero__chip.is-active {
-  color: var(--motify-text-primary);
-}
-
-/* Before the indicator is measured (server HTML), the active chip carries its own fill. */
-.hero__chips:not(.has-pill) .hero__chip.is-active {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.hero__chip:focus-visible {
-  outline: 2px solid var(--motify-cobalt-hover);
-  outline-offset: 2px;
-}
-
 @media (max-width: 720px) {
   .hero {
     min-height: 0;
@@ -288,19 +191,6 @@
     font-size: 0.84rem;
   }
 
-  .hero__examples-label {
-    margin-top: 2rem;
-  }
-
-  .hero__chip {
-    padding: 0.45rem 0.8rem;
-    font-size: 0.8rem;
-  }
-
-  /* The row scrolls sideways here; fade the edge to show there is more. */
-  .hero__chips {
-    mask-image: linear-gradient(90deg, #000 85%, transparent);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -308,11 +198,6 @@
   .hero__rise,
   .hero__letter {
     animation: none;
-  }
-
-  .hero__pill,
-  .hero__chip {
-    transition: none;
   }
 }
 
@@ -325,15 +210,6 @@
 
 .hero__subheadline:lang(km) {
   line-height: 1.75;
-}
-
-.hero__examples-label:lang(km) {
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.hero__examples-label:lang(km) {
-  font-size: 0.86rem;
 }
 
 @media (max-width: 720px) {

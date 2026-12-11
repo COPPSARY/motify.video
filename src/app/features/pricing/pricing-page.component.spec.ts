@@ -37,12 +37,6 @@ const plans: readonly BillingPlan[] = [
   plan('studio', 'Studio', 50, 750),
 ];
 
-const creditPack = {
-  id: 'credits-65', name: '65 credits', price: 5, listPrice: 5, yearlyDiscount: 0,
-  discount: 0, discountPercent: 0, currency: 'USD' as const, credits: 65,
-  firstPurchaseBonusPercent: 20, firstPurchaseBonusCredits: 13, bonusAvailable: true,
-};
-
 const workspaces: readonly MotifyWorkspace[] = [
   { id: 'personal-1', name: 'Personal', slug: 'personal', kind: 'personal', role: 'owner' },
   { id: 'team-editor', name: 'Team Editor', slug: 'team-editor', kind: 'team', role: 'editor' },
@@ -69,7 +63,6 @@ describe('PricingPageComponent', () => {
       { subscription: signal<WorkspaceSubscription | null>(null) },
     );
     billing.listPlans.and.resolveTo(plans);
-    billing.listCreditPacks.and.resolveTo([creditPack]);
     billing.listWorkspaces.and.resolveTo(workspaces);
     billing.getSubscription.and.callFake(async () => subscription);
 
@@ -126,29 +119,18 @@ describe('PricingPageComponent', () => {
     expect(element.textContent).not.toContain('Your current plan');
   });
 
-  it('offers backend-configured credit packs', async () => {
-    const fixture = TestBed.createComponent(PricingPageComponent);
-    fixture.detectChanges();
-    await fixture.whenStable();
-    fixture.detectChanges();
-
-    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
-    expect(text).toContain('Credit packs');
-    expect(text).toContain('65 credits');
-    expect(text).toContain('$5.00');
-    expect(text.replace(/\s+/g, ' ')).toContain('65 credits + 13 bonus');
-    expect((fixture.nativeElement as HTMLElement).querySelector('.credit-pack__bonus-note')?.textContent).toContain('first purchase only');
-  });
-
-  it('states each plan’s video length and drops HD exports from Starter', async () => {
+  it('states each plan’s upload limit, not a video length, and drops HD exports from Starter', async () => {
     const fixture = TestBed.createComponent(PricingPageComponent);
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
 
     const cards = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.pricing-card')];
-    expect(cards[0]?.textContent).toContain('Videos up to 10 seconds');
-    expect(cards[1]?.textContent).toContain('Videos up to 3 minutes');
+    expect(cards.length).toBe(3);
+    expect(cards[0]?.textContent).not.toContain('seconds');
+    expect(cards[0]?.textContent).toContain('Upload videos up to 50 MB');
+    expect(cards[1]?.textContent).toContain('Upload videos up to 500 MB');
+    expect(cards[1]?.textContent).not.toContain('minutes');
     expect(cards[1]?.textContent).toContain('AI voiceovers');
     expect(cards[1]?.textContent).not.toContain('HD MP4 exports');
   });
@@ -162,32 +144,17 @@ describe('PricingPageComponent', () => {
     const table = (fixture.nativeElement as HTMLElement).querySelector('.plan-compare__table')!;
     const headers = [...table.querySelectorAll('thead th')].slice(1)
       .map((cell) => `${cell.querySelector('.plan-compare__plan')?.textContent?.trim()}: ${cell.querySelector('.plan-compare__price')?.textContent?.trim()}`);
-    expect(headers).toEqual(['Free: $0.00 / month', 'Starter: $10.00 / month', 'Pro: $20.00 / month', 'Enterprise: Custom']);
+    expect(headers).toEqual(['Free: $0.00 / month', 'Starter: $10.00 / month', 'Pro: $20.00 / month']);
     const row = (label: string) => [...table.querySelectorAll('tbody tr')]
       .find((tr) => tr.querySelector('th')?.textContent?.trim() === label);
     const cells = (label: string) => [...row(label)!.querySelectorAll('td')]
       .map((cell) => (cell.querySelector('.sr-only') ?? cell).textContent?.trim());
-    expect(cells('Video length')).toEqual(['Up to 10 seconds', 'Up to 3 minutes', 'Up to 3 minutes', 'Up to 3 minutes']);
-    expect(cells('Credits')).toEqual(['30 on sign up', '150 a month', '300 a month', 'Custom allowance']);
-    expect(cells('Free model')).toEqual(['Included', 'Included', 'Included', 'Included']);
-    expect(cells('Pro model, our most capable')).toEqual(['Not included', 'Included', 'Included', 'Included']);
+    expect(row('Video length')).toBeUndefined();
+    expect(cells('Video uploads')).toEqual(['Up to 50 MB', 'Up to 500 MB', 'Up to 500 MB']);
+    expect(cells('Credits')).toEqual(['30 on sign up', '150 a month', '300 a month']);
+    expect(cells('Free model')).toEqual(['Included', 'Included', 'Included']);
+    expect(cells('Pro model, our most capable')).toEqual(['Not included', 'Included', 'Included']);
     expect((fixture.nativeElement as HTMLElement).textContent).not.toMatch(/Sonnet|Opus|GPT|Gemini/);
-  });
-
-  it('offers a personalized enterprise plan through sales', async () => {
-    const fixture = TestBed.createComponent(PricingPageComponent);
-    fixture.detectChanges();
-    await fixture.whenStable();
-    fixture.detectChanges();
-
-    const element = fixture.nativeElement as HTMLElement;
-    expect(element.textContent).toContain('Enterprise');
-    expect(element.textContent).toContain('Our lowest cost per credit');
-    const contactLink = element.querySelector<HTMLAnchorElement>('a[href^="https://mail.google.com/mail/"]');
-    expect(contactLink?.getAttribute('href')).toContain('to=hello%40motify.video');
-    expect(contactLink?.textContent).toContain('Email us');
-    const telegramLink = element.querySelector<HTMLAnchorElement>('a[href="https://t.me/souujj"]');
-    expect(telegramLink?.textContent).toContain('Talk to sales');
   });
 
   it('automatically applies purchases to the personal workspace', async () => {
@@ -201,10 +168,6 @@ describe('PricingPageComponent', () => {
     expect(component.eligibleWorkspaces().map((workspace) => workspace.id)).toEqual(['personal-1']);
     expect(component.workspace()?.id).toBe('personal-1');
 
-    component.closeCheckout();
-    await component.beginCreditPackCheckout(creditPack);
-    expect(component.eligibleWorkspaces().map((workspace) => workspace.id)).toEqual(['personal-1']);
-    expect(component.workspace()?.id).toBe('personal-1');
   });
 
   it('labels a higher active-plan choice as an upgrade and the same plan as an extension', () => {
@@ -310,15 +273,6 @@ describe('PricingPageComponent', () => {
     expect(component.planDisplayListPrice('pro')).toBe(20);
     expect(component.planDisplayPrice('pro')).toBe(16);
     expect(component.planQuote('pro').price).toBe(192);
-  });
-
-  it('shows the first-purchase pack bonus in the checkout selection', async () => {
-    const component = TestBed.createComponent(PricingPageComponent).componentInstance;
-    component.workspaces.set(workspaces);
-
-    await component.beginCreditPackCheckout(creditPack);
-
-    expect(component.selection()).toEqual(jasmine.objectContaining({ credits: 65, bonusCredits: 13 }));
   });
 
   it('allows upgrading an active yearly plan while preventing an interval downgrade on the same plan', () => {

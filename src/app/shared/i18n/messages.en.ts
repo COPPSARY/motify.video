@@ -122,43 +122,49 @@ export const en = {
   },
 
   hero: {
-    lead: 'Make ad ',
+    lead: 'Edit your ',
     word: 'videos',
-    rest: '',
+    rest: ' with AI,',
     dim: 'as easy as sending a message.',
-    sub: 'Tell Motify what you sell. Get a vertical video in Khmer, with captions and a voiceover, ready to post on TikTok and Facebook.',
-    primary: 'Make my first video free',
-    proof: ['Khmer voiceover', 'Easy to use', '30 free credits, no card'],
-    examplesLabel: 'Examples',
-    examplesAria: 'Choose an example video',
+    sub: 'Upload what you filmed. Motify cuts the pauses and mistakes, adds captions, and puts transitions and motion graphics only where they make the point land. Ready for TikTok and Facebook.',
+    primary: 'Edit my first video free',
+    proof: ['Talking-head, vlog, promo and more', 'Captions on every word', '30 free credits, no card'],
   },
 
-  demos: {
-    ad: {
-      label: 'Product ad',
-      prompt: 'A 15-second vertical ad for our new spicy chips flavor. Bold Khmer headline, fast cuts, fire and lime colors, end on the price and our Facebook page.',
-      caption: 'Motiks Spicy Curls ad',
-    },
-    launch: {
-      label: 'New launch',
-      prompt: 'A 30-second launch video for our new booking app. Show how customers book in three taps, then end on our logo and “Download now”.',
-      caption: 'TobSar product launch',
-    },
-    demo: {
-      label: 'How it works',
-      prompt: 'A calm, clear walkthrough of our banking app: sign in, check balance, send money. Khmer captions.',
-      caption: 'Morakot CBS core banking walkthrough',
-    },
-    motion: {
-      label: 'Story',
-      prompt: "A 15-second animated short: a paper boat sails across a night puddle toward the moon's reflection.",
-      caption: 'Paper Moon',
-    },
+  recipes: {
+    title: 'Pick a recipe. ',
+    dim: 'Add your footage, Motify edits it in that style.',
+    lead: 'Each recipe is a way of editing: where to cut, when big text earns its place, which transition carries the story. These were all cut from phone footage.',
+    cta: 'Try a recipe free',
+    items: [
+      { id: 'stack', title: 'Stacked captions', hint: 'Fast cuts and captions that stress the words that matter.' },
+      { id: 'vlog', title: 'Day in the life', hint: 'Warm film look, moments joined by film burns.' },
+      { id: 'promo', title: 'Shop promo', hint: 'The offer first, big and loud, then how to order.' },
+      { id: 'broll', title: 'B-roll story', hint: 'Whips to what you mention while you keep talking.' },
+      { id: 'bold', title: 'Bold creator short', hint: 'A hook that slams in, glitch cuts, punch-ins.' },
+      { id: 'montage', title: 'Beat montage', hint: 'Your best shots cut on the beat, closing on a title.' },
+      { id: 'launch', title: 'Launch film', hint: 'The idea, the product at work, then where to get it.' },
+      { id: 'paper', title: 'Paper documentary', hint: 'Headlines, prints and counters on paper, stamped as you say them.' },
+    ],
   },
 
-  reel: {
-    aria: 'Videos made with Motify',
-    madeWith: 'made with Motify',
+  steps: {
+    title: 'From your camera roll to posted. ',
+    dim: 'Drop it in, steer it, post it.',
+    prompt: 'Cut my talk into a TikTok with captions',
+    clips: ['talk.mov', 'city.mov'],
+    cutting: 'Cutting your first version…',
+    ask: 'Make the key words yellow',
+    reply: 'Done. 6 key words highlighted.',
+    caption: ['this', 'changes', 'everything'],
+    exporting: 'Exporting',
+    ready: 'Ready · 1080×1920 MP4',
+    platforms: ['TikTok', 'Reels', 'Facebook'],
+    items: [
+      { title: 'Drop it in', body: 'Add the clips you filmed and say what the video is for. Motify plans the cut and makes the first version.' },
+      { title: 'Steer it', body: 'Ask for changes in plain words or switch the recipe. Captions, cuts and transitions update in seconds.' },
+      { title: 'Post it', body: 'Export a vertical MP4 with the captions burned in, ready for TikTok, Reels and Facebook.' },
+    ],
   },
 
   trust: {
@@ -182,37 +188,6 @@ export const en = {
       motion: 'Motion graphics',
       demo: 'Product demo',
       launch: 'Launch video',
-    },
-  },
-
-  local: {
-    eyebrow: 'Made for Cambodia',
-    title: 'Khmer from the first word ',
-    dim: 'to the last frame.',
-    lead: 'Write your idea in Khmer and get a vertical video ready for TikTok and Facebook. With most free apps you type the Khmer text, find a voice, and add captions yourself. Motify does that part for you.',
-    points: [
-      {
-        title: 'Khmer everywhere',
-        body: 'The app, your prompts, the headlines, and the captions, all in Khmer, with fonts that render it correctly.',
-      },
-      {
-        title: 'Khmer voiceover',
-        body: 'A natural Khmer voice reads your script, powered by KiriTTS. No recording booth, no voice actor.',
-      },
-      {
-        title: 'Vertical first',
-        body: '9:16 for TikTok, Facebook Reels, and Instagram, with a hook in the first second and captions on every line.',
-      },
-    ],
-    films: {
-      title: 'For every season, in Khmer',
-      lead: 'New Year greetings, festival posts, menu ads, and year-end sales: the videos Cambodian shops post all year, with Khmer that reads correctly.',
-      items: [
-        { title: 'Khmer New Year', note: 'A New Year greeting' },
-        { title: 'Water Festival', note: 'A festival post' },
-        { title: 'Iced coffee', note: 'A café menu ad' },
-        { title: 'Christmas sale', note: 'A seasonal sale' },
-      ],
     },
   },
 

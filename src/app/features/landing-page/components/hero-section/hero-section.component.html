@@ -1,13 +1,4 @@
 <section class="hero" aria-labelledby="hero-title">
-  <app-aurora
-    class="hero__aurora"
-    [colorStops]="auroraColors"
-    [amplitude]="0.9"
-    [blend]="0.55"
-    [height]="0.42"
-    [speed]="0.7"
-    [glow]="0.55"
-  />
   <div class="hero__content">
     <h1 id="hero-title" class="hero__headline">
       <span class="hero__line"><span style="--rise-delay: 0ms">{{ m().hero.lead }}<span class="hero__word">@for (letter of letters(); track $index) {<span class="hero__letter" [style.--i]="$index">{{ letter }}</span>}</span>{{ m().hero.rest }}</span></span>
@@ -31,30 +22,5 @@
       }
     </ul>
 
-    <p class="hero__examples-label hero__rise" style="--rise-delay: 640ms">{{ m().hero.examplesLabel }}</p>
-    <div
-      #chipRow
-      class="hero__chips hero__rise"
-      style="--rise-delay: 660ms"
-      role="group"
-      [attr.aria-label]="m().hero.examplesAria"
-      [style.--pill-x.px]="pill().x"
-      [style.--pill-w.px]="pill().w"
-      [class.has-pill]="pill().w > 0"
-    >
-      <span class="hero__pill" aria-hidden="true"></span>
-      @for (demo of store.demos(); track demo.id) {
-        <button
-          type="button"
-          class="hero__chip"
-          [class.is-active]="store.active().id === demo.id"
-          [attr.aria-pressed]="store.active().id === demo.id"
-          (click)="choose(demo.id, chip)"
-          #chip
-        >
-          {{ demo.label }}
-        </button>
-      }
-    </div>
   </div>
 </section>

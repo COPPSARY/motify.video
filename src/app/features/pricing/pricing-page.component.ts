@@ -20,7 +20,6 @@ import {
   type BillingPayment,
   type BillingPlan,
   type CheckoutInterval,
-  type CreditPack,
   type MotifyWorkspace,
   type PaymentReceipt,
   type PlanId,
@@ -68,8 +67,8 @@ export type ComparisonCell = boolean | string;
 
 export interface ComparisonRow {
   readonly label: string;
-  /** Free, Starter, Pro, Enterprise. */
-  readonly cells: readonly [ComparisonCell, ComparisonCell, ComparisonCell, ComparisonCell];
+  /** Free, Starter, Pro. */
+  readonly cells: readonly [ComparisonCell, ComparisonCell, ComparisonCell];
 }
 
 export interface ComparisonSection {
@@ -78,7 +77,7 @@ export interface ComparisonSection {
 }
 
 export interface ComparisonColumn {
-  readonly id: 'free' | KnownPlanId | 'enterprise';
+  readonly id: 'free' | KnownPlanId;
   readonly name: string;
   readonly price: string;
 }
@@ -120,8 +119,6 @@ export class PricingPageComponent implements OnDestroy {
 
   readonly plans = signal<readonly BillingPlan[]>(FALLBACK_PLANS);
   readonly planCatalogStatus = signal<CatalogStatus>('loading');
-  readonly creditPacks = signal<readonly CreditPack[]>([]);
-  readonly packCatalogStatus = signal<CatalogStatus>('loading');
   readonly user = signal<MotifyUser | null>(null);
   readonly workspaces = signal<readonly MotifyWorkspace[]>([]);
   readonly workspace = signal<MotifyWorkspace | null>(null);
@@ -326,7 +323,6 @@ export class PricingPageComponent implements OnDestroy {
       { id: 'free', name: p.free, price: `${this.formatMoney(0, 'USD')} ${p.perMonth}` },
       { id: 'starter', name: this.plan('starter').name, price: price('starter') },
       { id: 'pro', name: this.plan('pro').name, price: price('pro') },
-      { id: 'enterprise', name: p.enterprise, price: p.custom },
     ];
   }
 
@@ -338,43 +334,41 @@ export class PricingPageComponent implements OnDestroy {
       {
         title: c.making,
         rows: [
-          { label: c.credits, cells: [c.freeCredits, monthly('starter'), monthly('pro'), c.customAllowance] },
-          { label: c.length, cells: [c.freeLength, c.paidLength, c.paidLength, c.paidLength] },
-          { label: c.videoEditor, cells: [true, true, true, true] },
-          { label: c.voiceovers, cells: [false, true, true, true] },
+          { label: c.credits, cells: [c.freeCredits, monthly('starter'), monthly('pro')] },
+          { label: c.uploads, cells: [c.freeUploads, c.paidUploads, c.paidUploads] },
+          { label: c.videoEditor, cells: [true, true, true] },
+          { label: c.voiceovers, cells: [false, true, true] },
         ],
       },
       {
         title: c.models,
         rows: [
-          { label: c.freeModel, cells: [true, true, true, true] },
-          { label: c.proModel, cells: [false, true, true, true] },
+          { label: c.freeModel, cells: [true, true, true] },
+          { label: c.proModel, cells: [false, true, true] },
         ],
       },
       {
         title: c.brand,
         rows: [
-          { label: 'Brand DNA', cells: [false, true, true, c.multiple] },
-          { label: c.versions, cells: [false, true, true, true] },
-          { label: c.templates, cells: [false, false, true, true] },
-          { label: c.site, cells: [false, false, true, true] },
+          { label: 'Brand DNA', cells: [false, true, true] },
+          { label: c.versions, cells: [false, true, true] },
+          { label: c.templates, cells: [false, false, true] },
+          { label: c.site, cells: [false, false, true] },
         ],
       },
       {
         title: c.exportsTitle,
         rows: [
-          { label: c.exports, cells: [c.unlimited, c.unlimited, c.unlimited, c.unlimited] },
-          { label: c.quality, cells: [c.upTo4k, c.upTo4k, c.upTo4k, c.upTo4k] },
-          { label: c.watermark, cells: [false, true, true, true] },
-          { label: c.multiFormat, cells: [false, false, true, true] },
+          { label: c.exports, cells: [c.unlimited, c.unlimited, c.unlimited] },
+          { label: c.quality, cells: [c.upTo4k, c.upTo4k, c.upTo4k] },
+          { label: c.watermark, cells: [false, true, true] },
+          { label: c.multiFormat, cells: [false, false, true] },
         ],
       },
       {
         title: c.support,
         rows: [
-          { label: c.support, cells: [c.standard, c.priority, c.priority, c.priorityTeam] },
-          { label: c.onboarding, cells: [false, false, false, true] },
-          { label: c.lowest, cells: [false, false, false, true] },
+          { label: c.support, cells: [c.standard, c.priority, c.priority] },
         ],
       },
     ];
@@ -415,22 +409,6 @@ export class PricingPageComponent implements OnDestroy {
       bonusCredits: 0,
       periodDays: interval === 'YEAR' ? plan.yearDays : plan.periodDays,
       interval,
-    });
-  }
-
-  async beginCreditPackCheckout(pack: CreditPack): Promise<void> {
-    await this.beginPurchase({
-      purchase: { creditPack: pack.id },
-      kind: 'CREDIT_PACK',
-      label: pack.name,
-      amount: pack.price,
-      listAmount: pack.listPrice,
-      discount: pack.discount,
-      currency: pack.currency,
-      credits: pack.credits,
-      bonusCredits: pack.bonusAvailable === false ? 0 : pack.firstPurchaseBonusCredits,
-      periodDays: null,
-      interval: null,
     });
   }
 
@@ -624,7 +602,7 @@ export class PricingPageComponent implements OnDestroy {
   }
 
   private async initialize(): Promise<void> {
-    await Promise.all([this.loadPlans(), this.loadCreditPacks()]);
+    await this.loadPlans();
 
     const user = await this.auth.currentUser();
     if (this.destroyed) return;
@@ -642,9 +620,6 @@ export class PricingPageComponent implements OnDestroy {
       await this.beginCheckout(requestedPlan);
       return;
     }
-    const requestedPack = this.route.snapshot.queryParamMap.get('pack');
-    const pack = this.creditPacks().find((candidate) => candidate.id === requestedPack);
-    if (pack) await this.beginCreditPackCheckout(pack);
   }
 
   private async loadPlans(): Promise<void> {
@@ -658,15 +633,6 @@ export class PricingPageComponent implements OnDestroy {
       }
     } catch {
       this.planCatalogStatus.set('unavailable');
-    }
-  }
-
-  private async loadCreditPacks(): Promise<void> {
-    try {
-      this.creditPacks.set(await this.billing.listCreditPacks());
-      this.packCatalogStatus.set('ready');
-    } catch {
-      this.packCatalogStatus.set('unavailable');
     }
   }
 

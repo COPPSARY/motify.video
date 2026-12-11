@@ -3,7 +3,8 @@ import { RouterLink } from '@angular/router';
 import { SeoService } from '../../shared/services/seo.service';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { HeroSectionComponent } from './components/hero-section/hero-section.component';
-import { HeroReelComponent } from './components/hero-reel/hero-reel.component';
+import { RecipesSectionComponent } from './components/recipes-section/recipes-section.component';
+import { StepsSectionComponent } from './components/steps-section/steps-section.component';
 import { TrustStripComponent } from './components/trust-strip/trust-strip.component';
 import { HighlightsCarouselComponent } from './components/highlights-carousel/highlights-carousel.component';
 import { SolutionsSectionComponent } from './components/solutions-section/solutions-section.component';
@@ -13,8 +14,6 @@ import { ResourcesSectionComponent } from './components/resources-section/resour
 import { FooterComponent } from './components/footer/footer.component';
 import { LazyVideoDirective } from '../../shared/directives/lazy-video.directive';
 import previews from '../templates/template-previews.generated.json';
-import { LandingDemoStore } from './landing-demo';
-import { LocalSectionComponent } from './components/local-section/local-section.component';
 import { I18nService, type Localized } from '../../shared/i18n/i18n.service';
 import { en } from '../../shared/i18n/messages.en';
 import { km } from '../../shared/i18n/messages.km';
@@ -72,9 +71,9 @@ const SITE = 'https://motify.video/';
   imports: [
     NavbarComponent,
     HeroSectionComponent,
-    HeroReelComponent,
+    RecipesSectionComponent,
+    StepsSectionComponent,
     TrustStripComponent,
-    LocalSectionComponent,
     HighlightsCarouselComponent,
     SolutionsSectionComponent,
     FeatureBentoComponent,
@@ -84,7 +83,6 @@ const SITE = 'https://motify.video/';
     LazyVideoDirective,
     RouterLink,
   ],
-  providers: [LandingDemoStore],
   templateUrl: './landing-page.component.html',
   styleUrl: './landing-page.component.css',
 })

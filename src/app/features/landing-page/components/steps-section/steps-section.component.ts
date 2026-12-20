@@ -130,9 +130,10 @@ import { I18nService } from '../../../../shared/i18n/i18n.service';
       height: clamp(17rem, 24vw, 20rem);
       padding: 1.5rem;
       overflow: hidden;
-      border: 1px solid var(--motify-border);
+      border: 1px solid #16181f;
       border-radius: 16px;
-      background: #141416;
+      background: linear-gradient(180deg, #101218, #0b0c11);
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.04);
     }
 
     .steps__stage--split {

@@ -1,39 +1,45 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { HeroSectionComponent } from './hero-section.component';
+import { en } from '../../../../shared/i18n/messages.en';
 import { km } from '../../../../shared/i18n/messages.km';
+import { INITIAL_LANG } from '../../../../shared/i18n/i18n.service';
 
 describe('HeroSectionComponent', () => {
-  beforeEach(async () => {
+  const render = async (lang: 'en' | 'km') => {
     await TestBed.configureTestingModule({
       imports: [HeroSectionComponent],
-      providers: [provideRouter([])],
+      providers: [{ provide: INITIAL_LANG, useValue: lang }, provideRouter([])],
     }).compileComponents();
-  });
-
-  it('leads with one h1, a subhead, and a sign-up call to action instead of a prompt box', () => {
     const fixture = TestBed.createComponent(HeroSectionComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
+    return fixture.nativeElement as HTMLElement;
+  };
+
+  it('leads with one h1, a plain subhead, and a sign-up call to action', async () => {
+    const compiled = await render('en');
 
     const headings = compiled.querySelectorAll('h1');
     expect(headings.length).toBe(1);
-    expect(headings[0].textContent?.replace(/\s+/g, ' ').trim()).toBe(`${km.hero.lead}${km.hero.word}${km.hero.rest} ${km.hero.dim}`);
-    expect(compiled.textContent).toContain(km.hero.sub);
+    expect(headings[0].textContent?.replace(/\s+/g, ' ').trim()).toBe(`${en.hero.title}${en.hero.dim}`.trim());
+    expect(compiled.textContent).toContain(en.hero.sub);
     expect(compiled.querySelector('textarea')).toBeNull();
-    expect(compiled.querySelector('a.hero__cta')?.getAttribute('href')).toBe('/signup?returnUrl=%2Feditor');
+    expect(compiled.querySelector('a.hero__btn--primary')?.getAttribute('href')).toBe('/signup?returnUrl=%2Feditor');
+    expect(compiled.querySelector('a.hero__btn--quiet')?.getAttribute('href')).toBe('#how');
   });
 
-  it('is plain: no gradient backdrop and no example chips', () => {
-    const fixture = TestBed.createComponent(HeroSectionComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
+  it('shows the editor itself: chat, preview, what was done, and a timeline', async () => {
+    const compiled = await render('en');
 
-    expect(compiled.querySelector('app-aurora')).toBeNull();
-    expect(compiled.querySelector('.hero__chip')).toBeNull();
+    expect(compiled.querySelector('.app[role="img"]')?.getAttribute('aria-label')).toBe(en.hero.app.aria);
+    expect(compiled.querySelectorAll('.app__did li').length).toBe(en.hero.app.edits.length);
+    expect(compiled.querySelector('.app__phone video')).not.toBeNull();
+    expect(compiled.querySelectorAll('.tl__row').length).toBe(4);
   });
 
-  it('says it adds captions, not only Khmer ones', () => {
-    expect(km.hero.sub).not.toContain('អក្សររត់ខ្មែរ');
+  it('follows the language on screen', async () => {
+    const compiled = await render('km');
+    expect(compiled.querySelector('h1')?.textContent).toContain(km.hero.dim);
+    expect(compiled.textContent).toContain(km.platforms.label);
   });
 });

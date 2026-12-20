@@ -5,9 +5,8 @@
 }
 
 #top,
-#get-started,
 #faq,
-#resources {
+#start {
   scroll-margin-top: 7rem;
 }
 
@@ -16,137 +15,93 @@ main {
   padding-bottom: var(--motify-section-pad);
 }
 
-/* Templates */
-.workflow {
+/* Closing */
+.closing {
   width: min(78rem, calc(100% - 3rem));
   margin: 0 auto;
   padding-top: var(--motify-section-pad);
 }
 
-.workflow__heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+.closing__panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4rem, 9vw, 7.5rem) 1.5rem;
+  border-radius: 28px;
+  background:
+    radial-gradient(60% 80% at 50% 120%, rgba(46, 78, 180, 0.35), transparent 70%),
+    linear-gradient(180deg, #0b0c11, #0a0d18);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  text-align: center;
 }
 
-.workflow__view-all {
+.closing__panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 96px);
+  -webkit-mask: radial-gradient(60% 70% at 50% 100%, #000, transparent);
+  mask: radial-gradient(60% 70% at 50% 100%, #000, transparent);
+  pointer-events: none;
+}
+
+.closing__title {
+  position: relative;
+  max-width: 22ch;
+  margin: 0 auto;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.closing__title span {
+  display: block;
+  color: #7d8597;
+}
+
+.closing__title:lang(km) {
+  max-width: 26ch;
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  line-height: 1.35;
+}
+
+.closing__cta {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 1.2rem;
-  border: 1px solid var(--motify-border-strong);
-  border-radius: var(--motify-radius-pill);
-  color: var(--motify-text-primary);
-  font-size: 0.92rem;
-  font-weight: 500;
+  gap: 0.55rem;
+  min-height: 3.1rem;
+  margin-top: 2.2rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #090b14;
+  font-weight: 600;
   text-decoration: none;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  transition: transform 200ms var(--motify-ease-premium), box-shadow 150ms ease;
 }
 
-.workflow__view-all svg {
+.closing__cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 40px rgba(92, 130, 255, 0.5);
+}
+
+.closing__cta svg {
   width: 1rem;
   height: 1rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.workflow__view-all:hover {
-  border-color: rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.workflow__view-all:focus-visible {
-  outline: 2px solid var(--motify-cobalt-hover);
-  outline-offset: 3px;
-}
-
-/* Masonry: every preview keeps its own format, so cards flow down columns. */
-.workflow__gallery {
-  columns: 4;
-  column-gap: 1rem;
-}
-
-.workflow__template {
-  display: block;
-  margin-bottom: 1.5rem;
-  break-inside: avoid;
-  color: inherit;
-  text-decoration: none;
-}
-
-.workflow__template-media {
+.closing__note {
   position: relative;
-  overflow: hidden;
-  border: 1px solid var(--motify-border);
-  border-radius: var(--motify-radius-lg);
-  background: var(--motify-surface-solid);
-  transition: border-color 150ms ease;
-}
-
-/* Skeleton shimmer behind the preview until its first frame is decoded. */
-.workflow__template-media::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.06) 50%, transparent 70%);
-  background-size: 200% 100%;
-  animation: workflow-skeleton 1.4s ease-in-out infinite;
-}
-
-.workflow__template-media:has(video.is-ready)::before {
-  display: none;
-}
-
-@keyframes workflow-skeleton {
-  from { background-position: 150% 0; }
-  to { background-position: -50% 0; }
-}
-
-.workflow__template video {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-
-.workflow__template video.is-ready {
-  opacity: 1;
-}
-
-.workflow__template:hover .workflow__template-media {
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-.workflow__template:hover h3 {
-  color: var(--motify-text-primary);
-}
-
-.workflow__template:focus-visible {
-  outline: none;
-}
-
-.workflow__template:focus-visible .workflow__template-media {
-  outline: 2px solid var(--motify-cobalt-hover);
-  outline-offset: 3px;
-}
-
-.workflow__template h3 {
-  margin: 0.75rem 0 0;
-  color: var(--motify-text-secondary);
-  font-size: 0.92rem;
-  font-weight: 500;
-  line-height: 1.35;
-  transition: color 150ms ease;
+  margin: 1rem 0 0;
+  color: #6b7280;
+  font-size: 0.9rem;
 }
 
 /* FAQ */
@@ -236,28 +191,15 @@ main {
 }
 
 @media (max-width: 960px) {
-  .workflow__gallery {
-    columns: 3;
-  }
-
   .faq {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 600px) {
-  .workflow,
+  .closing,
   .faq {
     width: calc(100% - 2rem);
-  }
-
-  .workflow__gallery {
-    columns: 2;
-    column-gap: 0.75rem;
-  }
-
-  .workflow__template-media {
-    border-radius: var(--motify-radius-md);
   }
 
   .faq details p {
@@ -266,13 +208,9 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .workflow__template video,
+  .closing__cta,
   .faq details::details-content,
   .faq summary::after {
     transition: none;
-  }
-
-  .workflow__template-media::before {
-    animation: none;
   }
 }

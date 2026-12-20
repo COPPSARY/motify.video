@@ -15,7 +15,6 @@ import { I18nService } from '../../../../shared/i18n/i18n.service';
       <header class="recipes__head">
         <div class="recipes__intro">
           <h2 id="recipes-title" class="lp-title">{{ m().recipes.title }}<span class="lp-dim">{{ m().recipes.dim }}</span></h2>
-          <p class="recipes__lead">{{ m().recipes.lead }}</p>
         </div>
         <a class="recipes__cta" routerLink="/signup" [queryParams]="{ returnUrl: '/editor' }">
           {{ m().recipes.cta }}
@@ -54,7 +53,7 @@ import { I18nService } from '../../../../shared/i18n/i18n.service';
     .recipes {
       width: min(78rem, calc(100% - 3rem));
       margin: 0 auto;
-      padding-top: clamp(1rem, 3vw, 2rem);
+      padding-top: var(--motify-section-pad);
     }
 
     .recipes__head {

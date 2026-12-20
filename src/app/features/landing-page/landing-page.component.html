@@ -2,42 +2,9 @@
   <app-navbar />
   <main>
     <app-hero-section />
-    <app-recipes-section />
     <app-steps-section />
-    <app-trust-strip />
-    <app-highlights-carousel />
-    <app-solutions-section />
     <app-feature-bento />
-
-    <section id="get-started" class="workflow" aria-labelledby="workflow-title">
-      <div class="workflow__heading">
-        <h2 id="workflow-title" class="lp-title">{{ m().workflow.title }}</h2>
-        <a class="workflow__view-all" routerLink="/templates">
-          {{ m().workflow.viewAll }}
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" /></svg>
-        </a>
-      </div>
-      <div class="workflow__gallery">
-        @for (template of featuredTemplates; track template.slug) {
-          <a class="workflow__template" [routerLink]="['/templates', template.slug]">
-            <div class="workflow__template-media" [style.aspect-ratio]="template.aspect">
-              <video
-                [appLazyVideo]="template.video"
-                aria-hidden="true"
-                muted
-                [muted]="true"
-                [volume]="0"
-                loop
-                playsinline
-              ></video>
-            </div>
-            <h3>{{ template.title }}</h3>
-          </a>
-        }
-      </div>
-    </section>
-
-    <app-teams-section />
+    <app-recipes-section />
 
     <section id="faq" class="faq" aria-labelledby="faq-title">
       <h2 id="faq-title" class="lp-title">{{ m().faq.title }}</h2>
@@ -51,8 +18,15 @@
       </div>
     </section>
 
-    <section id="resources">
-      <app-resources-section />
+    <section id="start" class="closing" aria-labelledby="closing-title">
+      <div class="closing__panel">
+        <h2 id="closing-title" class="closing__title">{{ m().closing.title }}<span>{{ m().closing.dim }}</span></h2>
+        <a class="closing__cta" routerLink="/signup" [queryParams]="{ returnUrl: '/editor' }">
+          {{ m().closing.cta }}
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" /></svg>
+        </a>
+        <p class="closing__note">{{ m().closing.note }}</p>
+      </div>
     </section>
   </main>
   <app-footer />

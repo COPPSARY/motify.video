@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { INITIAL_LANG } from '../../shared/i18n/i18n.service';
 import { AboutPageComponent } from './about-page.component';
 import { ABOUT_COPY } from './about-page.i18n';
 
@@ -8,11 +9,11 @@ describe('AboutPageComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AboutPageComponent],
-      providers: [provideRouter([]), provideHttpClient()],
+      providers: [{ provide: INITIAL_LANG, useValue: 'km' }, provideRouter([]), provideHttpClient()],
     }).compileComponents();
   });
 
-  it('renders who Motify is and what people make with it, in Khmer by default', () => {
+  it('renders who Motify is and what people make with it, in Khmer when Khmer is chosen', () => {
     const fixture = TestBed.createComponent(AboutPageComponent);
     fixture.detectChanges();
 

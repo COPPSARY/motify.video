@@ -52,7 +52,6 @@ export class NavbarComponent {
 
   protected readonly scrolled = signal(false);
   protected readonly menuOpen = signal(false);
-  protected readonly resourcesMenuOpen = signal(false);
   protected readonly accountMenuOpen = signal(false);
   protected readonly loggingOut = signal(false);
   protected readonly activePlan = computed(() => {
@@ -63,34 +62,16 @@ export class NavbarComponent {
 
   protected closeMenu(): void {
     this.menuOpen.set(false);
-    this.resourcesMenuOpen.set(false);
     this.accountMenuOpen.set(false);
   }
 
   protected toggleMenu(): void {
     this.accountMenuOpen.set(false);
-    this.resourcesMenuOpen.set(false);
     this.menuOpen.update((open) => !open);
-  }
-
-  protected toggleResourcesMenu(event: MouseEvent): void {
-    event.stopPropagation();
-    this.accountMenuOpen.set(false);
-    this.resourcesMenuOpen.update((open) => !open);
-  }
-
-  protected openResourcesMenu(): void {
-    this.accountMenuOpen.set(false);
-    this.resourcesMenuOpen.set(true);
-  }
-
-  protected closeResourcesMenu(): void {
-    this.resourcesMenuOpen.set(false);
   }
 
   protected toggleAccountMenu(event: MouseEvent): void {
     event.stopPropagation();
-    this.resourcesMenuOpen.set(false);
     this.accountMenuOpen.update((open) => !open);
   }
 
@@ -119,7 +100,6 @@ export class NavbarComponent {
   @HostListener('document:click')
   protected closeDropdownMenus(): void {
     this.accountMenuOpen.set(false);
-    this.resourcesMenuOpen.set(false);
   }
 
   @HostListener('document:keydown.escape')

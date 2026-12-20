@@ -1,26 +1,164 @@
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__content">
-    <h1 id="hero-title" class="hero__headline">
-      <span class="hero__line"><span style="--rise-delay: 0ms">{{ m().hero.lead }}<span class="hero__word">@for (letter of letters(); track $index) {<span class="hero__letter" [style.--i]="$index">{{ letter }}</span>}</span>{{ m().hero.rest }}</span></span>
-      <span class="hero__line"><span style="--rise-delay: 150ms">{{ ' ' }}<span class="hero__dim">{{ m().hero.dim }}</span></span></span>
-    </h1>
-    <p class="hero__subheadline hero__rise" style="--rise-delay: 420ms">{{ m().hero.sub }}</p>
-
-    <div class="hero__actions hero__rise" style="--rise-delay: 520ms">
-      <a class="hero__cta" routerLink="/signup" [queryParams]="{ returnUrl: '/editor' }">
-        {{ m().hero.primary }}
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" /></svg>
-      </a>
+  <div class="hero__top">
+    <div class="float" aria-hidden="true">
+      @for (clip of floats; track clip.id) {
+        <span class="float__clip" [class]="'float__clip float__clip--' + clip.id">
+          <video
+            [appLazyVideo]="'/assets/recipes/' + clip.id + '.mp4?v=6'"
+            [attr.poster]="'/assets/recipes/' + clip.id + '.jpg?v=6'"
+            muted
+            [muted]="true"
+            loop
+            playsinline
+          ></video>
+        </span>
+      }
     </div>
 
-    <ul class="hero__proof hero__rise" style="--rise-delay: 580ms">
-      @for (point of m().hero.proof; track $index) {
-        <li>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
-          {{ point }}
-        </li>
-      }
-    </ul>
+    <div class="hero__copy">
+      <h1 id="hero-title" class="hero__title hero__rise">
+        {{ m().hero.title }}<span class="hero__dim">{{ m().hero.dim }}</span>
+      </h1>
+      <p class="hero__sub hero__rise" style="--d: 100ms">{{ m().hero.sub }}</p>
+      <div class="hero__acts hero__rise" style="--d: 180ms">
+        <a class="hero__btn hero__btn--primary" routerLink="/signup" [queryParams]="{ returnUrl: '/editor' }">
+          {{ m().hero.primary }}
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" /></svg>
+        </a>
+        <a class="hero__btn hero__btn--quiet" href="#how">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5-7-4.5Z" /></svg>
+          {{ m().hero.secondary }}
+        </a>
+      </div>
+      <p class="hero__note hero__rise" style="--d: 240ms">{{ m().hero.note }}</p>
+    </div>
+  </div>
 
+  <div class="hero__wrap">
+    <div class="app hero__rise" style="--d: 320ms" role="img" [attr.aria-label]="m().hero.app.aria">
+      <div class="app__bar" aria-hidden="true">
+        <span class="app__dots"><i></i><i></i><i></i></span>
+        <span class="app__project">{{ m().hero.app.project }}</span>
+        <span class="app__recipe">
+          <svg viewBox="0 0 16 16"><path d="M8 1.5l1.6 3.9 3.9 1.6-3.9 1.6L8 12.5 6.4 8.6 2.5 7l3.9-1.6L8 1.5Z" /></svg>
+          {{ m().hero.app.recipe }}
+        </span>
+        <span class="app__export">{{ m().hero.app.export }}</span>
+      </div>
+
+      <div class="app__body" aria-hidden="true">
+        <div class="app__chat">
+          <p class="app__label">{{ m().hero.app.chat }}</p>
+          <div class="app__msgs">
+            <p class="msg msg--you" style="--t: 0">{{ m().hero.app.you1 }}</p>
+            <p class="msg msg--ai" style="--t: 1"><i class="msg__mark"></i>{{ m().hero.app.tiffy1 }}</p>
+            <p class="msg msg--you" style="--t: 2">{{ m().hero.app.you2 }}</p>
+            <p class="msg msg--ai" style="--t: 3"><i class="msg__mark"></i>{{ m().hero.app.tiffy2 }}</p>
+          </div>
+          <p class="app__ask">
+            <span>{{ m().hero.app.ask }}</span>
+            <b><svg viewBox="0 0 16 16"><path d="M8 13V3m0 0L4 7m4-4 4 4" /></svg></b>
+          </p>
+        </div>
+
+        <div class="app__preview">
+          <div class="app__phone">
+            <video
+              [appLazyVideo]="'/assets/recipes/bold.mp4?v=6'"
+              poster="/assets/recipes/bold.jpg?v=6"
+              muted
+              [muted]="true"
+              loop
+              playsinline
+            ></video>
+          </div>
+        </div>
+
+        <div class="app__did">
+          <p class="app__label">{{ m().hero.app.did }}</p>
+          <ul>
+            @for (edit of m().hero.app.edits; track $index; let i = $index) {
+              <li [style.--t]="i">
+                <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" /><path d="M5.4 8.2l1.8 1.8 3.4-3.6" /></svg>
+                <span>{{ edit.label }}</span>
+                <em>{{ edit.value }}</em>
+              </li>
+            }
+          </ul>
+          <p class="app__render">
+            <span>{{ m().hero.app.rendering }}</span>
+            <u><i></i></u>
+          </p>
+        </div>
+      </div>
+
+      <div class="tl" aria-hidden="true">
+        <div class="tl__ruler">
+          @for (mark of ruler; track mark) {
+            <span>{{ mark }}</span>
+          }
+        </div>
+        <div class="tl__tracks">
+          <div class="tl__row">
+            <span class="tl__name">{{ m().hero.app.tracks.video }}</span>
+            <div class="tl__lane">
+              <i class="clip clip--a" style="--x: 0%; --w: 23%"></i>
+              <i class="gap" style="--x: 23%; --w: 4%"></i>
+              <i class="clip clip--b" style="--x: 27%; --w: 21%"></i>
+              <i class="gap" style="--x: 48%; --w: 6%"></i>
+              <i class="clip clip--a" style="--x: 54%; --w: 26%"></i>
+              <i class="gap" style="--x: 80%; --w: 3%"></i>
+              <i class="clip clip--b" style="--x: 83%; --w: 17%"></i>
+            </div>
+          </div>
+          <div class="tl__row">
+            <span class="tl__name">{{ m().hero.app.tracks.captions }}</span>
+            <div class="tl__lane tl__lane--words">
+              @for (word of m().hero.app.captionWords; track $index; let last = $last) {
+                <i class="word" [class.word--hot]="last">{{ word }}</i>
+              }
+              @for (width of moreWords; track $index; let i = $index) {
+                <i class="word word--more" [class.word--hot]="i % 3 === 1" [style.flex-basis.%]="width"></i>
+              }
+            </div>
+          </div>
+          <div class="tl__row">
+            <span class="tl__name">{{ m().hero.app.tracks.broll }}</span>
+            <div class="tl__lane">
+              <i class="broll" style="--x: 31%; --w: 11%"></i>
+              <i class="broll" style="--x: 62%; --w: 9%"></i>
+              <i class="broll" style="--x: 86%; --w: 10%"></i>
+            </div>
+          </div>
+          <div class="tl__row">
+            <span class="tl__name">{{ m().hero.app.tracks.music }}</span>
+            <div class="tl__lane"><i class="wave"></i></div>
+          </div>
+          <span class="tl__head"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="platforms" [attr.aria-label]="m().platforms.label">
+      <p>{{ m().platforms.label }}</p>
+      <ul>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.9 2.9 0 1 1-2-2.76V9.4a6.34 6.34 0 1 0 5.45 6.27V8.73a8.16 8.16 0 0 0 4.77 1.52V6.82c-.34 0-.67-.04-1-.13Z" /></svg>
+          TikTok
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" /></svg>
+          Instagram Reels
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" /><path d="M10 9.2v5.6l4.8-2.8L10 9.2Z" fill="currentColor" /></svg>
+          YouTube Shorts
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.03 1.79-4.7 4.53-4.7 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07Z" /></svg>
+          Facebook
+        </li>
+      </ul>
+    </div>
   </div>
 </section>

@@ -15,10 +15,10 @@ describe('StepsSectionComponent', () => {
     const steps = Array.from(element.querySelectorAll('.steps__list > li'));
 
     expect(steps.length).toBe(3);
-    expect(steps.map((step) => step.querySelector('h3')?.textContent?.trim())).toEqual(km.steps.items.map((item) => item.title));
+    expect(steps.map((step) => step.querySelector('h3')?.textContent?.trim())).toEqual(en.steps.items.map((item) => item.title));
     for (const step of steps) expect(step.querySelector('.steps__stage')?.getAttribute('aria-hidden')).toBe('true');
-    expect(element.querySelector('.drop__prompt')?.textContent?.trim()).toBe(km.steps.prompt);
-    expect(element.querySelectorAll('.post__chip').length).toBe(km.steps.platforms.length);
+    expect(element.querySelector('.drop__prompt')?.textContent?.trim()).toBe(en.steps.prompt);
+    expect(element.querySelectorAll('.post__chip').length).toBe(en.steps.platforms.length);
   });
 
   it('has the same shape in both languages', () => {

@@ -1,65 +1,109 @@
-<section id="features" class="bento" aria-labelledby="bento-title">
-  <header class="bento__intro">
-    <h2 id="bento-title" class="lp-title">{{ m().bento.title }}<span class="lp-dim">{{ m().bento.dim }}</span></h2>
-  </header>
+@let f = m().features;
+<section id="features" class="feats" aria-labelledby="features-title">
+  <h2 id="features-title" class="lp-title">{{ f.title }}<span class="lp-dim">{{ f.dim }}</span></h2>
 
-  <div class="bento__grid">
-    <!-- Brand DNA -->
-    <article class="tile tile--wide" [appScrollReveal]="40">
-      <div class="tile__visual tile__visual--brand" aria-hidden="true">
-        <span class="brand__url"><i></i>yourbrand.com</span>
-        <span class="brand__arrow"></span>
-        <span class="brand__kit">
-          <span class="brand__mark">M</span>
-          <span class="brand__swatches"><i style="--c: #1f45b0"></i><i style="--c: #f4f4f5"></i><i style="--c: #07080a"></i><i style="--c: #2758e6"></i></span>
-          <b>Aa</b>
-        </span>
+  <ul class="grid">
+    <li [appScrollReveal]="0">
+      <div class="panel" aria-hidden="true">
+        <div class="script">
+          <p class="script__file"><svg lucideFilm></svg>{{ f.transcript.file }}</p>
+          @for (line of f.transcript.lines; track $index) {
+            <p class="script__line">
+              @for (part of line; track $index) {
+                @switch (part.kind) {
+                  @case ('cut') { <s>{{ part.text }}</s> }
+                  @case ('pause') { <b class="tag tag--pause">{{ part.text }}</b> }
+                  @case ('retake') { <b class="tag tag--retake">{{ f.transcript.retake }}</b><s>{{ part.text }}</s> }
+                  @default { <span>{{ part.text }}</span> }
+                }
+              }
+            </p>
+          }
+        </div>
       </div>
-      <div class="tile__copy">
-        <h3>{{ m().bento.brandTitle }}</h3>
-        <p>{{ m().bento.brandBody }}</p>
-      </div>
-    </article>
+      <h3>{{ f.transcript.title }}</h3>
+      <p>{{ f.transcript.body }}</p>
+    </li>
 
-    <!-- Every format -->
-    <article class="tile" [appScrollReveal]="90">
-      <div class="tile__visual tile__visual--formats" aria-hidden="true">
-        <span class="fmt fmt--wide"><small>16:9</small></span>
-        <span class="fmt fmt--square"><small>1:1</small></span>
-        <span class="fmt fmt--portrait"><small>4:5</small></span>
-        <span class="fmt fmt--tall"><small>9:16</small></span>
+    <li [appScrollReveal]="60">
+      <div class="panel panel--center" aria-hidden="true">
+        <div class="phone">
+          <img src="/assets/steps/talk.jpg" alt="" width="360" height="640" loading="lazy" />
+          <span class="phone__caption">
+            @for (word of f.captions.words; track $index; let i = $index) {
+              <i [style.--i]="i">{{ word }}</i>
+            }
+          </span>
+        </div>
       </div>
-      <div class="tile__copy">
-        <h3>{{ m().bento.formatsTitle }}</h3>
-        <p>{{ m().bento.formatsBody }}</p>
-      </div>
-    </article>
+      <h3>{{ f.captions.title }}</h3>
+      <p>{{ f.captions.body }}</p>
+    </li>
 
-    <!-- Chat to refine -->
-    <article class="tile" [appScrollReveal]="40">
-      <div class="tile__visual tile__visual--chat" aria-hidden="true">
-        <span class="chat chat--you">{{ m().bento.chatYou }}</span>
-        <span class="chat chat--tiffy"><b>Tiffy</b>{{ m().bento.chatTiffy }}</span>
+    <li [appScrollReveal]="120">
+      <div class="panel" aria-hidden="true">
+        <div class="langs">
+          <div class="langs__pick">
+            <span>English</span><span>ខ្មែរ</span><span class="on">{{ f.khmer.both }}</span>
+          </div>
+          <div class="langs__frame">
+            <img src="/assets/recipes/vlog.jpg?v=6" alt="" width="360" height="640" loading="lazy" />
+            <p lang="km" class="langs__km">{{ f.khmer.km }}</p>
+            <p lang="en" class="langs__en">{{ f.khmer.en }}</p>
+          </div>
+        </div>
       </div>
-      <div class="tile__copy">
-        <h3>{{ m().bento.chatTitle }}</h3>
-        <p>{{ m().bento.chatBody }}</p>
-      </div>
-    </article>
+      <h3>{{ f.khmer.title }}</h3>
+      <p>{{ f.khmer.body }}</p>
+    </li>
 
-    <!-- Export -->
-    <article class="tile tile--wide" [appScrollReveal]="90">
-      <div class="tile__visual tile__visual--export" aria-hidden="true">
-        <span class="export__card">
-          <span class="export__row"><b>{{ m().bento.exportFile }}</b><em>{{ m().bento.exportReady }}</em></span>
-          <span class="export__bar"><i></i></span>
-          <span class="export__chips"><i>MP4</i><i>9:16</i><i>4:5</i><i>1:1</i></span>
-        </span>
+    <li [appScrollReveal]="0">
+      <div class="panel" aria-hidden="true">
+        <div class="cue">
+          <p class="cue__said">{{ f.broll.said[0] }} <mark>{{ f.broll.said[1] }}</mark> {{ f.broll.said[2] }}</p>
+          <span class="cue__line"></span>
+          <div class="cue__clip">
+            <img src="/assets/recipes/broll.jpg?v=6" alt="" width="360" height="640" loading="lazy" />
+            <span><svg lucideFilm></svg>{{ f.broll.clip }}</span>
+          </div>
+        </div>
       </div>
-      <div class="tile__copy">
-        <h3>{{ m().bento.exportTitle }}</h3>
-        <p>{{ m().bento.exportBody }}</p>
+      <h3>{{ f.broll.title }}</h3>
+      <p>{{ f.broll.body }}</p>
+    </li>
+
+    <li [appScrollReveal]="60">
+      <div class="panel" aria-hidden="true">
+        <div class="join">
+          <img src="/assets/recipes/vlog.jpg?v=6" alt="" width="360" height="640" loading="lazy" />
+          <b><svg lucideWandSparkles></svg></b>
+          <img src="/assets/recipes/bold.jpg?v=6" alt="" width="360" height="640" loading="lazy" />
+        </div>
+        <div class="chips">
+          @for (item of f.transitions.items; track $index; let i = $index) {
+            <span [style.--i]="i">{{ item }}</span>
+          }
+        </div>
       </div>
-    </article>
-  </div>
+      <h3>{{ f.transitions.title }}</h3>
+      <p>{{ f.transitions.body }}</p>
+    </li>
+
+    <li [appScrollReveal]="120">
+      <div class="panel" aria-hidden="true">
+        <div class="talk">
+          <p class="talk__ask">{{ f.chat.ask }}</p>
+          <p class="talk__reply"><i class="talk__mark"></i>{{ f.chat.reply }}</p>
+          <div class="talk__tl">
+            <span class="talk__clip talk__clip--cut"><b>6s → 3s</b></span>
+            <span class="talk__clip"></span>
+            <span class="talk__clip"></span>
+            <span class="talk__head"></span>
+          </div>
+        </div>
+      </div>
+      <h3>{{ f.chat.title }}</h3>
+      <p>{{ f.chat.body }}</p>
+    </li>
+  </ul>
 </section>

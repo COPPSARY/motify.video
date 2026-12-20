@@ -22,17 +22,13 @@ describe('NavbarComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('opens the resource mega menu with internal guides and templates', () => {
+  it('links to the editor sections of the home page and to pricing', () => {
     const fixture = TestBed.createComponent(NavbarComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    compiled.querySelector<HTMLElement>('.navbar__resources-wrap')?.dispatchEvent(new Event('mouseenter'));
-    fixture.detectChanges();
-
-    expect(compiled.querySelector('a[href="/templates"]')).not.toBeNull();
-    expect(compiled.querySelector('a[href="/resources/brand-dna"]')).not.toBeNull();
-    expect(compiled.querySelector('a[href="/resources/prompt-templates"]')).toBeNull();
-    expect(compiled.querySelector('a[href="/help"]')).not.toBeNull();
+    const hrefs = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('.navbar__link')).map(
+      (link) => link.getAttribute('href'),
+    );
+    expect(hrefs).toEqual(['/#features', '/#recipes', '/#how', '/pricing']);
   });
 
   it('routes Editor through the site login page', () => {

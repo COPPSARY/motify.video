@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { INITIAL_LANG } from '../../shared/i18n/i18n.service';
 import { PartnersPageComponent } from './partners-page.component';
 import { PARTNERS_COPY } from './partners-page.i18n';
 
@@ -8,7 +9,7 @@ describe('PartnersPageComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PartnersPageComponent],
-      providers: [provideRouter([]), provideHttpClient()],
+      providers: [{ provide: INITIAL_LANG, useValue: 'km' }, provideRouter([]), provideHttpClient()],
     }).compileComponents();
   });
 

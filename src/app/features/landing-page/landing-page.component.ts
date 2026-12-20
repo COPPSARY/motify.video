@@ -5,63 +5,22 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 import { HeroSectionComponent } from './components/hero-section/hero-section.component';
 import { RecipesSectionComponent } from './components/recipes-section/recipes-section.component';
 import { StepsSectionComponent } from './components/steps-section/steps-section.component';
-import { TrustStripComponent } from './components/trust-strip/trust-strip.component';
-import { HighlightsCarouselComponent } from './components/highlights-carousel/highlights-carousel.component';
-import { SolutionsSectionComponent } from './components/solutions-section/solutions-section.component';
 import { FeatureBentoComponent } from './components/feature-bento/feature-bento.component';
-import { TeamsSectionComponent } from './components/teams-section/teams-section.component';
-import { ResourcesSectionComponent } from './components/resources-section/resources-section.component';
 import { FooterComponent } from './components/footer/footer.component';
-import { LazyVideoDirective } from '../../shared/directives/lazy-video.directive';
-import previews from '../templates/template-previews.generated.json';
 import { I18nService, type Localized } from '../../shared/i18n/i18n.service';
 import { en } from '../../shared/i18n/messages.en';
 import { km } from '../../shared/i18n/messages.km';
-
-export interface FeaturedTemplate {
-  readonly slug: string;
-  readonly title: string;
-  readonly video: string;
-  /** CSS `aspect-ratio` of the preview. */
-  readonly aspect: string;
-}
 
 export interface LandingFaq {
   readonly question: string;
   readonly answer: string;
 }
 
-const templatePreviews: readonly Pick<FeaturedTemplate, 'slug' | 'video'>[] = previews;
-
-/**
- * A mix of formats from the template library. Titles and aspect ratios are a
- * light copy so the prompt library stays out of the landing bundle; the video
- * comes from the small previews file built from the backend. The spec checks
- * both against the library. Each card opens `/templates/:slug`.
- */
-const featured = [
-  { slug: 'moticrm-chaos-to-clarity', title: 'Customer Chaos to Clarity', aspect: '16 / 9' },
-  { slug: 'kept-every-coin', title: 'Every Coin Has a Place', aspect: '9 / 16' },
-  { slug: 'living-poster', title: 'Living Poster', aspect: '4 / 5' },
-  { slug: 'tempo-feature-announcement', title: 'Introducing Auto-Schedule', aspect: '1 / 1' },
-  { slug: 'codeloom-red-to-green', title: 'Red to Green', aspect: '16 / 9' },
-  { slug: 'motiks-retro-editorial', title: 'Playful Retro Editorial', aspect: '4 / 5' },
-  { slug: 'say-it-louder', title: 'Say It Louder', aspect: '9 / 16' },
-  { slug: 'northwind-logo-reveal', title: 'Mark in Motion', aspect: '1 / 1' },
-] as const;
-
-const previewVideo = (slug: string) => templatePreviews.find((preview) => preview.slug === slug)?.video ?? '';
-
-// A template the build could not read has no preview, so its card is left out.
-export const FEATURED_TEMPLATES: readonly FeaturedTemplate[] = featured
-  .map((template) => ({ ...template, video: previewVideo(template.slug) }))
-  .filter((template) => template.video);
-
 /** Rendered on the page and mirrored into FAQPage JSON-LD, so the two never drift. */
 export const LANDING_FAQS: Localized<readonly LandingFaq[]> = { en: en.faq.items, km: km.faq.items };
 
-/** The prerendered (Khmer) title; the English one replaces it when a visitor switches. */
-export const LANDING_TITLE = km.seo.landingTitle;
+/** The prerendered (English) title; the Khmer one replaces it when a visitor switches. */
+export const LANDING_TITLE = en.seo.landingTitle;
 const SITE = 'https://motify.video/';
 
 @Component({
@@ -73,21 +32,14 @@ const SITE = 'https://motify.video/';
     HeroSectionComponent,
     RecipesSectionComponent,
     StepsSectionComponent,
-    TrustStripComponent,
-    HighlightsCarouselComponent,
-    SolutionsSectionComponent,
     FeatureBentoComponent,
-    TeamsSectionComponent,
-    ResourcesSectionComponent,
     FooterComponent,
-    LazyVideoDirective,
     RouterLink,
   ],
   templateUrl: './landing-page.component.html',
   styleUrl: './landing-page.component.css',
 })
 export class LandingPageComponent {
-  readonly featuredTemplates = FEATURED_TEMPLATES;
   private readonly i18n = inject(I18nService);
   protected readonly m = this.i18n.m;
 
@@ -109,22 +61,19 @@ export class LandingPageComponent {
               '@type': 'SoftwareApplication',
               name: 'Motify',
               applicationCategory: 'MultimediaApplication',
-              applicationSubCategory: 'AI video generator',
+              applicationSubCategory: 'AI video editor',
               operatingSystem: 'Web',
               url: SITE,
-              inLanguage: ['km', 'en'],
+              inLanguage: ['en', 'km'],
               image: 'https://motify.video/social-preview.jpg?v=2',
               description,
-              audience: { '@type': 'BusinessAudience', audienceType: 'Small and medium businesses, marketing teams, and agencies in Cambodia' },
               featureList: [
-                'AI video generation from a text prompt, in Khmer or English',
-                'Khmer on-screen text, captions, and voiceover',
-                'Local styles: Khmer New Year, street food, Angkor tourism, cosmetics, clothing, food, real estate',
-                'Vertical 9:16 export for TikTok and Facebook Reels, plus 4:5, 1:1, and 16:9',
-                'Brand DNA: brand colors, type, logo, and voice applied automatically',
-                'Refine videos by chatting',
-                'AI video editor that cuts your own footage into promo videos (beta)',
-                'PSD to Video: animate Photoshop designs layer by layer (beta)',
+                'AI video editor that turns phone footage into finished short videos',
+                'Removes pauses, filler words and retakes, cutting between words',
+                'Word-by-word captions in English, Khmer, or both',
+                'B-roll, titles and transitions placed by editing recipes',
+                'Edit by chatting, or by hand on the timeline',
+                'Vertical 1080×1920 MP4 export for TikTok, Instagram Reels, YouTube Shorts and Facebook',
               ],
               offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
               creator: {

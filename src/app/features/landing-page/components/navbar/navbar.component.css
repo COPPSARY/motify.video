@@ -306,9 +306,31 @@
   }
 }
 
+.navbar__brand {
+  flex-shrink: 0;
+}
+
+.navbar__cta-short {
+  display: none;
+}
+
 @media (max-width: 560px) {
   .navbar {
     padding-inline: 0.75rem;
+  }
+
+  /* "Join the waitlist" crowds the logo out on phones. */
+  .navbar__cta-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .navbar__cta-short {
+    display: inline;
   }
 
   .navbar__logo {

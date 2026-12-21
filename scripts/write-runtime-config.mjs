@@ -11,7 +11,14 @@ if (!apiUrl) {
 const config = {
   motifyApiUrl: apiUrl,
   motifyEditorUrl: values.MOTIFY_EDITOR_URL || (development ? 'http://localhost:5173/' : 'https://app.motify.video/'),
+  // The waitlist posts straight to Supabase's REST API. The anon key is public by
+  // design: the database only lets it call join_waitlist(), never read the table.
+  supabaseUrl: values.SUPABASE_URL?.trim() || 'https://xdiehbtbmymbnaegwkof.supabase.co',
+  supabaseAnonKey: values.SUPABASE_ANON_KEY?.trim() || '',
 };
+if (!config.supabaseAnonKey) {
+  console.warn('SUPABASE_ANON_KEY is not set: the waitlist form will not be able to save sign-ups.');
+}
 
 await writeFile(
   resolve(root, 'public', 'motify-config.js'),

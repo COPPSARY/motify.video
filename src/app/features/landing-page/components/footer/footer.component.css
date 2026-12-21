@@ -100,7 +100,8 @@
 
 .footer__columns {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 10rem));
+  justify-content: end;
   gap: 1.75rem;
 }
 

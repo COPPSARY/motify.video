@@ -7,8 +7,6 @@
     <div class="bp-hatch" aria-hidden="true"><span class="bp-dim">02</span></div>
     <app-feature-bento />
     <div class="bp-hatch" aria-hidden="true"><span class="bp-dim">03</span></div>
-    <app-recipes-section />
-    <div class="bp-hatch" aria-hidden="true"><span class="bp-dim">04</span></div>
 
     <section id="faq" class="faq" aria-labelledby="faq-title">
       <h2 id="faq-title" class="lp-title">{{ m().faq.title }}</h2>
@@ -22,7 +20,7 @@
       </div>
     </section>
 
-    <div class="bp-hatch" aria-hidden="true"><span class="bp-dim">05</span></div>
+    <div class="bp-hatch" aria-hidden="true"><span class="bp-dim">04</span></div>
     <section id="start" class="closing" aria-labelledby="closing-title">
       <div class="closing__panel">
         <h2 id="closing-title" class="closing__title">{{ m().closing.title }}<span>{{ m().closing.dim }}</span></h2>
@@ -31,10 +29,7 @@
             {{ m().closing.hand }}
             <svg viewBox="0 0 50 46"><path d="M6 6 C 14 22, 26 30, 44 34 M44 34 L 33 26 M44 34 L 33 40" /></svg>
           </span>
-        <a class="closing__cta" routerLink="/signup" [queryParams]="{ returnUrl: '/editor' }">
-          {{ m().closing.cta }}
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" /></svg>
-        </a>
+          <app-waitlist-form class="closing__form" inputId="closing-email" />
         </div>
         <p class="closing__note">{{ m().closing.note }}</p>
       </div>

@@ -56,7 +56,8 @@ main {
 
 .closing__go {
   position: relative;
-  display: inline-block;
+  width: min(32rem, 100%);
+  margin: 2.2rem auto 0;
 }
 
 .hand-note--closing {
@@ -85,37 +86,6 @@ main {
   max-width: 26ch;
   font-size: clamp(1.8rem, 3.4vw, 2.8rem);
   line-height: 1.35;
-}
-
-.closing__cta {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 3.1rem;
-  margin-top: 2.2rem;
-  padding: 0 1.5rem;
-  border-radius: 999px;
-  background: #fff;
-  color: #090b14;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 150ms ease;
-}
-
-.closing__cta:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 40px rgba(92, 130, 255, 0.5);
-}
-
-.closing__cta svg {
-  width: 1rem;
-  height: 1rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .closing__note {
@@ -229,7 +199,6 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .closing__cta,
   .faq details::details-content,
   .faq summary::after {
     transition: none;

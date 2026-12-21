@@ -1,4 +1,3 @@
-<app-promo-bar />
 <nav class="navbar" [class.navbar--scrolled]="scrolled()" [attr.aria-label]="m().nav.primaryAria">
   <a class="navbar__brand" routerLink="/" [attr.aria-label]="m().nav.homeAria">
     <img class="navbar__logo" [src]="logoSrc" alt="Motify" width="120" height="28" />
@@ -6,54 +5,15 @@
 
   <div class="navbar__links" [class.navbar__links--open]="menuOpen()" id="site-navigation">
     <a class="navbar__link" routerLink="/" fragment="features" (click)="closeMenu()">{{ m().nav.features }}</a>
-    <a class="navbar__link" routerLink="/" fragment="recipes" (click)="closeMenu()">{{ m().nav.recipes }}</a>
     <a class="navbar__link" routerLink="/" fragment="how" (click)="closeMenu()">{{ m().nav.how }}</a>
-    <a class="navbar__link" routerLink="/pricing" routerLinkActive="navbar__link--active" (click)="closeMenu()">{{ m().nav.pricing }}</a>
+    <a class="navbar__link" routerLink="/" fragment="faq" (click)="closeMenu()">{{ m().nav.faq }}</a>
   </div>
 
   <div class="navbar__actions">
     <app-lang-switch class="navbar__lang" />
-    @if (auth.user(); as user) {
-      <div class="navbar__account-wrap" (click)="$event.stopPropagation()">
-        <button
-          class="navbar__account"
-          type="button"
-          [attr.aria-expanded]="accountMenuOpen()"
-          aria-haspopup="menu"
-          (click)="toggleAccountMenu($event)"
-        >
-          <span class="navbar__avatar" aria-hidden="true">
-            @if (user.avatarUrl) {
-              <img [src]="user.avatarUrl" alt="" width="28" height="28" />
-            } @else {
-              {{ userInitials(user) }}
-            }
-          </span>
-          <span class="navbar__account-name">{{ user.displayName || user.email }}</span>
-          @if (activePlan(); as plan) { <span class="navbar__plan-badge">{{ plan }}</span> }
-          <svg lucideChevronDown aria-hidden="true"></svg>
-        </button>
-        @if (accountMenuOpen()) {
-          <div class="navbar__account-menu" role="menu">
-            <div class="navbar__account-identity">
-              <strong>{{ user.displayName || m().nav.account }}</strong>
-              <span>{{ user.email }}</span>
-            </div>
-            <a class="navbar__account-item" role="menuitem" [href]="editorHref()" (click)="closeMenu()">
-              <span>{{ m().nav.openMotify }}</span>
-              <svg lucideArrowUpRight aria-hidden="true"></svg>
-            </a>
-            <button class="navbar__account-item navbar__account-item--danger" role="menuitem" type="button" [disabled]="loggingOut()" (click)="logoutAccount()">
-              <svg lucideLogOut aria-hidden="true"></svg>
-              <span>{{ loggingOut() ? m().nav.loggingOut : m().nav.logOut }}</span>
-            </button>
-          </div>
-        }
-      </div>
-    } @else {
-      <a class="navbar__login" routerLink="/login">{{ m().nav.logIn }}</a>
-      <a class="navbar__cta" [href]="editorHref()">{{ m().nav.start }}</a>
-    }
+    <a class="navbar__cta" routerLink="/" fragment="waitlist" (click)="closeMenu()">
+      <span class="navbar__cta-long">{{ m().nav.join }}</span><span class="navbar__cta-short" aria-hidden="true">{{ m().nav.joinShort }}</span>
+    </a>
     <button
       class="navbar__toggle"
       type="button"

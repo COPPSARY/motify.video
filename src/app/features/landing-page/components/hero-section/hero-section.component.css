@@ -19,14 +19,17 @@
   --scene: max(min(100vw - 24px, 1720px) * 0.5625, 460px);
 }
 
-/* A rounded night-sky stage; Phnom Penh rises from the bottom, behind the copy. */
+/* A rounded stage filled by the Phnom Penh night scene, the copy in its middle. */
 .hero__top {
   position: relative;
   overflow: hidden;
+  display: grid;
+  place-items: center;
   width: min(1720px, 100% - 24px);
+  min-height: var(--scene);
   /* Starts below the fixed navbar (0.6rem + 3.75rem), so the nav never sits on its edge. */
   margin: calc(4.85rem + var(--promo-bar-h, 0px)) auto 0;
-  padding: clamp(3.5rem, 7vw, 5.5rem) 1.25rem calc(var(--scene) * 0.8);
+  padding: clamp(3rem, 6vw, 5rem) 1.25rem;
   border-radius: 24px;
   background: #161e45;
   text-align: center;
@@ -41,21 +44,31 @@
   pointer-events: none;
 }
 
+/* A night-blue glow behind the copy, so it reads over the palace roofs. */
+.hero__top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(48% 40% at 50% 52%, rgba(11, 16, 48, 0.88), rgba(11, 16, 48, 0.6) 55%, rgba(11, 16, 48, 0) 100%);
+  pointer-events: none;
+}
+
 .hero__scene {
   position: absolute;
-  inset: auto 0 0;
+  inset: 0;
   width: 100%;
-  height: var(--scene);
+  height: 100%;
   object-fit: cover;
   object-position: 50% 100%;
-  -webkit-mask: linear-gradient(transparent, #000 22%);
-  mask: linear-gradient(transparent, #000 22%);
   pointer-events: none;
 }
 
 /* Copy */
 .hero__copy {
   position: relative;
+  z-index: 2;
+  width: 100%;
   max-width: 54rem;
   margin: 0 auto;
 }
@@ -72,7 +85,6 @@
 
 .hero__dim {
   display: block;
-  color: #a9b3d9;
 }
 
 .hero__title,
@@ -98,7 +110,7 @@
 
 .hero__note {
   margin: 1rem 0 0;
-  color: #b4bbd6;
+  color: #e3e7f5;
   font-size: 0.84rem;
 }
 
@@ -124,18 +136,11 @@
 .hero__wrap {
   position: relative;
   width: var(--bp-col, min(68rem, calc(100% - 2rem)));
-  /* The editor rises over the bottom of the scene. */
-  margin: calc(var(--scene) * -0.2) auto 0;
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
   padding: 0 var(--bp-pad, 1.5rem);
 }
 
 /* Handwritten notes beside the form and over the editor. */
-.hand-note--type {
-  top: -0.6rem;
-  right: calc(100% + 0.9rem);
-  transform: rotate(-5deg);
-}
-
 .app {
   overflow: hidden;
   border: 1px solid #2a2e38;

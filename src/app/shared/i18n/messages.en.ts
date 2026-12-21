@@ -74,6 +74,7 @@ export const en = {
     features: 'Features',
     how: 'How it works',
     faq: 'FAQ',
+    contact: 'Contact',
     join: 'Join the waitlist',
     joinShort: 'Join',
     toggle: 'Toggle navigation',
@@ -101,11 +102,10 @@ export const en = {
   },
 
   hero: {
-    title: 'Editing eats your nights. ',
-    dim: 'Motify gives them back.',
-    sub: 'For anyone who films on their phone and dreads the edit. Drop in your clips, say what you want, and Motify cuts, captions and adds B-roll for you. Join the waitlist to get in first.',
-    note: 'Free to join. No card, and no commitment to buy.',
-    hand: { form: 'takes ten seconds' },
+    title: 'Edit your video ',
+    dim: 'by telling AI.',
+    sub: 'Drop in your footage, describe what you want, and let Motify handle everything.',
+    note: 'Free to join. We’ll email you when your invite is ready.',
     app: {
       aria: 'The Motify editor. The clips sit on the left; the cut plays in the middle; the chat with Tiffy is on the right, where someone asked for a 30-second TikTok and yellow key words; below, the timeline shows a hook title, word-by-word captions, B-roll over the talk and the clips.',
       project: 'Why I quit scrolling',
@@ -148,6 +148,17 @@ export const en = {
     friends: 'friends have joined with your link',
     notYou: 'Not you? Use another email',
     next: 'We’ll email you when your invite is ready, and about the launch. Nothing else.',
+  },
+
+  contactPage: {
+    seoTitle: 'Contact the founder | Motify',
+    seoDescription: 'Questions, ideas or partnerships? Talk to the founder of Motify on Telegram or by email.',
+    title: 'Questions or ideas? ',
+    dim: 'Talk to the founder.',
+    telegram: 'Telegram',
+    telegramAction: 'Message on Telegram',
+    email: 'Email',
+    emailAction: 'Send an email',
   },
 
   platforms: {

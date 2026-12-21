@@ -100,9 +100,9 @@
 
 .footer__columns {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 10rem));
-  justify-content: end;
+  grid-template-columns: max-content;
   gap: 1.75rem;
+  justify-content: end;
 }
 
 .footer__columns > div {

@@ -9,9 +9,9 @@ export type Lang = 'km' | 'en';
 /** Every piece of copy that changes with the language, one value per language. */
 export type Localized<T> = Readonly<Record<Lang, T>>;
 
-/** Motify is Khmer first: a visitor sees Khmer until they choose English. */
-export const DEFAULT_LANG: Lang = 'km';
-export const LANGS: readonly Lang[] = ['km', 'en'];
+/** Motify is English first: a visitor sees English until they choose Khmer. */
+export const DEFAULT_LANG: Lang = 'en';
+export const LANGS: readonly Lang[] = ['en', 'km'];
 
 /**
  * Shared with the app (app.motify.video) through a cookie on the parent domain,
@@ -22,7 +22,7 @@ const ONE_YEAR_S = 60 * 60 * 24 * 365;
 
 const MESSAGES: Localized<Messages> = { en, km };
 
-/** The language pages render in before a visitor's choice applies. Tests written against English copy provide 'en'. */
+/** The language pages render in before a visitor's choice applies. Tests written against Khmer copy provide 'km'. */
 export const INITIAL_LANG = new InjectionToken<Lang>('INITIAL_LANG', {
   providedIn: 'root',
   factory: () => DEFAULT_LANG,
@@ -33,7 +33,7 @@ export function isLang(value: unknown): value is Lang {
 }
 
 /**
- * The site's language. Pages are prerendered in Khmer; a visitor's saved choice
+ * The site's language. Pages are prerendered in English; a visitor's saved choice
  * (`?lang=`, then the cookie, then localStorage) is applied once the page has
  * hydrated, so the server HTML and the first client render always match.
  */
@@ -65,7 +65,7 @@ export class I18nService {
   }
 
   toggle(): void {
-    this.use(this.lang() === 'km' ? 'en' : 'km');
+    this.use(this.lang() === 'en' ? 'km' : 'en');
   }
 
   private applyToDocument(lang: Lang): void {

@@ -3,11 +3,9 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import * as fc from 'fast-check';
 import { DOCUMENT } from '@angular/common';
-import { FEATURED_TEMPLATES, LANDING_FAQS, LANDING_TITLE, LandingPageComponent } from './landing-page.component';
-import { TEAM_CARDS } from './components/teams-section/teams-section.component';
+import { LANDING_FAQS, LANDING_TITLE, LandingPageComponent } from './landing-page.component';
+import { en } from '../../shared/i18n/messages.en';
 import { km } from '../../shared/i18n/messages.km';
-import { getMotionTemplate } from '../templates/template-catalog';
-import { templateAspect } from '../templates/template-library.data';
 
 describe('LandingPageComponent', () => {
   beforeEach(async () => {
@@ -59,29 +57,33 @@ describe('LandingPageComponent', () => {
     );
   });
 
-  it('closes with the page’s one prompt box', () => {
+  it('is about the video editor only: hero, steps, features, recipes, FAQ and one closing call to action', () => {
     const fixture = TestBed.createComponent(LandingPageComponent);
     fixture.detectChanges();
-
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(compiled.querySelector('app-product-hunt-badge')).toBeNull();
-    expect(compiled.querySelector('app-resources-section')).not.toBeNull();
-    expect(compiled.querySelector('.resources__cta')).not.toBeNull();
-    expect(compiled.textContent).toContain(km.closing.title + km.closing.dim);
-    expect(compiled.querySelector('.resources textarea#closing-prompt')).not.toBeNull();
-    expect(compiled.querySelectorAll('textarea').length).toBe(1);
-    expect(compiled.querySelector('app-features-section')).toBeNull();
+    const order = ['app-hero-section', 'app-steps-section', 'app-feature-bento', 'app-recipes-section', '#faq', '#start'];
+    const found = order.map((selector) => compiled.querySelector(selector));
+    expect(found.every(Boolean)).withContext('every section renders').toBeTrue();
+    for (let i = 1; i < found.length; i++) {
+      expect(found[i - 1]!.compareDocumentPosition(found[i]!) & Node.DOCUMENT_POSITION_FOLLOWING)
+        .withContext(`${order[i - 1]} before ${order[i]}`)
+        .toBeTruthy();
+    }
+    for (const gone of ['app-solutions-section', 'app-teams-section', 'app-highlights-carousel', 'app-resources-section', 'app-trust-strip']) {
+      expect(compiled.querySelector(gone)).withContext(gone).toBeNull();
+    }
+    expect(compiled.querySelector('#start a')?.getAttribute('href')).toBe('/signup?returnUrl=%2Feditor');
   });
 
-  it('names who Motify is for in a section heading, with one h1 and the landing title', () => {
+  it('has one h1 and the English landing title', () => {
     const fixture = TestBed.createComponent(LandingPageComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.querySelectorAll('h1').length).toBe(1);
-    expect(compiled.querySelector('#teams-title')?.textContent).toContain(km.teams.dim);
     expect(TestBed.inject(DOCUMENT).title).toBe(LANDING_TITLE);
+    expect(LANDING_TITLE).toBe(en.seo.landingTitle);
   });
 
   it('mirrors the rendered FAQ into FAQPage JSON-LD', () => {
@@ -90,7 +92,7 @@ describe('LandingPageComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     const rendered = Array.from(compiled.querySelectorAll('#faq summary')).map((summary) => summary.textContent?.trim());
-    expect(rendered).toEqual(LANDING_FAQS.km.map((faq) => faq.question));
+    expect(rendered).toEqual(LANDING_FAQS.en.map((faq) => faq.question));
 
     const scripts = Array.from(TestBed.inject(DOCUMENT).head.querySelectorAll('script[type="application/ld+json"]'));
     const graph = scripts
@@ -101,56 +103,8 @@ describe('LandingPageComponent', () => {
     expect(faqPage.mainEntity.map((entry: { name: string }) => entry.name)).toEqual(rendered);
   });
 
-  it('links each team card to the page written for that team', () => {
-    const fixture = TestBed.createComponent(LandingPageComponent);
-    fixture.detectChanges();
-    const links = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('a.teams__card'));
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(TEAM_CARDS.map((card) => card.link));
-  });
-
-  it('features library templates in several formats, each linking to its gallery page', () => {
-    for (const featured of FEATURED_TEMPLATES) {
-      const template = getMotionTemplate(featured.slug);
-      expect(template).withContext(featured.slug).toBeDefined();
-      expect(featured.video).withContext(featured.slug).toBe(template!.video);
-      expect(featured.aspect).withContext(featured.slug).toBe(templateAspect(template!).css);
-    }
-    expect(new Set(FEATURED_TEMPLATES.map((featured) => featured.aspect)).size).toBe(4);
-
-    const fixture = TestBed.createComponent(LandingPageComponent);
-    fixture.detectChanges();
-    const links = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('a.workflow__template'));
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(FEATURED_TEMPLATES.map((featured) => `/templates/${featured.slug}`));
-  });
-
-  it('recognizes Datadog for Startups in the supported-by strip', () => {
-    const fixture = TestBed.createComponent(LandingPageComponent);
-    fixture.detectChanges();
-
-    const compiled = fixture.nativeElement as HTMLElement;
-    const datadogLink = compiled.querySelector<HTMLAnchorElement>(
-      'a[aria-label="Datadog for Startups"]',
-    );
-    const datadogLogo = datadogLink?.querySelector<HTMLImageElement>('img');
-
-    expect(datadogLink?.getAttribute('href')).toBe(
-      'https://www.datadoghq.com/partner/datadog-for-startups/',
-    );
-    expect(datadogLink?.getAttribute('rel')).toContain('noopener');
-    expect(datadogLogo?.getAttribute('src')).toBe('/dd_logo_h_white.png');
-    expect(datadogLogo?.getAttribute('alt')).toBe('Datadog');
-  });
-
-  it('recognizes sophat.space in the supported-by strip', () => {
-    const fixture = TestBed.createComponent(LandingPageComponent);
-    fixture.detectChanges();
-
-    const compiled = fixture.nativeElement as HTMLElement;
-    const sophatLink = compiled.querySelector<HTMLAnchorElement>('a[aria-label="sophat.space"]');
-    const sophatLogo = sophatLink?.querySelector<HTMLImageElement>('img');
-
-    expect(sophatLink?.getAttribute('href')).toBe('https://sophat.space/');
-    expect(sophatLink?.getAttribute('rel')).toContain('noopener');
-    expect(sophatLogo?.getAttribute('src')).toBe('/sophat.space.png');
+  it('has a Khmer FAQ for every English one', () => {
+    expect(LANDING_FAQS.km.length).toBe(LANDING_FAQS.en.length);
+    expect(km.faq.items.every((faq) => faq.question && faq.answer)).toBeTrue();
   });
 });

@@ -5,54 +5,9 @@
   </a>
 
   <div class="navbar__links" [class.navbar__links--open]="menuOpen()" id="site-navigation">
-    <a class="navbar__link" routerLink="/templates" routerLinkActive="navbar__link--active" (click)="closeMenu()">{{ m().nav.templates }}</a>
-    <div
-      class="navbar__resources-wrap"
-      (click)="$event.stopPropagation()"
-      (mouseenter)="openResourcesMenu()"
-      (mouseleave)="closeResourcesMenu()"
-    >
-      <button
-        class="navbar__link navbar__resources-button"
-        type="button"
-        [attr.aria-expanded]="resourcesMenuOpen()"
-        aria-haspopup="menu"
-        (click)="toggleResourcesMenu($event)"
-      >
-        <span>{{ m().nav.resources }}</span>
-        <svg lucideChevronDown aria-hidden="true"></svg>
-      </button>
-      @if (resourcesMenuOpen()) {
-        <div class="navbar__resources-menu" role="menu">
-          <a class="navbar__resources-featured" role="menuitem" routerLink="/templates" (click)="closeMenu()">
-            <strong>{{ m().nav.featuredTitle }} <small>{{ m().nav.featuredNew }}</small></strong>
-            <span>{{ m().nav.featuredBody }}</span>
-          </a>
-          <div class="navbar__resources-grid">
-            <a role="menuitem" routerLink="/resources/start-here" (click)="closeMenu()">
-              <strong>{{ m().nav.startHere }}</strong><span>{{ m().nav.startHereBody }}</span>
-            </a>
-            <a role="menuitem" routerLink="/resources/brand-dna" (click)="closeMenu()">
-              <strong>{{ m().nav.brandDna }}</strong><span>{{ m().nav.brandDnaBody }}</span>
-            </a>
-            <a role="menuitem" routerLink="/resources/playbooks" (click)="closeMenu()">
-              <strong>{{ m().nav.playbooks }}</strong><span>{{ m().nav.playbooksBody }}</span>
-            </a>
-            <a role="menuitem" routerLink="/resources/video-craft" (click)="closeMenu()">
-              <strong>{{ m().nav.videoCraft }}</strong><span>{{ m().nav.videoCraftBody }}</span>
-            </a>
-            <a role="menuitem" routerLink="/blog" (click)="closeMenu()">
-              <strong>{{ m().nav.blog }}</strong><span>{{ m().nav.blogBody }}</span>
-            </a>
-            <a role="menuitem" routerLink="/help" (click)="closeMenu()">
-              <strong>{{ m().nav.help }}</strong><span>{{ m().nav.helpBody }}</span>
-            </a>
-          </div>
-        </div>
-      }
-    </div>
-    <a class="navbar__link" routerLink="/partners" routerLinkActive="navbar__link--active" (click)="closeMenu()">{{ m().nav.partners }}</a>
-    <a class="navbar__link" routerLink="/about" routerLinkActive="navbar__link--active" (click)="closeMenu()">{{ m().nav.about }}</a>
+    <a class="navbar__link" routerLink="/" fragment="features" (click)="closeMenu()">{{ m().nav.features }}</a>
+    <a class="navbar__link" routerLink="/" fragment="recipes" (click)="closeMenu()">{{ m().nav.recipes }}</a>
+    <a class="navbar__link" routerLink="/" fragment="how" (click)="closeMenu()">{{ m().nav.how }}</a>
     <a class="navbar__link" routerLink="/pricing" routerLinkActive="navbar__link--active" (click)="closeMenu()">{{ m().nav.pricing }}</a>
   </div>
 

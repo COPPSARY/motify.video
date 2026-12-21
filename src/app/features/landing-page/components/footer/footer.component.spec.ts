@@ -55,7 +55,7 @@ describe('FooterComponent', () => {
 
     expect(logoImg).withContext('footer logo <img> should exist').not.toBeNull();
     expect(logoImg?.getAttribute('src')).toBe('logo.svg');
-    expect(compiled.textContent).toContain('Video ads and product videos, made easy for small businesses, marketers, and agencies.');
+    expect(compiled.textContent).toContain('The AI video editor for everything you film on your phone.');
     expect(logoImg?.src.endsWith('logo.svg')).withContext('resolved src should end with logo.svg').toBe(true);
   });
 

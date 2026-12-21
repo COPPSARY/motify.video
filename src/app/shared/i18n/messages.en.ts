@@ -71,26 +71,10 @@ export const en = {
   nav: {
     homeAria: 'Motify home',
     primaryAria: 'Primary navigation',
-    templates: 'Templates',
-    resources: 'Resources',
-    partners: 'Partners',
-    about: 'About',
+    features: 'Features',
+    recipes: 'Recipes',
+    how: 'How it works',
     pricing: 'Pricing',
-    featuredTitle: 'Motion Templates',
-    featuredNew: 'New',
-    featuredBody: 'Preview finished examples and customize their prompts',
-    startHere: 'Start Here',
-    startHereBody: 'Your first video',
-    brandDna: 'Brand DNA',
-    brandDnaBody: 'Voice, visuals, assets, audience',
-    playbooks: 'Playbooks',
-    playbooksBody: 'Ads, launches, and campaigns',
-    videoCraft: 'Video Craft',
-    videoCraftBody: 'Hooks, pacing, text, and CTAs',
-    blog: 'Blog',
-    blogBody: 'Video marketing guides and ideas',
-    help: 'Help',
-    helpBody: 'Inputs, export, and troubleshooting',
     account: 'Motify account',
     openMotify: 'Open Motify',
     loggingOut: 'Logging out…',
@@ -122,20 +106,98 @@ export const en = {
   },
 
   hero: {
-    lead: 'Edit your ',
-    word: 'videos',
-    rest: ' with AI,',
-    dim: 'as easy as sending a message.',
-    sub: 'Upload what you filmed. Motify cuts the pauses and mistakes, adds captions, and puts transitions and motion graphics only where they make the point land. Ready for TikTok and Facebook.',
-    primary: 'Edit my first video free',
-    proof: ['Talking-head, vlog, promo and more', 'Captions on every word', '30 free credits, no card'],
+    title: 'Your agentic video editor. ',
+    dim: 'Save hours on every video.',
+    sub: 'Send your clips, say what you want, and get a finished video back. No editing skills needed.',
+    primary: 'Try it free',
+    secondary: 'See how it works',
+    note: 'Free to start. No card needed.',
+    app: {
+      aria: 'The Motify editor. In the chat someone asks for a 30-second TikTok and yellow key words; the preview plays the finished edit; a list shows the pauses and retakes removed, the words captioned and the B-roll added.',
+      project: 'Why I quit scrolling',
+      recipe: 'Bold creator short',
+      export: 'Export',
+      chat: 'Chat with Tiffy',
+      you1: 'Cut this into a 30-second TikTok. Keep it punchy.',
+      tiffy1: 'Done. 58s down to 31s, with captions on every word.',
+      you2: 'Make the key words yellow.',
+      tiffy2: 'Done. 6 key words highlighted.',
+      ask: 'Ask for a change…',
+      did: 'What Motify did',
+      edits: [
+        { label: 'Removed pauses', value: '14 · −19s' },
+        { label: 'Cut retakes', value: '2 · −8s' },
+        { label: 'Captioned words', value: '96' },
+        { label: 'Added B-roll', value: '3 shots' },
+        { label: 'Transitions', value: '4 whips' },
+      ],
+      rendering: 'Rendering 1080×1920',
+      tracks: { video: 'Video', captions: 'Captions', broll: 'B-roll', music: 'Music' },
+      captionWords: ['why', 'I', 'quit', 'scrolling'],
+    },
+  },
+
+  platforms: {
+    label: 'Made for the apps you post on',
+  },
+
+  features: {
+    title: 'It does the editing. ',
+    dim: 'You get your evenings back.',
+    transcript: {
+      title: 'No more awkward pauses',
+      body: 'The ums, the silences and the bad takes are cut out for you.',
+      file: 'talk.mov',
+      pause: 'pause',
+      retake: 'Retake',
+      lines: [
+        [
+          { kind: 'cut', text: 'Um, so' },
+          { kind: 'say', text: 'every morning we bake the bread ourselves,' },
+        ],
+        [
+          { kind: 'pause', text: '1.8s' },
+          { kind: 'say', text: 'and we roast our own coffee' },
+        ],
+        [{ kind: 'retake', text: 'right here on… sorry, again' }],
+        [{ kind: 'say', text: 'right here on our street.' }],
+      ],
+    },
+    captions: {
+      title: 'Captions, done',
+      body: 'Every word captioned and timed, with the important ones popping out.',
+      words: ['this', 'changes', 'everything'],
+    },
+    khmer: {
+      title: 'Speaks Khmer too',
+      body: 'Captions in English, Khmer, or both. Khmer text always looks right.',
+      km: 'នំប៉័ងដុតថ្មីរៀងរាល់ព្រឹក',
+      en: 'Fresh bread every morning',
+      both: 'Both',
+    },
+    broll: {
+      title: 'The right shot at the right moment',
+      body: 'Talk about your shop and the video shows your shop.',
+      said: ['we’re right in', 'the heart of the city', 'so come by'],
+      clip: 'city.mov',
+    },
+    transitions: {
+      title: 'Looks professionally edited',
+      body: 'Smooth transitions and punchy effects, only where they fit.',
+      items: ['Whip pan', 'Film burn', 'Punch-in', 'Glitch cut'],
+    },
+    chat: {
+      title: 'Just ask for changes',
+      body: 'Want it shorter or livelier? Say so, and it’s done in seconds.',
+      ask: 'Make the intro shorter',
+      reply: 'Done. Intro trimmed from 6s to 3s.',
+    },
   },
 
   recipes: {
-    title: 'Pick a recipe. ',
-    dim: 'Add your footage, Motify edits it in that style.',
-    lead: 'Each recipe is a way of editing: where to cut, when big text earns its place, which transition carries the story. These were all cut from phone footage.',
-    cta: 'Try a recipe free',
+    title: 'Pick a style. ',
+    dim: 'Choose how your video should feel and Motify edits it that way. Every one of these started as phone footage.',
+    cta: 'Try a style free',
     items: [
       { id: 'stack', title: 'Stacked captions', hint: 'Fast cuts and captions that stress the words that matter.' },
       { id: 'vlog', title: 'Day in the life', hint: 'Warm film look, moments joined by film burns.' },
@@ -149,8 +211,8 @@ export const en = {
   },
 
   steps: {
-    title: 'From your camera roll to posted. ',
-    dim: 'Drop it in, steer it, post it.',
+    title: 'Three steps, a few minutes. ',
+    dim: 'Send your clips, ask for changes, then post.',
     prompt: 'Cut my talk into a TikTok with captions',
     clips: ['talk.mov', 'city.mov'],
     cutting: 'Cutting your first version…',
@@ -161,129 +223,9 @@ export const en = {
     ready: 'Ready · 1080×1920 MP4',
     platforms: ['TikTok', 'Reels', 'Facebook'],
     items: [
-      { title: 'Drop it in', body: 'Add the clips you filmed and say what the video is for. Motify plans the cut and makes the first version.' },
-      { title: 'Steer it', body: 'Ask for changes in plain words or switch the recipe. Captions, cuts and transitions update in seconds.' },
-      { title: 'Post it', body: 'Export a vertical MP4 with the captions burned in, ready for TikTok, Reels and Facebook.' },
-    ],
-  },
-
-  trust: {
-    aria: 'Recognized and supported by partners',
-    label: 'Recognized & supported by',
-  },
-
-  highlights: {
-    title: 'Made with Motify.',
-    of: 'of',
-    madeWith: 'made with Motify',
-    chooseAria: 'Choose a video',
-    show: 'Show',
-    pause: 'Pause videos',
-    play: 'Play videos',
-    previous: 'Previous video',
-    next: 'Next video',
-    categories: {
-      saas: 'App video',
-      ad: 'Ad',
-      motion: 'Motion graphics',
-      demo: 'Product demo',
-      launch: 'Launch video',
-    },
-  },
-
-  solutions: {
-    title: 'Make ads, product videos, and explainers. ',
-    dim: 'From an idea, your phone footage, or a Photoshop file.',
-    beta: 'Beta',
-    items: {
-      'motion-graphics': {
-        name: 'Motion Graphics AI',
-        title: 'Type an idea. Get a finished video.',
-        body: 'turns a few plain words into an ad, launch video, or explainer. It writes the story, plans every scene, and animates it in your brand.',
-        features: [
-          { title: 'Planned for you', body: 'Your brief becomes named scenes, from the hook to the end card.' },
-          { title: 'Always on-brand', body: 'Your logo, colors, type, and voice from Brand DNA, in every video.' },
-          { title: 'Every format', body: '9:16, 4:5, 1:1, and 16:9, exported as MP4 for every channel.' },
-        ],
-        cta: 'Make a video',
-        linkLabel: 'Explore Motion Graphics AI',
-      },
-      'video-editor': {
-        name: 'AI Video Editor',
-        title: 'Upload phone clips. Get an edited video.',
-        body: 'turns product shots, interviews, and shop footage into a finished promo. It cuts between sentences and adds captions, titles, and motion graphics.',
-        features: [
-          { title: 'Cuts between words', body: 'Every clip is read word by word, so nobody is cut off mid-sentence.' },
-          { title: 'Captions that move', body: 'Animated captions in Khmer, English, or both, styled your way.' },
-          { title: 'Edit by chatting', body: 'Ask Tiffy for a shorter intro or more energy, or edit it by hand.' },
-        ],
-        cta: 'Try the AI Video Editor',
-        linkLabel: 'How it works',
-      },
-      'psd-to-video': {
-        name: 'PSD to Video',
-        title: 'Bring a Photoshop design. Watch it move.',
-        body: 'animates the poster or post your designer already made. Every layer arrives exactly where it was placed, and only the motion is new.',
-        features: [
-          { title: 'Every layer kept', body: 'Type, images, masks, and layer styles, exactly where you placed them.' },
-          { title: 'Matched to Photoshop', body: 'The import is checked against Photoshop’s own preview of the design.' },
-          { title: 'Motion only', body: 'Say how it should move, or let Motify decide. The design stays untouched.' },
-        ],
-        cta: 'Try PSD to Video',
-        linkLabel: 'How it works',
-      },
-    },
-  },
-
-  bento: {
-    title: 'Studio-quality video. ',
-    dim: 'Without the studio.',
-    brandTitle: 'On-brand by default',
-    brandBody: 'Brand DNA keeps your colors, type, logo, and voice in every video.',
-    formatsTitle: 'Every format, one idea',
-    formatsBody: 'For TikTok, Facebook, Reels, Stories, and your website.',
-    chatYou: 'Make the hook punchier and end on our Facebook page.',
-    chatTiffy: 'Done. Updated the opening and the end card.',
-    chatTitle: 'Refine by chatting',
-    chatBody: 'Ask Tiffy to change the pacing, text, music, or style, in Khmer or English.',
-    exportFile: 'new-year-sale.mp4',
-    exportReady: 'Ready',
-    exportTitle: 'Ready to post',
-    exportBody: 'Export MP4 for ads, social posts, and your website.',
-  },
-
-  workflow: {
-    title: 'Start from a template.',
-    viewAll: 'View all templates',
-  },
-
-  teams: {
-    title: 'Built for small businesses, ',
-    dim: 'and the people who market them.',
-    lead: 'Motify makes ads, product videos, and explainers without a studio, a freelancer, or editing software.',
-    makesAria: 'What they make',
-    cards: [
-      {
-        team: 'Shops & small businesses',
-        promise: 'sell more online.',
-        body: 'Turn product photos and the clips on your phone into videos that make your offer clear. Post every day without hiring an editor.',
-        makes: ['Product ads', 'Sale videos', 'Menu & price videos'],
-        linkLabel: 'AI product videos',
-      },
-      {
-        team: 'Marketing teams',
-        promise: 'ship every campaign on time.',
-        body: 'Go from one brief to ads and launch videos in 9:16, 4:5, 1:1, and 16:9, all on-brand, and revise them by chat instead of opening a new ticket.',
-        makes: ['Animated ads', 'Launch videos', 'Social clips'],
-        linkLabel: 'AI motion graphics',
-      },
-      {
-        team: 'Agencies & freelancers',
-        promise: 'deliver more for every client.',
-        body: 'Keep a Brand DNA for each client, animate the PSDs your designers already made, and turn feedback into revisions in minutes.',
-        makes: ['Client ads', 'Animated posters', 'Fast revisions'],
-        linkLabel: 'Animate client PSDs',
-      },
+      { title: 'Send your clips', body: 'Add what you filmed and say what the video is for.' },
+      { title: 'Ask for changes', body: 'Tell it what to fix in your own words. It updates in seconds.' },
+      { title: 'Post it', body: 'Download a video that’s ready for TikTok, Reels and Facebook.' },
     ],
   },
 
@@ -293,53 +235,53 @@ export const en = {
       {
         question: 'What is Motify?',
         answer:
-          'Motify is an AI video maker for businesses. Describe what you sell in Khmer or English, upload your footage, or import a Photoshop design, and Motify makes an on-brand video you refine by chatting and export as MP4.',
+          'Motify is an AI video editor. Upload the clips you filmed, say what the video is for, and Motify cuts, captions and polishes them into a finished short video. Then change anything by chatting with Tiffy, or by hand.',
       },
       {
-        question: 'Does Motify work in Khmer?',
+        question: 'What footage works best?',
         answer:
-          'Yes, Khmer first. The app is in Khmer, you can write your prompts in Khmer, and Motify puts Khmer headlines, captions, and a Khmer voiceover in your video.',
+          'Anything filmed on a phone: talking to camera, vlogs, product and food shots, shop footage, interviews. Pick a recipe that fits, like Stacked captions, Day in the life, Shop promo or Beat montage, and Motify edits in that style.',
       },
       {
-        question: 'Who is Motify for?',
+        question: 'Will it cut people off mid-sentence?',
         answer:
-          'Shops, restaurants, cafés, beauty brands, real estate agents, and tour companies that need to post videos every week, plus the marketing teams and agencies that work for them. No editing experience is needed.',
+          'No. Motify reads every clip word by word and cuts between words, so pauses, filler words and retakes come out without clipping anyone’s speech.',
       },
       {
-        question: 'Can Motify make videos in my brand’s style?',
+        question: 'Can it caption in Khmer?',
         answer:
-          'Yes. Brand DNA saves your colors, type, logo, and voice once, or reads them from your website or Facebook page, and Motify applies them to every video automatically.',
+          'Yes. Motify captions every word in English, Khmer, or both, and keeps Khmer vowels and subscripts with their letters. The whole app is available in Khmer too.',
       },
       {
-        question: 'Can Motify edit my own footage?',
+        question: 'Can I still edit it myself?',
         answer:
-          'Yes, in beta. Upload the clips from your phone and the AI video editor cuts them into a promo video, between words, with captions, titles, and B-roll. Then refine it by chatting.',
+          'Yes. Ask for changes in plain words, switch to another recipe, or adjust the cut, captions and transitions by hand on the timeline.',
       },
       {
-        question: 'Which formats can I export?',
+        question: 'What do I get when I export?',
         answer:
-          'Vertical 9:16 for TikTok, Facebook Reels, and Stories, plus 4:5, 1:1, and 16:9, exported as MP4. You can use them in paid ads and client work.',
+          'A vertical 1080×1920 MP4 with the captions burned in, ready for TikTok, Instagram Reels, YouTube Shorts and Facebook.',
       },
       {
-        question: 'Why not just use a free app?',
-        answer:
-          'Free editors leave the hard part to you: writing the script, laying out Khmer text, and recording a voice. Motify writes, designs, and voices the whole video from one sentence, in Khmer.',
+        question: 'Is the editor finished?',
+        answer: 'The AI video editor is in beta. It works today, and new recipes and controls arrive often.',
       },
       {
-        question: 'Do I need a card to try Motify?',
-        answer: 'No. Start free, describe your first video, and see the draft before paying anything.',
+        question: 'Do I need a card to try it?',
+        answer: 'No. You start with 30 free credits and no card, and see your first edit before paying anything.',
       },
     ],
   },
 
   closing: {
-    title: 'Your next video ',
-    dim: 'is one sentence away.',
-    note: 'Start free. No card required.',
+    title: 'Stop spending nights editing. ',
+    dim: 'Let Motify do it for you.',
+    cta: 'Try it free',
+    note: '30 free credits. No card required.',
   },
 
   footer: {
-    tagline: 'Video ads and product videos, made easy for small businesses, marketers, and agencies.',
+    tagline: 'The AI video editor for everything you film on your phone.',
     socialAria: 'Motify social profiles',
     columnsAria: 'Footer navigation',
     solutions: 'Solutions',
@@ -377,9 +319,9 @@ export const en = {
   },
 
   seo: {
-    landingTitle: 'AI Video Ads for Small Businesses, in Khmer | Motify',
+    landingTitle: 'Agentic AI Video Editor: Save Hours on Every Video | Motify',
     landingDescription:
-      'Motify makes video ads, product videos, and explainers for small businesses with AI, in Khmer or English, vertical for TikTok and Facebook, with Khmer voiceover.',
+      'Motify is an agentic AI video editor. Send your clips, say what you want, and get a finished video with captions, ready for TikTok, Reels and Facebook. No editing skills needed.',
   },
 };
 

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { I18nService } from './i18n.service';
 
-/** ខ្មែរ | EN. The language not in use is the one offered. */
+/** EN | ខ្មែរ. The language not in use is the one offered. */
 @Component({
   selector: 'app-lang-switch',
   standalone: true,
@@ -10,18 +10,18 @@ import { I18nService } from './i18n.service';
     <div class="lang" role="group" [attr.aria-label]="i18n.m().lang.label">
       <button
         type="button"
-        lang="km"
-        [class.is-active]="i18n.lang() === 'km'"
-        [attr.aria-pressed]="i18n.lang() === 'km'"
-        (click)="i18n.use('km')"
-      >ខ្មែរ</button>
-      <button
-        type="button"
         lang="en"
         [class.is-active]="i18n.lang() === 'en'"
         [attr.aria-pressed]="i18n.lang() === 'en'"
         (click)="i18n.use('en')"
       >EN</button>
+      <button
+        type="button"
+        lang="km"
+        [class.is-active]="i18n.lang() === 'km'"
+        [attr.aria-pressed]="i18n.lang() === 'km'"
+        (click)="i18n.use('km')"
+      >ខ្មែរ</button>
     </div>
   `,
   styles: `

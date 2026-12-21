@@ -17,8 +17,8 @@ describe('RecipesSectionComponent', () => {
     fixture.detectChanges();
     const cards = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('.recipes__card'));
 
-    expect(cards.length).toBe(km.recipes.items.length);
-    expect(cards.map((card) => card.querySelector('.recipes__title')?.textContent?.trim())).toEqual(km.recipes.items.map((item) => item.title));
+    expect(cards.length).toBe(en.recipes.items.length);
+    expect(cards.map((card) => card.querySelector('.recipes__title')?.textContent?.trim())).toEqual(en.recipes.items.map((item) => item.title));
     for (const card of cards) {
       expect(card.getAttribute('href')).toBe('/signup?returnUrl=%2Feditor');
       expect(card.querySelector('video')?.getAttribute('poster')).toMatch(/^\/assets\/recipes\/[a-z]+\.jpg\?v=\d+$/);

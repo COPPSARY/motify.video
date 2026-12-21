@@ -76,7 +76,7 @@ export const routes: Routes = [
   {
     path: '',
     component: LandingPageComponent,
-    title: 'AI Video Generator for Ads, Product Videos & Explainers | Motify',
+    title: 'Agentic AI Video Editor: Save Hours on Every Video | Motify',
   },
   {
     path: 'login',

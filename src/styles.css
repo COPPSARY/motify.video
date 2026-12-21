@@ -1,4 +1,5 @@
 @import '@fontsource-variable/kantumruy-pro';
+@import '@fontsource/caveat/latin-500.css';
 /* Only Regular, Medium and Bold ship upright; 600 resolves to Bold and 800-900 fall back to it. */
 @font-face { font-family: 'SF Pro Display'; src: url('/fonts/sf-pro-display/SFPRODISPLAYREGULAR.OTF') format('opentype'); font-style: normal; font-weight: 400; font-display: swap; }
 @font-face { font-family: 'SF Pro Display'; src: url('/fonts/sf-pro-display/SFPRODISPLAYMEDIUM.OTF') format('opentype'); font-style: normal; font-weight: 500; font-display: swap; }
@@ -452,4 +453,190 @@ html.has-promo-bar body { padding-top: var(--promo-bar-h); }
 /* Khmer never takes tracking: spaced-out letters split its clusters. */
 :lang(km) * {
   letter-spacing: 0 !important;
+}
+
+/* ==================================================================
+   Blueprint (landing page): one centred column between hairline rails,
+   dots only in the gutters, hatched bands between sections, mono
+   dimension marks, and handwritten notes in the margins. No glows.
+=================================================================== */
+#top.bp {
+  --bp-col: min(68rem, calc(100% - 2rem));
+  --bp-pad: clamp(1.25rem, 3vw, 2.5rem);
+  --bp-bg: #0a0a0b;
+  --bp-line: #232327;
+  --bp-mute: #77767f;
+  --bp-hand: 'Caveat', 'Kantumruy Pro Variable', 'Segoe Print', cursive;
+  --bp-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 18px 18px,
+    var(--bp-bg);
+}
+
+/* The rails: a solid column that hides the dots, edged with hairlines. */
+#top.bp::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: -1;
+  width: var(--bp-col);
+  transform: translateX(-50%);
+  border-inline: 1px solid var(--bp-line);
+  background: var(--bp-bg);
+  pointer-events: none;
+}
+
+#top.bp main {
+  padding-bottom: 0;
+  counter-reset: bp;
+}
+
+/* Every section sits in the column with the same rhythm; the bands do the separating. */
+#top.bp .steps,
+#top.bp .feats,
+#top.bp .recipes,
+#top.bp .faq,
+#top.bp .closing {
+  width: var(--bp-col);
+  padding: clamp(3.5rem, 7vw, 5.5rem) var(--bp-pad);
+}
+
+/* Hatched band between sections, its rules running to the screen edges. */
+.bp-hatch {
+  position: relative;
+  height: 2rem;
+  border-block: 1px solid var(--bp-line, #232327);
+  background: repeating-linear-gradient(-45deg, transparent 0 7px, rgba(255, 255, 255, 0.07) 7px 8px);
+}
+
+.bp-hatch .bp-dim {
+  position: absolute;
+  top: 50%;
+  right: max(1rem, calc((100% - var(--bp-col)) / 2 + 0.75rem));
+  transform: translateY(-50%);
+  padding: 0 0.4rem;
+  background: var(--bp-bg);
+}
+
+/* Section numbers above each title, in mono, like a drawing's callouts. */
+#top.bp .lp-title::before {
+  counter-increment: bp;
+  content: counter(bp, decimal-leading-zero) ' /';
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--bp-mute);
+  font-family: var(--bp-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+/* Dimension marks */
+.bp-dim {
+  color: var(--bp-mute, #77767f);
+  font-family: var(--bp-mono, ui-monospace, monospace);
+  font-size: 0.7rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.bp-dim-x {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 0.7rem;
+  border-inline: 1px solid currentColor;
+}
+
+.bp-dim-x::before,
+.bp-dim-x::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+/* Handwritten notes with a drawn arrow, in the margins; hidden where there is no room. */
+.hand-note {
+  position: absolute;
+  z-index: 2;
+  display: none;
+  align-items: flex-start;
+  gap: 0.15rem;
+  width: max-content;
+  max-width: 11rem;
+  color: #a19fa8;
+  font-family: var(--bp-hand, 'Caveat', cursive);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.05;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hand-note:lang(km) {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.hand-note svg {
+  flex: none;
+  width: 40px;
+  height: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hand-note--stack {
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (min-width: 1120px) {
+  .hand-note {
+    display: flex;
+  }
+}
+
+/* The bar sits on the column, flat: a hairline under it once the page scrolls. */
+#top.bp .navbar {
+  top: var(--promo-bar-h, 0px);
+  width: var(--bp-col);
+  min-height: 3.6rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  padding-inline: var(--bp-pad);
+}
+
+#top.bp .navbar--scrolled,
+#top.bp .navbar:has(.navbar__links--open) {
+  border-color: var(--bp-line);
+  background: rgba(10, 10, 11, 0.88);
+  box-shadow: none;
+}
+
+/* The footer stays inside the rails, on the same ground as the page. */
+#top.bp .footer {
+  width: var(--bp-col);
+  margin: 0 auto;
+  padding: 0 var(--bp-pad) 2.5rem;
+  border-top: 0;
+  background: transparent;
+}
+
+#top.bp .footer__wordmark {
+  font-size: clamp(4rem, 15vw, 14rem);
+  border-color: var(--bp-line);
+}
+
+#top.bp .footer__content {
+  width: 100%;
 }

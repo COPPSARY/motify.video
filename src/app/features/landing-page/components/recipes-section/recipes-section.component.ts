@@ -26,10 +26,10 @@ import { I18nService } from '../../../../shared/i18n/i18n.service';
         @for (recipe of m().recipes.items; track recipe.id; let i = $index) {
           <li [appScrollReveal]="(i % 4) * 60">
             <a class="recipes__card" routerLink="/signup" [queryParams]="{ returnUrl: '/editor' }">
-              <span class="recipes__media" [style.aspect-ratio]="aspect(recipe.id)">
+              <span class="recipes__media">
                 <video
-                  [appLazyVideo]="'/assets/recipes/' + recipe.id + '.mp4?v=6'"
-                  [attr.poster]="'/assets/recipes/' + recipe.id + '.jpg?v=6'"
+                  [appLazyVideo]="'/assets/recipes/' + recipe.id + '.mp4?v=8'"
+                  [attr.poster]="'/assets/recipes/' + recipe.id + '.jpg?v=8'"
                   aria-hidden="true"
                   muted
                   [muted]="true"
@@ -110,18 +110,14 @@ import { I18nService } from '../../../../shared/i18n/i18n.service';
       background: rgba(255, 255, 255, 0.06);
     }
 
-    /* Each edit keeps the shape it was made in, so the cards stack as a masonry. */
+    /* Every edit is cut in the same 3:4 frame, so the cards line up in an even grid. */
     .recipes__grid {
-      columns: 4;
-      column-gap: 1rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem 1rem;
       margin: 0;
       padding: 0;
       list-style: none;
-    }
-
-    .recipes__grid > li {
-      margin-bottom: 2rem;
-      break-inside: avoid;
     }
 
     .recipes__card {
@@ -134,7 +130,7 @@ import { I18nService } from '../../../../shared/i18n/i18n.service';
     .recipes__media {
       position: relative;
       display: block;
-      aspect-ratio: 9 / 16;
+      aspect-ratio: 3 / 4;
       margin-bottom: 0.6rem;
       overflow: hidden;
       border: 1px solid var(--motify-border);
@@ -180,7 +176,13 @@ import { I18nService } from '../../../../shared/i18n/i18n.service';
 
     @media (max-width: 960px) {
       .recipes__grid {
-        columns: 2;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .recipes__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -199,11 +201,4 @@ import { I18nService } from '../../../../shared/i18n/i18n.service';
 })
 export class RecipesSectionComponent {
   protected readonly m = inject(I18nService).m;
-
-  /** The shape each edit was made in; vertical unless listed. */
-  protected aspect(id: string): string {
-    return RECIPE_ASPECT[id] ?? '9 / 16';
-  }
 }
-
-const RECIPE_ASPECT: Record<string, string> = { stack: '1 / 1', launch: '16 / 9', montage: '16 / 9', screen: '16 / 9' };

@@ -72,15 +72,10 @@ export const en = {
     homeAria: 'Motify home',
     primaryAria: 'Primary navigation',
     features: 'Features',
-    recipes: 'Recipes',
     how: 'How it works',
-    pricing: 'Pricing',
-    account: 'Motify account',
-    openMotify: 'Open Motify',
-    loggingOut: 'Logging out…',
-    logOut: 'Log out',
-    logIn: 'Log in',
-    start: 'Start free',
+    faq: 'FAQ',
+    join: 'Join the waitlist',
+    joinShort: 'Join',
     toggle: 'Toggle navigation',
   },
 
@@ -106,28 +101,11 @@ export const en = {
   },
 
   hero: {
-    title: 'Your agentic video editor. ',
-    dim: 'Save hours on every video.',
-    sub: 'Drop in your clips and say what you want. Motify cuts, captions and adds B-roll, and you can tweak anything by hand.',
-    note: 'Free to start. No card needed.',
-    hand: { type: 'say what you want…', drop: '…or just drop your clips in', editor: 'the real editor. Edit by hand, free' },
-    composer: {
-      label: 'What should we edit?',
-      placeholder: 'Describe your video, or drop in your footage…',
-      upload: 'Upload footage',
-      footage: 'Add footage',
-      shape: 'Auto · 9:16',
-      send: 'Start editing',
-      ideas: 'Ideas to start from',
-      chips: [
-        { label: 'Talking-head', prompt: 'Cut my talking-head video into a 30-second short with captions on every word.' },
-        { label: 'Product demo', prompt: 'Turn my screen recording into a product demo that shows the three features that matter.' },
-        { label: 'Vlog', prompt: 'Edit my day into a vlog with timestamps and warm colour.' },
-        { label: 'Podcast clips', prompt: 'Find the best minute of my podcast and caption it.' },
-        { label: 'Ad / Promo', prompt: 'Make a 15-second promo for my shop: the offer first, then how to order.' },
-        { label: 'Montage', prompt: 'Cut my best shots on the beat and end on a title.' },
-      ],
-    },
+    title: 'Editing eats your nights. ',
+    dim: 'Motify gives them back.',
+    sub: 'For anyone who films on their phone and dreads the edit. Drop in your clips, say what you want, and Motify cuts, captions and adds B-roll for you. Join the waitlist to get in first.',
+    note: 'Free to join. No card, and no commitment to buy.',
+    hand: { form: 'takes ten seconds' },
     app: {
       aria: 'The Motify editor. The clips sit on the left; the cut plays in the middle; the chat with Tiffy is on the right, where someone asked for a 30-second TikTok and yellow key words; below, the timeline shows a hook title, word-by-word captions, B-roll over the talk and the clips.',
       project: 'Why I quit scrolling',
@@ -147,6 +125,29 @@ export const en = {
       hook: 'WAIT FOR IT',
       captionWords: ['why', 'I', 'quit', 'scrolling'],
     },
+  },
+
+  waitlist: {
+    label: 'Email address',
+    placeholder: 'Your email address',
+    join: 'Join the waitlist',
+    joining: 'Joining…',
+    invalid: 'Enter a valid email address.',
+    failed: 'We couldn’t add you just now. Try again in a moment.',
+    done: 'You’re on the list.',
+    already: 'You’re already on the list.',
+    inLine: 'in line',
+    waiting: 'people waiting',
+    refer: 'Want in sooner? Every friend who joins with your link moves you up the line.',
+    yourLink: 'Your invite link',
+    copy: 'Copy',
+    copied: 'Copied',
+    share: 'Share',
+    shareText: 'I just joined the waitlist for Motify, an AI editor that turns phone footage into finished videos. Join with my link:',
+    friend: 'friend has joined with your link',
+    friends: 'friends have joined with your link',
+    notYou: 'Not you? Use another email',
+    next: 'We’ll email you when your invite is ready, and about the launch. Nothing else.',
   },
 
   platforms: {
@@ -206,26 +207,6 @@ export const en = {
     },
   },
 
-  recipes: {
-    title: 'Pick a style. ',
-    dim: 'Choose how your video should feel and Motify edits it that way. Every one of these started as phone footage.',
-    cta: 'Try a style free',
-    items: [
-      { id: 'stack', title: 'Stacked captions', hint: 'Fast cuts and captions that stress the words that matter.' },
-      { id: 'bold', title: 'Bold creator short', hint: 'Word-by-word captions, quick cutaways, a hook that lands.' },
-      { id: 'clean', title: 'Clean up my take', hint: 'Silences, ums and retakes gone. Nothing added.' },
-      { id: 'broll', title: 'B-roll story', hint: 'Cuts away to what you mention while you keep talking.' },
-      { id: 'kinetic', title: 'Kinetic hook', hint: 'Your strongest line slams on screen first, then the pitch.' },
-      { id: 'vlog', title: 'Day in the life', hint: 'Timestamps, warm colour and moments that flow.' },
-      { id: 'podcast', title: 'Podcast clips', hint: 'The best minute of the episode, captioned and framed.' },
-      { id: 'promo', title: 'Shop promo', hint: 'The offer first, big and loud, then how to order.' },
-      { id: 'montage', title: 'Beat montage', hint: 'Your best shots cut on the beat, closing on a title.' },
-      { id: 'screen', title: 'Screen walkthrough', hint: 'Your screen and your voice, with the features that matter shown.' },
-      { id: 'launch', title: 'Launch film', hint: 'Problem, product, features, price, call to action.' },
-      { id: 'paper', title: 'Paper documentary', hint: 'Prints, quotes and dates on paper, stamped as you say them.' },
-    ],
-  },
-
   steps: {
     title: 'Three steps, a few minutes. ',
     dim: 'Send your clips, ask for changes, then post.',
@@ -279,22 +260,23 @@ export const en = {
           'A vertical 1080×1920 MP4 with the captions burned in, ready for TikTok, Instagram Reels, YouTube Shorts and Facebook.',
       },
       {
-        question: 'Is the editor finished?',
-        answer: 'The AI video editor is in beta. It works today, and new recipes and controls arrive often.',
+        question: 'When can I use it?',
+        answer:
+          'Motify is in private beta. We let people in from the waitlist in waves: the earliest sign-ups go first, and every friend who joins with your link moves you up. We’ll email you when your invite is ready.',
       },
       {
-        question: 'Do I need a card to try it?',
-        answer: 'No. Editing by hand and captions are free, with no card. You only pay when you want Motify’s AI to edit for you.',
+        question: 'Does joining the waitlist cost anything?',
+        answer:
+          'No. Joining is free, needs no card, and doesn’t commit you to buy anything. We only email you about your invite and the launch.',
       },
     ],
   },
 
   closing: {
-    title: 'Stop spending nights editing. ',
-    dim: 'Let Motify do it for you.',
-    cta: 'Try it free',
-    note: 'Editing by hand and captions are free. No card needed.',
-    hand: 'takes a minute',
+    title: 'Get in early. ',
+    dim: 'First invites go out soon.',
+    note: 'Free to join. No card, and no commitment to buy.',
+    hand: 'takes ten seconds',
   },
 
   footer: {

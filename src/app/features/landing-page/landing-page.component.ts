@@ -1,12 +1,11 @@
 import { afterNextRender, ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { SeoService } from '../../shared/services/seo.service';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { HeroSectionComponent } from './components/hero-section/hero-section.component';
-import { RecipesSectionComponent } from './components/recipes-section/recipes-section.component';
 import { StepsSectionComponent } from './components/steps-section/steps-section.component';
 import { FeatureBentoComponent } from './components/feature-bento/feature-bento.component';
 import { FooterComponent } from './components/footer/footer.component';
+import { WaitlistFormComponent } from '../../shared/components/waitlist-form/waitlist-form.component';
 import { I18nService, type Localized } from '../../shared/i18n/i18n.service';
 import { en } from '../../shared/i18n/messages.en';
 import { km } from '../../shared/i18n/messages.km';
@@ -30,11 +29,10 @@ const SITE = 'https://motify.video/';
   imports: [
     NavbarComponent,
     HeroSectionComponent,
-    RecipesSectionComponent,
     StepsSectionComponent,
     FeatureBentoComponent,
     FooterComponent,
-    RouterLink,
+    WaitlistFormComponent,
   ],
   templateUrl: './landing-page.component.html',
   styleUrl: './landing-page.component.css',

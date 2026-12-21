@@ -16,7 +16,6 @@ export class FooterComponent {
   protected readonly m = inject(I18nService).m;
   readonly logoSrc = 'logo.svg';
   readonly linkedinUrl = EXTERNAL_LINKS.linkedin;
-  readonly editorUrl = EXTERNAL_LINKS.editor;
   readonly facebookUrl = 'https://facebook.com/motify.video/';
   readonly tiktokUrl = 'https://www.tiktok.com/@motify855';
   readonly year = new Date().getFullYear();

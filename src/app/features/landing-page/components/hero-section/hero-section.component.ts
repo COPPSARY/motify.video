@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { LazyVideoDirective } from '../../../../shared/directives/lazy-video.directive';
 import { I18nService } from '../../../../shared/i18n/i18n.service';
-import { editorReturnPath } from '../../../../shared/config/runtime-config';
+import { WaitlistFormComponent } from '../../../../shared/components/waitlist-form/waitlist-form.component';
 
 /** The editor's left rail, drawn as in the app. */
 const RAIL = [
@@ -21,40 +20,23 @@ const BIN = [
 ] as const;
 
 /**
- * The page's opening: the promise, the same composer as the app's home, and
- * the editor itself. What someone types goes through sign-up to the app's
- * home composer, where it waits unsent; nothing is generated for them.
- * The editor is a still mock drawn like the real one. All motion is CSS, and
- * reduced motion shows the finished state.
+ * The page's opening: the problem it solves, the waitlist form, why to join
+ * now, and a first look at the editor. The editor is a still mock drawn like
+ * the real one. All motion is CSS, and reduced motion shows the finished state.
  */
 @Component({
   selector: 'app-hero-section',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, LazyVideoDirective],
+  imports: [LazyVideoDirective, WaitlistFormComponent],
   templateUrl: './hero-section.component.html',
   styleUrl: './hero-section.component.css',
 })
 export class HeroSectionComponent {
-  private readonly router = inject(Router);
   protected readonly m = inject(I18nService).m;
   protected readonly rail = RAIL;
   protected readonly bin = BIN;
-  protected readonly prompt = signal('');
   protected readonly ruler = ['0:00', '0:05', '0:10', '0:15', '0:20', '0:25', '0:30'];
   /** Widths (%) of the caption blocks after the opening words, so the track reads as a full cut. */
   protected readonly moreWords = [7, 5, 9, 6, 8, 5, 7, 6, 9, 6, 8];
-
-  /** Enter sends; Shift+Enter makes a new line. */
-  protected enter(event: Event): void {
-    if ((event as KeyboardEvent).shiftKey) return;
-    this.start(event);
-  }
-
-  protected start(event: Event): void {
-    event.preventDefault();
-    void this.router.navigate(['/signup'], {
-      queryParams: { returnUrl: editorReturnPath(this.prompt()) },
-    });
-  }
 }

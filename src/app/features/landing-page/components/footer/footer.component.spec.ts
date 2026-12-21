@@ -59,45 +59,21 @@ describe('FooterComponent', () => {
     expect(logoImg?.src.endsWith('logo.svg')).withContext('resolved src should end with logo.svg').toBe(true);
   });
 
-  it('should provide the public support and inquiry email links', () => {
+  it('should provide the contact email link', () => {
     const fixture = TestBed.createComponent(FooterComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.querySelector('a[href="mailto:hello@motify.video"]')).not.toBeNull();
-    expect(compiled.querySelector('a[href="mailto:support@motify.video"]')).not.toBeNull();
   });
 
-  it('links the internal resource library without obsolete install or package links', () => {
+  it('keeps only the essentials: about, contact and legal', () => {
     const fixture = TestBed.createComponent(FooterComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(compiled.querySelector('a[href="/templates"]')).not.toBeNull();
-    expect(compiled.querySelector('a[href="/resources/brand-dna"]')).not.toBeNull();
-    expect(compiled.querySelector('a[href="/blog"]')).not.toBeNull();
-    expect(compiled.querySelector('a[href="/resources/prompt-templates"]')).toBeNull();
-    expect(compiled.querySelector('a[href="/resources/storyboard-generator"]')).toBeNull();
-    expect(compiled.querySelector('a[href="/getting-started"]')).toBeNull();
-    expect(compiled.textContent).not.toContain('npm package');
-    expect(compiled.textContent).not.toContain('Product Hunt');
-    expect(compiled.textContent).not.toContain('Documentation');
-  });
-
-  it('links the commercial solution and comparison pages', () => {
-    const fixture = TestBed.createComponent(FooterComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-
-    expect(compiled.querySelector('a[href="/ai-saas-launch-video-generator"]')).toBeNull();
-    expect(compiled.querySelector('a[href="/ai-video-editor"]')).not.toBeNull();
-    expect(compiled.querySelector('a[href="/psd-to-video"]')).not.toBeNull();
-    expect(compiled.querySelector('a[href="/ai-motion-graphics-generator"]')).not.toBeNull();
-    expect(compiled.querySelector('a[href="/software-product-video-generator"]')).not.toBeNull();
-    expect(compiled.querySelector('a[href="/compare/after-effects"]')).not.toBeNull();
-    expect(compiled.querySelector('a[href="/compare/canva"]')).not.toBeNull();
-    expect(compiled.querySelector('a[href="/compare/synthesia"]')).not.toBeNull();
-    expect(compiled.querySelector('a[href="/compare/video-agency"]')).toBeNull();
+    const hrefs = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.footer__columns a')).map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(['/about', 'mailto:hello@motify.video', '/terms', '/privacy']);
   });
 
   it('should link the LinkedIn, Facebook, and TikTok social profiles, and not GitHub', () => {
@@ -109,16 +85,6 @@ describe('FooterComponent', () => {
     expect(compiled.querySelector('a[href*="github.com"]')).toBeNull();
     expect(compiled.querySelector('a[href="https://facebook.com/motify.video/"]')).not.toBeNull();
     expect(compiled.querySelector('a[href="https://www.tiktok.com/@motify855"]')).not.toBeNull();
-  });
-
-  it('should make every legal policy available in footer navigation', () => {
-    const fixture = TestBed.createComponent(FooterComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-
-    expect(compiled.querySelector('a[href="/terms"]')).not.toBeNull();
-    expect(compiled.querySelector('a[href="/privacy"]')).not.toBeNull();
-    expect(compiled.querySelector('a[href="/refund-policy"]')).not.toBeNull();
   });
 
   it('ends on the big MOTIFY wordmark, hidden from screen readers', () => {

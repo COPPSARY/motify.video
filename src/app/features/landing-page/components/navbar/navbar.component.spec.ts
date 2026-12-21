@@ -3,10 +3,6 @@ import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { NavbarComponent } from './navbar.component';
-import { EXTERNAL_LINKS } from '../../../../shared/constants/external-links';
-import { EDITOR_AUTH_PATH } from '../../../../shared/config/runtime-config';
-import { AuthService } from '../../../../shared/services/auth.service';
-import { BillingService } from '../../../../shared/services/billing.service';
 import { INITIAL_LANG } from '../../../../shared/i18n/i18n.service';
 
 describe('NavbarComponent', () => {
@@ -22,92 +18,24 @@ describe('NavbarComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('links to the editor sections of the home page and to pricing', () => {
+  it('links to the sections of the home page', () => {
     const fixture = TestBed.createComponent(NavbarComponent);
     fixture.detectChanges();
     const hrefs = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('.navbar__link')).map(
       (link) => link.getAttribute('href'),
     );
-    expect(hrefs).toEqual(['/#features', '/#recipes', '/#how', '/pricing']);
+    expect(hrefs).toEqual(['/#features', '/#how', '/#faq']);
   });
 
-  it('routes Editor through the site login page', () => {
-    const fixture = TestBed.createComponent(NavbarComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    const editorLink = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('a'))
-      .find((link) => link.textContent?.trim() === 'Start free');
-
-    expect(editorLink?.getAttribute('href')).toBe(EDITOR_AUTH_PATH);
-    expect(compiled.querySelector<HTMLAnchorElement>(`a[href="${EXTERNAL_LINKS.editor}"]`)).toBeNull();
-  });
-
-  it('opens Motify directly when the account session is already resolved', () => {
-    const auth = TestBed.inject(AuthService);
-    auth.user.set({
-      id: 'user-1',
-      email: 'founder@motify.video',
-      emailVerified: true,
-      displayName: 'Motify Founder',
-      avatarUrl: null,
-    });
-    auth.sessionResolved.set(true);
-
-    const fixture = TestBed.createComponent(NavbarComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    compiled.querySelector<HTMLButtonElement>('.navbar__account')?.click();
-    fixture.detectChanges();
-    const editorLinks = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('a'))
-      .filter((link) => link.textContent?.trim() === 'Open Motify');
-
-    expect(editorLinks.length).toBe(1);
-    expect(editorLinks.every((link) => link.href === 'http://localhost:5173/')).toBe(true);
-  });
-
-  it('shows the signed-in identity instead of login and signup actions', () => {
-    const auth = TestBed.inject(AuthService);
-    auth.user.set({
-      id: 'user-1',
-      email: 'founder@motify.video',
-      emailVerified: true,
-      displayName: 'Motify Founder',
-      avatarUrl: null,
-    });
-    auth.sessionResolved.set(true);
-
+  it('has one call to action, the waitlist, and nothing that leads to the app', () => {
     const fixture = TestBed.createComponent(NavbarComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(compiled.querySelector('.navbar__account-name')?.textContent?.trim()).toBe('Motify Founder');
-    expect(compiled.querySelector('a[href="/login"]')).toBeNull();
-    expect(compiled.querySelector('a[href="/signup"]')).toBeNull();
-  });
-
-  it('shows the active paid plan beside the signed-in identity', () => {
-    const auth = TestBed.inject(AuthService);
-    const billing = TestBed.inject(BillingService);
-    auth.user.set({
-      id: 'user-1',
-      email: 'founder@motify.video',
-      emailVerified: true,
-      displayName: 'Motify Founder',
-      avatarUrl: null,
-    });
-    auth.sessionResolved.set(true);
-    billing.subscription.set({
-      status: 'active',
-      plan: 'pro',
-      interval: 'MONTH',
-      currentPeriodStart: '2026-09-30T00:00:00.000Z',
-      currentPeriodEnd: '2026-10-30T00:00:00.000Z',
-    });
-
-    const fixture = TestBed.createComponent(NavbarComponent);
-    fixture.detectChanges();
-
-    expect((fixture.nativeElement as HTMLElement).querySelector('.navbar__plan-badge')?.textContent?.trim()).toBe('Pro');
+    expect(compiled.querySelector('.navbar__cta')?.getAttribute('href')).toBe('/#waitlist');
+    expect(compiled.querySelector('.navbar__cta-long')?.textContent?.trim()).toBe('Join the waitlist');
+    expect(compiled.querySelector('a[href*="/login"], a[href*="/signup"], a[href*="/pricing"]')).toBeNull();
+    expect(compiled.querySelector('app-promo-bar')).toBeNull();
   });
 
   /**

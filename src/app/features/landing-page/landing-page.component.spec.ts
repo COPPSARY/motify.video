@@ -57,12 +57,12 @@ describe('LandingPageComponent', () => {
     );
   });
 
-  it('is about the video editor only: hero, steps, features, recipes, FAQ and one closing call to action', () => {
+  it('is about the video editor only: hero, steps, features, FAQ and a closing waitlist form', () => {
     const fixture = TestBed.createComponent(LandingPageComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    const order = ['app-hero-section', 'app-steps-section', 'app-feature-bento', 'app-recipes-section', '#faq', '#start'];
+    const order = ['app-hero-section', 'app-steps-section', 'app-feature-bento', '#faq', '#start'];
     const found = order.map((selector) => compiled.querySelector(selector));
     expect(found.every(Boolean)).withContext('every section renders').toBeTrue();
     for (let i = 1; i < found.length; i++) {
@@ -70,10 +70,11 @@ describe('LandingPageComponent', () => {
         .withContext(`${order[i - 1]} before ${order[i]}`)
         .toBeTruthy();
     }
-    for (const gone of ['app-solutions-section', 'app-teams-section', 'app-highlights-carousel', 'app-resources-section', 'app-trust-strip']) {
+    for (const gone of ['app-recipes-section', 'app-solutions-section', 'app-teams-section', 'app-highlights-carousel', 'app-resources-section', 'app-trust-strip']) {
       expect(compiled.querySelector(gone)).withContext(gone).toBeNull();
     }
-    expect(compiled.querySelector('#start a')?.getAttribute('href')).toBe('/signup?returnUrl=%2Feditor');
+    expect(compiled.querySelector('#start app-waitlist-form input[type="email"]')).not.toBeNull();
+    expect(compiled.querySelector('a[href*="/signup"], a[href*="/login"]')).toBeNull();
   });
 
   it('has one h1 and the English landing title', () => {

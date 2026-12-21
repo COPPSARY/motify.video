@@ -1,4 +1,3 @@
-import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { HeroSectionComponent } from './hero-section.component';
@@ -17,23 +16,22 @@ describe('HeroSectionComponent', () => {
     return fixture.nativeElement as HTMLElement;
   };
 
-  it('leads with one h1, a plain subhead, and the same composer as the app', async () => {
+  it('leads with one h1, a plain subhead, and the waitlist form', async () => {
     const compiled = await render('en');
 
     const headings = compiled.querySelectorAll('h1');
     expect(headings.length).toBe(1);
     expect(headings[0].textContent?.replace(/\s+/g, ' ').trim()).toBe(`${en.hero.title}${en.hero.dim}`.trim());
     expect(compiled.textContent).toContain(en.hero.sub);
-    expect(compiled.querySelector('textarea')?.getAttribute('placeholder')).toBe(en.hero.composer.placeholder);
-    expect(compiled.querySelector('a.composer__upload')?.getAttribute('href')).toBe('/signup?returnUrl=%2Feditor');
-    expect(compiled.querySelectorAll('.chips__chip').length).toBe(en.hero.composer.chips.length);
+    const email = compiled.querySelector<HTMLInputElement>('#waitlist input[type="email"]');
+    expect(email?.getAttribute('placeholder')).toBe(en.waitlist.placeholder);
+    expect(compiled.querySelector('#waitlist button[type="submit"]')?.textContent?.trim()).toBe(en.waitlist.join);
+    expect(compiled.querySelector('.hero__scene')?.getAttribute('alt')).toBe('');
   });
 
-  it('fills the composer from an idea, without sending it', async () => {
+  it('sends nobody to sign-up or the app', async () => {
     const compiled = await render('en');
-    (compiled.querySelector('.chips__chip') as HTMLButtonElement).click();
-    TestBed.inject(ApplicationRef).tick();
-    expect((compiled.querySelector('textarea') as HTMLTextAreaElement).value).toBe(en.hero.composer.chips[0].prompt);
+    expect(compiled.querySelector('a[href*="/signup"], a[href*="/login"], a[href*="/editor"]')).toBeNull();
   });
 
   it('shows the editor as it looks: rail, clips, preview, chat and timeline', async () => {

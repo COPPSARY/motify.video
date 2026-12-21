@@ -1,6 +1,8 @@
 export interface MotifyRuntimeConfig {
   readonly motifyApiUrl?: string;
   readonly motifyEditorUrl?: string;
+  readonly supabaseUrl?: string;
+  readonly supabaseAnonKey?: string;
 }
 
 declare global {
@@ -62,4 +64,12 @@ export function editorUrlForReturnPath(returnUrl: string, newAccount = false): s
 
 function trimTrailingSlash(value: string): string {
   return value.replace(/\/$/, '');
+}
+
+/** Where the waitlist posts: Supabase's REST API, called with the public anon key. */
+export function supabaseConfig(): { readonly url: string; readonly anonKey: string } | null {
+  const config = typeof window === 'undefined' ? undefined : window.__MOTIFY_CONFIG__;
+  const url = config?.supabaseUrl?.trim();
+  const anonKey = config?.supabaseAnonKey?.trim();
+  return url && anonKey ? { url: trimTrailingSlash(url), anonKey } : null;
 }

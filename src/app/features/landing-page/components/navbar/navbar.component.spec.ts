@@ -18,13 +18,13 @@ describe('NavbarComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('links to the sections of the home page', () => {
+  it('links to the sections of the home page and the contact page', () => {
     const fixture = TestBed.createComponent(NavbarComponent);
     fixture.detectChanges();
     const hrefs = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll<HTMLAnchorElement>('.navbar__link')).map(
       (link) => link.getAttribute('href'),
     );
-    expect(hrefs).toEqual(['/#features', '/#how', '/#faq']);
+    expect(hrefs).toEqual(['/#features', '/#how', '/#faq', '/contacts']);
   });
 
   it('has one call to action, the waitlist, and nothing that leads to the app', () => {

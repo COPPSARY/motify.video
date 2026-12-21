@@ -2,6 +2,9 @@ export const EXTERNAL_LINKS = {
   linkedin: 'https://www.linkedin.com/company/motifyai/',
   editor: 'https://app.motify.video/',
   contactEmail: 'mailto:support@motify.video',
+  /** Contact is the founder, directly. */
+  founderTelegram: 'https://t.me/souujj',
+  founderEmail: 'prumsereyreaksa@gmail.com',
 } as const;
 
 export function motifyEditorUrl(): string {

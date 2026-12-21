@@ -59,21 +59,13 @@ describe('FooterComponent', () => {
     expect(logoImg?.src.endsWith('logo.svg')).withContext('resolved src should end with logo.svg').toBe(true);
   });
 
-  it('should provide the contact email link', () => {
-    const fixture = TestBed.createComponent(FooterComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-
-    expect(compiled.querySelector('a[href="mailto:hello@motify.video"]')).not.toBeNull();
-  });
-
-  it('keeps only the essentials: about, contact and legal', () => {
+  it('keeps only the essentials: the legal pages', () => {
     const fixture = TestBed.createComponent(FooterComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
     const hrefs = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.footer__columns a')).map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(['/about', 'mailto:hello@motify.video', '/terms', '/privacy']);
+    expect(hrefs).toEqual(['/terms', '/privacy']);
   });
 
   it('should link the LinkedIn, Facebook, and TikTok social profiles, and not GitHub', () => {

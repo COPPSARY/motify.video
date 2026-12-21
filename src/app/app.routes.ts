@@ -8,6 +8,9 @@ const loadLoginPage = () =>
 const loadAboutPage = () =>
   import('./features/about/about-page.component').then((module) => module.AboutPageComponent);
 
+const loadContactPage = () =>
+  import('./features/contact/contact-page.component').then((module) => module.ContactPageComponent);
+
 const loadPartnersPage = () =>
   import('./features/partners/partners-page.component').then((module) => module.PartnersPageComponent);
 
@@ -94,6 +97,12 @@ export const routes: Routes = [
     loadComponent: loadAboutPage,
     title: 'About Motify | AI Motion Graphics Generator',
   },
+  {
+    path: 'contacts',
+    loadComponent: loadContactPage,
+    title: 'Contact the founder | Motify',
+  },
+  { path: 'contact', redirectTo: 'contacts' },
   {
     path: 'partners',
     loadComponent: loadPartnersPage,

@@ -1,98 +1,157 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__top">
-    <div class="float" aria-hidden="true">
-      @for (clip of floats; track clip.id) {
-        <span class="float__clip" [class]="'float__clip float__clip--' + clip.id">
-          <video
-            [appLazyVideo]="'/assets/recipes/' + clip.id + '.mp4?v=6'"
-            [attr.poster]="'/assets/recipes/' + clip.id + '.jpg?v=6'"
-            muted
-            [muted]="true"
-            loop
-            playsinline
-          ></video>
-        </span>
-      }
-    </div>
-
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__title hero__rise">
         {{ m().hero.title }}<span class="hero__dim">{{ m().hero.dim }}</span>
       </h1>
       <p class="hero__sub hero__rise" style="--d: 100ms">{{ m().hero.sub }}</p>
-      <div class="hero__acts hero__rise" style="--d: 180ms">
-        <a class="hero__btn hero__btn--primary" routerLink="/signup" [queryParams]="{ returnUrl: '/editor' }">
-          {{ m().hero.primary }}
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" /></svg>
+
+      <!-- The same composer as the app's home: what they type here waits there, unsent. -->
+      <div class="composer-wrap hero__rise" style="--d: 180ms">
+      <span class="hand-note hand-note--type" aria-hidden="true">
+        {{ m().hero.hand.type }}
+        <svg viewBox="0 0 50 46"><path d="M6 6 C 14 22, 26 30, 44 34 M44 34 L 33 26 M44 34 L 33 40" /></svg>
+      </span>
+      <span class="hand-note hand-note--drop" aria-hidden="true">
+        <svg viewBox="0 0 50 46"><path d="M44 40 C 30 36, 18 28, 10 12 M10 12 L 8 24 M10 12 L 20 18" /></svg>
+        {{ m().hero.hand.drop }}
+      </span>
+      <form class="composer" (submit)="start($event)">
+        <a
+          class="composer__upload"
+          routerLink="/signup"
+          [queryParams]="{ returnUrl: '/editor' }"
+          [attr.aria-label]="m().hero.composer.upload"
+          [attr.title]="m().hero.composer.upload"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10.5V2.5m0 0L5 5.5m3-3 3 3M2.5 10v2.2c0 .7.6 1.3 1.3 1.3h8.4c.7 0 1.3-.6 1.3-1.3V10" /></svg>
         </a>
-        <a class="hero__btn hero__btn--quiet" href="#how">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5-7-4.5Z" /></svg>
-          {{ m().hero.secondary }}
-        </a>
+        <label class="composer__label" for="hero-prompt">{{ m().hero.composer.label }}</label>
+        <textarea
+          id="hero-prompt"
+          rows="2"
+          [placeholder]="m().hero.composer.placeholder"
+          [value]="prompt()"
+          (input)="prompt.set($any($event.target).value)"
+          (keydown.enter)="enter($event)"
+        ></textarea>
+        <div class="composer__tools">
+          <a class="composer__tool" routerLink="/signup" [queryParams]="{ returnUrl: '/editor' }">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2" /><path d="M2.5 11l3.2-3.2 2.6 2.6 1.8-1.8 3.4 3.4" /></svg>
+            <span>{{ m().hero.composer.footage }}</span>
+          </a>
+          <span class="composer__tool composer__tool--still">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5" /></svg>
+            <span>{{ m().hero.composer.shape }}</span>
+          </span>
+          <span class="composer__spacer"></span>
+          <button class="composer__send" type="submit" [attr.aria-label]="m().hero.composer.send" [attr.title]="m().hero.composer.send">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3m0 0L4 7m4-4 4 4" /></svg>
+          </button>
+        </div>
+      </form>
       </div>
-      <p class="hero__note hero__rise" style="--d: 240ms">{{ m().hero.note }}</p>
+
+      <div class="chips hero__rise" style="--d: 240ms" role="group" [attr.aria-label]="m().hero.composer.ideas">
+        @for (chip of m().hero.composer.chips; track chip.label) {
+          <button type="button" class="chips__chip" (click)="prompt.set(chip.prompt)">{{ chip.label }}</button>
+        }
+      </div>
+      <p class="hero__note hero__rise" style="--d: 280ms">{{ m().hero.note }}</p>
     </div>
   </div>
 
   <div class="hero__wrap">
-    <div class="app hero__rise" style="--d: 320ms" role="img" [attr.aria-label]="m().hero.app.aria">
+    <span class="hand-note hand-note--editor hand-note--stack" aria-hidden="true">
+      {{ m().hero.hand.editor }}
+      <svg viewBox="0 0 50 46"><path d="M42 4 C 44 20, 36 32, 16 38 M16 38 L 26 30 M16 38 L 28 42" /></svg>
+    </span>
+    <!-- A still mock of the editor, drawn like the real one: rail, clips, preview, chat and timeline. -->
+    <div class="app hero__rise" style="--d: 340ms" role="img" [attr.aria-label]="m().hero.app.aria">
       <div class="app__bar" aria-hidden="true">
-        <span class="app__dots"><i></i><i></i><i></i></span>
-        <span class="app__project">{{ m().hero.app.project }}</span>
-        <span class="app__recipe">
-          <svg viewBox="0 0 16 16"><path d="M8 1.5l1.6 3.9 3.9 1.6-3.9 1.6L8 12.5 6.4 8.6 2.5 7l3.9-1.6L8 1.5Z" /></svg>
-          {{ m().hero.app.recipe }}
+        <span class="app__crumb">
+          <svg class="app__back" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5" /></svg>
+          <img src="/logo.svg" alt="" class="app__logo" width="18" height="18" />
+          <span class="app__brand">Motify</span>
+          <span class="app__sep">›</span>
+          <strong>{{ m().hero.app.project }}</strong>
         </span>
-        <span class="app__export">{{ m().hero.app.export }}</span>
+        <span class="app__saved">
+          <svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg>{{ m().hero.app.saved }}
+        </span>
+        <span class="app__export">
+          <svg viewBox="0 0 16 16"><path d="M8 2.5v8m0 0-3-3m3 3 3-3M2.5 11v1.5c0 .6.4 1 1 1h9c.6 0 1-.4 1-1V11" /></svg>{{ m().hero.app.export }}
+        </span>
       </div>
 
       <div class="app__body" aria-hidden="true">
-        <div class="app__chat">
-          <p class="app__label">{{ m().hero.app.chat }}</p>
-          <div class="app__msgs">
-            <p class="msg msg--you" style="--t: 0">{{ m().hero.app.you1 }}</p>
-            <p class="msg msg--ai" style="--t: 1"><i class="msg__mark"></i>{{ m().hero.app.tiffy1 }}</p>
-            <p class="msg msg--you" style="--t: 2">{{ m().hero.app.you2 }}</p>
-            <p class="msg msg--ai" style="--t: 3"><i class="msg__mark"></i>{{ m().hero.app.tiffy2 }}</p>
-          </div>
-          <p class="app__ask">
-            <span>{{ m().hero.app.ask }}</span>
-            <b><svg viewBox="0 0 16 16"><path d="M8 13V3m0 0L4 7m4-4 4 4" /></svg></b>
-          </p>
+        <nav class="app__rail">
+          @for (item of rail; track item.id; let i = $index) {
+            <span class="rail__item" [class.is-on]="i === 1">
+              <svg viewBox="0 0 16 16"><path [attr.d]="item.icon" /></svg>
+              <small>{{ m().hero.app.rail[item.id] }}</small>
+            </span>
+          }
+        </nav>
+
+        <div class="app__panel">
+          <p class="panel__title">{{ m().hero.app.footage }}<small>4/4</small></p>
+          <ul class="bin">
+            @for (clip of bin; track clip.id; let i = $index) {
+              <li class="bin__clip" [class.is-on]="i === 1">
+                <span class="bin__thumb" [style.background-image]="'url(/assets/hero/' + clip.id + '.jpg)'">
+                  <em>{{ clip.length }}</em>
+                </span>
+                <span class="bin__name">{{ clip.name }}</span>
+              </li>
+            }
+          </ul>
         </div>
 
-        <div class="app__preview">
+        <div class="app__stage">
           <div class="app__phone">
             <video
-              [appLazyVideo]="'/assets/recipes/bold.mp4?v=6'"
-              poster="/assets/recipes/bold.jpg?v=6"
+              [appLazyVideo]="'/assets/recipes/bold.mp4?v=8'"
+              poster="/assets/recipes/bold.jpg?v=8"
               muted
               [muted]="true"
               loop
               playsinline
             ></video>
           </div>
+          <div class="transport">
+            <span class="transport__shapes"><b>9:16</b><i>16:9</i><i>1:1</i></span>
+            <span class="transport__time">00:00:12<i>|</i>04</span>
+            <span class="transport__play"><svg viewBox="0 0 16 16"><path d="M5.5 3.5v9l7-4.5-7-4.5Z" /></svg></span>
+            <span class="transport__total">00:00:31</span>
+          </div>
         </div>
 
-        <div class="app__did">
-          <p class="app__label">{{ m().hero.app.did }}</p>
-          <ul>
-            @for (edit of m().hero.app.edits; track $index; let i = $index) {
-              <li [style.--t]="i">
-                <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" /><path d="M5.4 8.2l1.8 1.8 3.4-3.6" /></svg>
-                <span>{{ edit.label }}</span>
-                <em>{{ edit.value }}</em>
-              </li>
+        <div class="app__chat">
+          <p class="chat__head"><i class="chat__mark"></i><span><b>Tiffy</b><small>{{ m().hero.app.chatSub }}</small></span></p>
+          <div class="chat__msgs">
+            <p class="msg msg--you" style="--t: 0">{{ m().hero.app.you1 }}</p>
+            <p class="msg msg--ai" style="--t: 1">{{ m().hero.app.tiffy1 }}</p>
+            <p class="msg msg--you" style="--t: 2">{{ m().hero.app.you2 }}</p>
+            <p class="msg msg--ai" style="--t: 3">{{ m().hero.app.tiffy2 }}</p>
+          </div>
+          <div class="chat__ideas">
+            @for (idea of m().hero.app.ideas; track idea) {
+              <span>{{ idea }}</span>
             }
-          </ul>
-          <p class="app__render">
-            <span>{{ m().hero.app.rendering }}</span>
-            <u><i></i></u>
-          </p>
+          </div>
+          <p class="chat__ask"><span>{{ m().hero.app.ask }}</span><b><svg viewBox="0 0 16 16"><path d="M8 13V3m0 0L4 7m4-4 4 4" /></svg></b></p>
         </div>
       </div>
 
       <div class="tl" aria-hidden="true">
+        <div class="tl__bar">
+          <span class="tl__tool"><svg viewBox="0 0 16 16"><circle cx="4.5" cy="4.5" r="2" /><circle cx="4.5" cy="11.5" r="2" /><path d="M6.2 5.6 13 12M6.2 10.4 13 4" /></svg>{{ m().hero.app.tools.split }}</span>
+          <span class="tl__tool"><svg viewBox="0 0 16 16"><path d="M2.5 6v4h2.5l3.5 3V3L5 6H2.5ZM11 6l3 4m0-4-3 4" /></svg>{{ m().hero.app.tools.silences }}</span>
+          <span class="tl__tool"><svg viewBox="0 0 16 16"><path d="M9.5 2.5 13.5 6.5 7 13H3v-4l6.5-6.5ZM2.5 14.5h11" /></svg>{{ m().hero.app.tools.fillers }}</span>
+          <span class="tl__spacer"></span>
+          <span class="tl__zoom"><i></i></span>
+        </div>
         <div class="tl__ruler">
           @for (mark of ruler; track mark) {
             <span>{{ mark }}</span>
@@ -100,15 +159,9 @@
         </div>
         <div class="tl__tracks">
           <div class="tl__row">
-            <span class="tl__name">{{ m().hero.app.tracks.video }}</span>
+            <span class="tl__name">{{ m().hero.app.tracks.titles }}</span>
             <div class="tl__lane">
-              <i class="clip clip--a" style="--x: 0%; --w: 23%"></i>
-              <i class="gap" style="--x: 23%; --w: 4%"></i>
-              <i class="clip clip--b" style="--x: 27%; --w: 21%"></i>
-              <i class="gap" style="--x: 48%; --w: 6%"></i>
-              <i class="clip clip--a" style="--x: 54%; --w: 26%"></i>
-              <i class="gap" style="--x: 80%; --w: 3%"></i>
-              <i class="clip clip--b" style="--x: 83%; --w: 17%"></i>
+              <i class="title" style="--x: 1%; --w: 18%">{{ m().hero.app.hook }}</i>
             </div>
           </div>
           <div class="tl__row">
@@ -123,16 +176,21 @@
             </div>
           </div>
           <div class="tl__row">
-            <span class="tl__name">{{ m().hero.app.tracks.broll }}</span>
+            <span class="tl__name">{{ m().hero.app.tracks.overlay }}</span>
             <div class="tl__lane">
-              <i class="broll" style="--x: 31%; --w: 11%"></i>
-              <i class="broll" style="--x: 62%; --w: 9%"></i>
-              <i class="broll" style="--x: 86%; --w: 10%"></i>
+              <i class="broll" style="--x: 31%; --w: 11%; --img: url(/assets/hero/coffee.jpg)"></i>
+              <i class="broll" style="--x: 62%; --w: 9%; --img: url(/assets/hero/market.jpg)"></i>
+              <i class="broll" style="--x: 86%; --w: 10%; --img: url(/assets/hero/sunset.jpg)"></i>
             </div>
           </div>
-          <div class="tl__row">
-            <span class="tl__name">{{ m().hero.app.tracks.music }}</span>
-            <div class="tl__lane"><i class="wave"></i></div>
+          <div class="tl__row tl__row--video">
+            <span class="tl__name">{{ m().hero.app.tracks.video }}</span>
+            <div class="tl__lane">
+              <i class="clip" style="--x: 0%; --w: 27%; --img: url(/assets/hero/talk-man.jpg)"></i>
+              <i class="clip is-on" style="--x: 27.4%; --w: 25%; --img: url(/assets/hero/selfie.jpg)"></i>
+              <i class="clip" style="--x: 52.8%; --w: 28%; --img: url(/assets/hero/barista.jpg)"></i>
+              <i class="clip" style="--x: 81.2%; --w: 18.8%; --img: url(/assets/hero/street.jpg)"></i>
+            </div>
           </div>
           <span class="tl__head"></span>
         </div>

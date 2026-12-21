@@ -1,109 +1,96 @@
 @let f = m().features;
 <section id="features" class="feats" aria-labelledby="features-title">
+  <!-- The track is tall; the pin stays in view while the page scrolls through it,
+       and the scroll picks the feature. Below 900px wide it is a plain list. -->
+  <div class="feats__track" #track>
+  <div class="feats__pin" #pin>
   <h2 id="features-title" class="lp-title">{{ f.title }}<span class="lp-dim">{{ f.dim }}</span></h2>
 
-  <ul class="grid">
-    <li [appScrollReveal]="0">
-      <div class="panel" aria-hidden="true">
-        <div class="script">
-          <p class="script__file"><svg lucideFilm></svg>{{ f.transcript.file }}</p>
-          @for (line of f.transcript.lines; track $index) {
-            <p class="script__line">
-              @for (part of line; track $index) {
-                @switch (part.kind) {
-                  @case ('cut') { <s>{{ part.text }}</s> }
-                  @case ('pause') { <b class="tag tag--pause">{{ part.text }}</b> }
-                  @case ('retake') { <b class="tag tag--retake">{{ f.transcript.retake }}</b><s>{{ part.text }}</s> }
-                  @default { <span>{{ part.text }}</span> }
-                }
+  <!-- One thing at a time: a short list on the left, its picture on the right. -->
+  <div class="feat">
+    <ol class="feat__list">
+      @for (item of items; track item; let i = $index) {
+        <li>
+          <button
+            type="button"
+            class="feat__item"
+            [class.is-on]="active() === i"
+            [attr.aria-pressed]="active() === i"
+            [style.--step]="active() === i ? step() : 0"
+            (click)="choose(i)"
+          >
+            <span class="feat__num">{{ '0' + (i + 1) }}</span>
+            <span class="feat__text">
+              <strong>{{ f[item].title }}</strong>
+              <span class="feat__body">{{ f[item].body }}</span>
+            </span>
+          </button>
+        </li>
+      }
+    </ol>
+
+    <div class="feat__stage" aria-hidden="true">
+      @switch (items[active()]) {
+        @case ('transcript') {
+          <div class="feat__pic">
+            <div class="script">
+              <p class="script__file"><svg lucideFilm></svg>{{ f.transcript.file }}</p>
+              @for (line of f.transcript.lines; track $index) {
+                <p class="script__line">
+                  @for (part of line; track $index) {
+                    @switch (part.kind) {
+                      @case ('cut') { <s>{{ part.text }}</s> }
+                      @case ('pause') { <b class="tag tag--pause">{{ part.text }}</b> }
+                      @case ('retake') { <b class="tag tag--retake">{{ f.transcript.retake }}</b><s>{{ part.text }}</s> }
+                      @default { <span>{{ part.text }}</span> }
+                    }
+                  }
+                </p>
               }
-            </p>
-          }
-        </div>
-      </div>
-      <h3>{{ f.transcript.title }}</h3>
-      <p>{{ f.transcript.body }}</p>
-    </li>
-
-    <li [appScrollReveal]="60">
-      <div class="panel panel--center" aria-hidden="true">
-        <div class="phone">
-          <img src="/assets/steps/talk.jpg" alt="" width="360" height="640" loading="lazy" />
-          <span class="phone__caption">
-            @for (word of f.captions.words; track $index; let i = $index) {
-              <i [style.--i]="i">{{ word }}</i>
-            }
-          </span>
-        </div>
-      </div>
-      <h3>{{ f.captions.title }}</h3>
-      <p>{{ f.captions.body }}</p>
-    </li>
-
-    <li [appScrollReveal]="120">
-      <div class="panel" aria-hidden="true">
-        <div class="langs">
-          <div class="langs__pick">
-            <span>English</span><span>ខ្មែរ</span><span class="on">{{ f.khmer.both }}</span>
+            </div>
           </div>
-          <div class="langs__frame">
-            <img src="/assets/recipes/vlog.jpg?v=6" alt="" width="360" height="640" loading="lazy" />
-            <p lang="km" class="langs__km">{{ f.khmer.km }}</p>
-            <p lang="en" class="langs__en">{{ f.khmer.en }}</p>
+        }
+        @case ('captions') {
+          <div class="feat__pic feat__pic--phone">
+            <div class="phone">
+              <img src="/assets/steps/talk.jpg" alt="" width="360" height="640" loading="lazy" />
+              <span class="phone__caption">
+                @for (word of f.captions.words; track $index; let i = $index) {
+                  <i [style.--i]="i">{{ word }}</i>
+                }
+              </span>
+            </div>
           </div>
-        </div>
-      </div>
-      <h3>{{ f.khmer.title }}</h3>
-      <p>{{ f.khmer.body }}</p>
-    </li>
-
-    <li [appScrollReveal]="0">
-      <div class="panel" aria-hidden="true">
-        <div class="cue">
-          <p class="cue__said">{{ f.broll.said[0] }} <mark>{{ f.broll.said[1] }}</mark> {{ f.broll.said[2] }}</p>
-          <span class="cue__line"></span>
-          <div class="cue__clip">
-            <img src="/assets/recipes/broll.jpg?v=6" alt="" width="360" height="640" loading="lazy" />
-            <span><svg lucideFilm></svg>{{ f.broll.clip }}</span>
+        }
+        @case ('khmer') {
+          <div class="feat__pic">
+            <div class="langs">
+              <div class="langs__pick">
+                <span>English</span><span>ខ្មែរ</span><span class="on">{{ f.khmer.both }}</span>
+              </div>
+              <div class="langs__frame">
+                <img src="/assets/recipes/vlog.jpg?v=6" alt="" width="360" height="640" loading="lazy" />
+                <p lang="km" class="langs__km">{{ f.khmer.km }}</p>
+                <p lang="en" class="langs__en">{{ f.khmer.en }}</p>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-      <h3>{{ f.broll.title }}</h3>
-      <p>{{ f.broll.body }}</p>
-    </li>
-
-    <li [appScrollReveal]="60">
-      <div class="panel" aria-hidden="true">
-        <div class="join">
-          <img src="/assets/recipes/vlog.jpg?v=6" alt="" width="360" height="640" loading="lazy" />
-          <b><svg lucideWandSparkles></svg></b>
-          <img src="/assets/recipes/bold.jpg?v=6" alt="" width="360" height="640" loading="lazy" />
-        </div>
-        <div class="chips">
-          @for (item of f.transitions.items; track $index; let i = $index) {
-            <span [style.--i]="i">{{ item }}</span>
-          }
-        </div>
-      </div>
-      <h3>{{ f.transitions.title }}</h3>
-      <p>{{ f.transitions.body }}</p>
-    </li>
-
-    <li [appScrollReveal]="120">
-      <div class="panel" aria-hidden="true">
-        <div class="talk">
-          <p class="talk__ask">{{ f.chat.ask }}</p>
-          <p class="talk__reply"><i class="talk__mark"></i>{{ f.chat.reply }}</p>
-          <div class="talk__tl">
-            <span class="talk__clip talk__clip--cut"><b>6s → 3s</b></span>
-            <span class="talk__clip"></span>
-            <span class="talk__clip"></span>
-            <span class="talk__head"></span>
+        }
+        @default {
+          <div class="feat__pic">
+            <div class="cue">
+              <p class="cue__said">{{ f.broll.said[0] }} <mark>{{ f.broll.said[1] }}</mark> {{ f.broll.said[2] }}</p>
+              <span class="cue__line"></span>
+              <div class="cue__clip">
+                <img src="/assets/recipes/broll.jpg?v=6" alt="" width="360" height="640" loading="lazy" />
+                <span><svg lucideFilm></svg>{{ f.broll.clip }}</span>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-      <h3>{{ f.chat.title }}</h3>
-      <p>{{ f.chat.body }}</p>
-    </li>
-  </ul>
+        }
+      }
+    </div>
+  </div>
+  </div>
+  </div>
 </section>

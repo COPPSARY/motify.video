@@ -34,13 +34,17 @@ describe('HeroSectionComponent', () => {
     expect(compiled.querySelector('a[href*="/signup"], a[href*="/login"], a[href*="/editor"]')).toBeNull();
   });
 
-  it('shows the editor as it looks: rail, clips, preview, chat and timeline', async () => {
+  it('shows the editor as it looks: media, preview, a keyframed clip, Edit with AI and the timeline', async () => {
     const compiled = await render('en');
 
     expect(compiled.querySelector('.app[role="img"]')?.getAttribute('aria-label')).toBe(en.hero.app.aria);
-    expect(compiled.querySelectorAll('.bin__clip').length).toBe(4);
+    expect(compiled.querySelectorAll('.bin__clip').length).toBe(6);
     expect(compiled.querySelector('.app__phone video')).not.toBeNull();
+    expect(compiled.querySelectorAll('.prop').length).toBe(5);
+    expect(compiled.querySelector('.prop--keyed .prop__name')?.textContent).toBe(en.hero.app.props.rows['scale']);
+    expect(compiled.querySelector('.ask__head')?.textContent).toContain(en.hero.app.ai.title);
     expect(compiled.querySelectorAll('.tl__row').length).toBe(4);
+    expect(compiled.querySelectorAll('.clip.is-on .key').length).toBe(3);
   });
 
   it('follows the language on screen', async () => {
